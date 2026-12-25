@@ -1065,5 +1065,30 @@
   };
 })();
 </script>
+  <script>
+(function () {
+  const origRenderAll = window.renderAll;
+  if (typeof origRenderAll === 'function') {
+    window.renderAll = function (langOnly = false) {
+      const ids = ['repDailyVal', 'repTrainVal', 'repEvalVal'];
+      const created = [];
+      ids.forEach((id) => {
+        if (!document.getElementById(id)) {
+          const span = document.createElement('span');
+          span.id = id;
+          span.style.display = 'none';
+          document.body.appendChild(span);
+          created.push(span);
+        }
+      });
+      try {
+        return origRenderAll(langOnly);
+      } finally {
+        created.forEach((el) => el.remove());
+      }
+    };
+  }
+})();
+</script>
 </body>
 </html>
