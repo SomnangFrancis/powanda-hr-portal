@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="km">​
+<html lang="km">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Powanda Lighting — HR & Admin Portal v10 (Auth + Charts)</title>
+  <title>Powanda Lighting — HR & Admin Portal v10 (Auth + Charts + Reports)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -336,8 +336,8 @@
     <div class="brand">
       <div class="brand-logo">PL</div>
       <div class="brand-text">
-        <h1>Powanda Lighting — HR & Admin Portal</h1>
-        <span>Audit-[HR-04] Session Auth • Dashboard & Graphs</span>
+        <h1 id="brandH1">Powanda Lighting — ប្រព័ន្ធ HR & Admin</h1>
+        <span id="brandSub">Audit-[HR-04] Session Auth • ផ្ទាំងសង្ខេប & Reports</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -346,22 +346,23 @@
         <span id="sessionUserLabel">Not Signed In</span>
       </div>
       <div class="lang-switch">
-        <button class="lang-btn active" data-lang="km">ខ្មែរ</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="zh">中文</button>
+        <button type="button" class="lang-btn active" data-lang="km">ខ្មែរ</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
       </div>
-      <button type="button" class="btn btn-danger-outline btn-sm" id="btnLogout">Logout</button>
+      <button type="button" class="btn btn-danger-outline btn-sm" id="btnLogout">ចាកចេញ (Logout)</button>
     </div>
   </header>
 
   <!-- Navigation Tabs -->
   <nav class="nav-wrap">
     <div class="nav-tabs">
-      <button class="tab-btn active" data-tab="dashboard">ផ្ទាំងសង្ខេប & Graph</button>
-      <button class="tab-btn" data-tab="daily">ការងារប្រចាំថ្ងៃ (D-01–D-04)</button>
-      <button class="tab-btn" data-tab="training">កំណត់ត្រាបណ្តុះបណ្តាល</button>
-      <button class="tab-btn" data-tab="evaluations">វាយតម្លៃប្រធានក្រុម & QC</button>
-      <button class="tab-btn" data-tab="settings" id="tabSettingsBtn">ការកំណត់ Session</button>
+      <button type="button" class="tab-btn active" data-tab="dashboard">ផ្ទាំងសង្ខេប & Graph</button>
+      <button type="button" class="tab-btn" data-tab="daily">ការងារប្រចាំថ្ងៃ (D-01–D-04)</button>
+      <button type="button" class="tab-btn" data-tab="training">កំណត់ត្រាបណ្តុះបណ្តាល</button>
+      <button type="button" class="tab-btn" data-tab="evaluations">វាយតម្លៃប្រធានក្រុម & QC</button>
+      <button type="button" class="tab-btn" data-tab="reports">របាយការណ៍ (Reports)</button>
+      <button type="button" class="tab-btn" data-tab="settings" id="tabSettingsBtn">ការកំណត់ Session</button>
     </div>
   </nav>
 
@@ -381,8 +382,8 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">ការវាយតម្លៃប្រចាំខែ</div>
-          <div class="kpi-value" id="kpiEvalVal">2</div>
-          <div class="kpi-sub">ពិន្ទុមធ្យម៖ <strong id="kpiEvalAvg">90.0</strong></div>
+          <div class="kpi-value" id="kpiEvalVal">0</div>
+          <div class="kpi-sub">ពិន្ទុមធ្យម៖ <strong id="kpiEvalAvg">0.0</strong></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">តួនាទីអ្នកប្រើ</div>
@@ -511,6 +512,34 @@
       </div>
     </section>
 
+    <section id="panel-reports" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="repTitleEl">របាយការណ៍ HR & Admin (Export / Print)</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrintReport">🖨 Print / Save PDF</button>
+        </div>
+        <div class="kpi-grid" style="margin-bottom:14px;">
+          <div class="kpi-card">
+            <div class="kpi-label" id="repDailyLbl">ការងារប្រចាំថ្ងៃរួចរាល់</div>
+            <div class="kpi-value" id="repDailyVal">0 / 4</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="repTrainLbl">វគ្គបណ្តុះបណ្តាលសរុប</div>
+            <div class="kpi-value" id="repTrainVal">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="repEvalLbl">ការវាយតម្លៃប្រចាំខែ</div>
+            <div class="kpi-value" id="repEvalVal">0</div>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportAudit">⬇ Export Audit_Log (CSV)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportTrain">⬇ Export Training_Log (CSV)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportEval">⬇ Export Evaluation (CSV)</button>
+        </div>
+      </div>
+    </section>
+
     <section id="panel-settings" class="panel">
       <div class="card">
         <div class="card-header"><h2 class="card-title">ព័ត៌មាន Session បច្ចុប្បន្ន</h2></div>
@@ -529,6 +558,66 @@
       { id: 'D-03', title: 'C-TPAT Gate Security & Visitor Log Check' },
       { id: 'D-04', title: 'Pending Approvals & Grievance Box Check' }
     ];
+
+    const LANG_MAP = {
+      km: {
+        brandH1: 'Powanda Lighting — ប្រព័ន្ធ HR & Admin',
+        brandSub: 'Audit-[HR-04] Session Auth • ផ្ទាំងសង្ខេប & Reports',
+        tabDashboard: 'ផ្ទាំងសង្ខេប & Graph',
+        tabDaily: 'ការងារប្រចាំថ្ងៃ (D-01–D-04)',
+        tabTraining: 'កំណត់ត្រាបណ្តុះបណ្តាល',
+        tabEvaluations: 'វាយតម្លៃប្រធានក្រុម & QC',
+        tabReports: 'របាយការណ៍ (Reports)',
+        tabSettings: 'ការកំណត់ Session',
+        logout: 'ចាកចេញ (Logout)',
+        repTitle: 'របាយការណ៍ HR & Admin (Export / Print)',
+        repDaily: 'ការងារប្រចាំថ្ងៃរួចរាល់',
+        repTrain: 'វគ្គបណ្តុះបណ្តាលសរុប',
+        repEval: 'ការវាយតម្លៃប្រចាំខែ',
+        btnCsvAudit: '⬇ Export Audit_Log (CSV)',
+        btnCsvTrain: '⬇ Export Training_Log (CSV)',
+        btnCsvEval: '⬇ Export Evaluation (CSV)',
+        btnPrint: '🖨 Print / Save PDF'
+      },
+      en: {
+        brandH1: 'Powanda Lighting — HR & Admin Portal',
+        brandSub: 'Audit-[HR-04] Session Auth • Dashboard & Reports',
+        tabDashboard: 'Dashboard & Graphs',
+        tabDaily: 'Daily Tasks (D-01–D-04)',
+        tabTraining: 'Training Log',
+        tabEvaluations: 'Evaluations (TL & QC)',
+        tabReports: 'Reports',
+        tabSettings: 'Session Info',
+        logout: 'Logout',
+        repTitle: 'HR & Admin Reports (Export / Print)',
+        repDaily: 'Daily Tasks Done',
+        repTrain: 'Total Trainings',
+        repEval: 'Monthly Evaluations',
+        btnCsvAudit: '⬇ Export Audit_Log (CSV)',
+        btnCsvTrain: '⬇ Export Training_Log (CSV)',
+        btnCsvEval: '⬇ Export Evaluation (CSV)',
+        btnPrint: '🖨 Print / Save PDF'
+      },
+      zh: {
+        brandH1: 'Powanda Lighting — 人事行政门户',
+        brandSub: 'Audit-[HR-04] 会话认证 • 仪表盘与报表',
+        tabDashboard: '仪表盘与图表',
+        tabDaily: '每日任务 (D-01–D-04)',
+        tabTraining: '培训记录',
+        tabEvaluations: '月度评估 (组长 & QC)',
+        tabReports: '报表 (Reports)',
+        tabSettings: '会话设置',
+        logout: '退出登录 (Logout)',
+        repTitle: '人事行政报表（导出 / 打印）',
+        repDaily: '今日已完成任务',
+        repTrain: '培训总场次',
+        repEval: '月度评估数',
+        btnCsvAudit: '⬇ 导出 Audit_Log (CSV)',
+        btnCsvTrain: '⬇ 导出 Training_Log (CSV)',
+        btnCsvEval: '⬇ 导出 Evaluation (CSV)',
+        btnPrint: '🖨 打印 / 保存 PDF'
+      }
+    };
 
     let session = loadSession();
     let state = {
@@ -586,6 +675,76 @@
       };
     }
 
+    function updateReportStats() {
+      const dVal = document.getElementById('kpiDailyVal')?.textContent || '0 / 4';
+      const rD = document.getElementById('repDailyVal');
+      const rT = document.getElementById('repTrainVal');
+      const rE = document.getElementById('repEvalVal');
+      if (rD) rD.textContent = dVal;
+      if (rT) rT.textContent = String((state.trainings || []).length);
+      if (rE) rE.textContent = String((state.evaluations || []).length);
+    }
+
+    function downloadCsv(filename, rows) {
+      if (!rows || !rows.length) {
+        showToast('No data to export', 'error');
+        return;
+      }
+      const keys = Object.keys(rows[0]);
+      const csv = [
+        keys.join(','),
+        ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))
+      ].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function setPortalLang(lang) {
+      const d = LANG_MAP[lang] || LANG_MAP.km;
+      state.lang = lang;
+      try { localStorage.setItem('powanda_lang', lang); } catch (_) {}
+      document.documentElement.lang = lang;
+
+      const h1 = document.getElementById('brandH1');
+      const sub = document.getElementById('brandSub');
+      if (h1) h1.textContent = d.brandH1;
+      if (sub) sub.textContent = d.brandSub;
+
+      const tabMap = {
+        dashboard: d.tabDashboard,
+        daily: d.tabDaily,
+        training: d.tabTraining,
+        evaluations: d.tabEvaluations,
+        reports: d.tabReports,
+        settings: d.tabSettings
+      };
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const k = btn.dataset.tab;
+        if (tabMap[k]) btn.textContent = tabMap[k];
+      });
+
+      const lo = document.getElementById('btnLogout');
+      if (lo) lo.textContent = d.logout;
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('repTitleEl', d.repTitle);
+      setTxt('repDailyLbl', d.repDaily);
+      setTxt('repTrainLbl', d.repTrain);
+      setTxt('repEvalLbl', d.repEval);
+      setTxt('btnExportAudit', d.btnCsvAudit);
+      setTxt('btnExportTrain', d.btnCsvTrain);
+      setTxt('btnExportEval', d.btnCsvEval);
+      setTxt('btnPrintReport', d.btnPrint);
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+    }
+
     // Login Handler (n8n /webhook/powanda-auth-login)
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -624,7 +783,18 @@
       }
     });
 
-    document.getElementById('btnLogout').addEventListener('click', () => {
+    // Logout Handler (calls Audit-[HR-06] /powanda-auth-logout)
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      const baseUrl = (session?.apiUrl || '').replace(/\/powanda-hr-api\/?$/, '');
+      if (baseUrl && session?.token) {
+        try {
+          await fetch(`${baseUrl}/powanda-auth-logout`, {
+            method: 'POST',
+            headers: getAuthHeaders(),
+            body: JSON.stringify({ session_token: session.token })
+          });
+        } catch (_) {}
+      }
       clearSession();
       document.getElementById('authScreen').classList.remove('hidden');
       showToast('Logged out', '');
@@ -795,7 +965,7 @@
               <span class="badge ${isDone ? 'badge-green' : 'badge-amber'}">${isDone ? 'Done' : 'Pending'}</span>
             </div>
             <div class="task-desc">${t.title}</div>
-            <button class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm" ${isDone ? 'disabled' : ''} onclick="markDailyTask('${t.id}')">
+            <button type="button" class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm" ${isDone ? 'disabled' : ''} onclick="markDailyTask('${t.id}')">
               ${isDone ? '✓ Done' : 'Mark Done'}
             </button>
           </div>
@@ -816,6 +986,7 @@
         }).join('');
 
       renderCharts(today);
+      updateReportStats();
     }
 
     window.markDailyTask = async function(taskId) {
@@ -862,8 +1033,8 @@
     });
 
     function updateEvalPreview() {
-      const avg = ((Number(evAtt.value || 0) + Number(evQual.value || 0) + Number(evEhs.value || 0)) / 3).toFixed(1);
-      evalPreview.textContent = `Preview: Avg ${avg} • Grade ${calcGrade(Number(avg))}`;
+      const avg = ((Number(document.getElementById('evAtt').value || 0) + Number(document.getElementById('evQual').value || 0) + Number(document.getElementById('evEhs').value || 0)) / 3).toFixed(1);
+      document.getElementById('evalPreview').textContent = `Preview: Avg ${avg} • Grade ${calcGrade(Number(avg))}`;
     }
     ['evAtt', 'evQual', 'evEhs'].forEach(id => document.getElementById(id).addEventListener('input', updateEvalPreview));
 
@@ -899,20 +1070,53 @@
       } catch (err) { showToast(err.message, 'error'); }
     });
 
+    // Tab Navigation
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+        if (btn.dataset.tab === 'reports') updateReportStats();
       });
     });
+
+    // Language Switcher
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        setPortalLang(lang);
+        if (session?.token) {
+          postToApi('update_preferred_lang', { preferred_lang: lang }).catch(() => {});
+        }
+      });
+    });
+
+    // Report Exports & Print
+    document.getElementById('btnExportAudit').addEventListener('click', () => {
+      downloadCsv(`Powanda_Audit_Log_${todayStr()}.csv`, state.auditLog || []);
+    });
+    document.getElementById('btnExportTrain').addEventListener('click', () => {
+      downloadCsv(`Powanda_Training_Log_${todayStr()}.csv`, state.trainings || []);
+    });
+    document.getElementById('btnExportEval').addEventListener('click', () => {
+      downloadCsv(`Powanda_Monthly_Evaluation_${todayStr()}.csv`, state.evaluations || []);
+    });
+    document.getElementById('btnPrintReport').addEventListener('click', () => {
+      updateReportStats();
+      window.print();
+    });
+
     document.getElementById('dailyDate').addEventListener('change', renderAll);
     document.getElementById('evalFilterRole').addEventListener('change', renderAll);
     document.getElementById('btnSyncGet').addEventListener('click', () => syncFromApi(false).catch(e => showToast(e.message, 'error')));
 
+    // Init
     document.getElementById('dailyDate').value = todayStr();
     document.getElementById('trDate').value = todayStr();
+    const savedLang = (() => { try { return localStorage.getItem('powanda_lang') || 'km'; } catch (_) { return 'km'; } })();
+    setPortalLang(savedLang);
+    updateEvalPreview();
     if (session && session.token) {
       document.getElementById('authScreen').classList.add('hidden');
       updateSessionUI();
@@ -920,221 +1124,5 @@
     }
     renderAll();
   </script>
-  <script>
-(function () {
-  // 1) Restore 3-Language Switch (KM / EN / ZH)
-  const LANG_MAP = {
-    km: {
-      brandH1: 'Powanda Lighting — ប្រព័ន្ធ HR & Admin',
-      brandSub: 'Audit-[HR-04] Session Auth • ផ្ទាំងសង្ខេប & Reports',
-      tabDashboard: 'ផ្ទាំងសង្ខេប & Graph',
-      tabDaily: 'ការងារប្រចាំថ្ងៃ (D-01–D-04)',
-      tabTraining: 'កំណត់ត្រាបណ្តុះបណ្តាល',
-      tabEvaluations: 'វាយតម្លៃប្រធានក្រុម & QC',
-      tabReports: 'របាយការណ៍ (Reports)',
-      tabSettings: 'ការកំណត់ Session',
-      logout: 'ចាកចេញ (Logout)',
-      repTitle: 'របាយការណ៍ HR & Admin (Export / Print)',
-      repDaily: 'ការងារប្រចាំថ្ងៃរួចរាល់',
-      repTrain: 'វគ្គបណ្តុះបណ្តាលសរុប',
-      repEval: 'ការវាយតម្លៃប្រចាំខែ',
-      btnCsvAudit: '⬇ Export Audit_Log (CSV)',
-      btnCsvTrain: '⬇ Export Training_Log (CSV)',
-      btnCsvEval: '⬇ Export Evaluation (CSV)',
-      btnPrint: '🖨 Print / Save PDF'
-    },
-    en: {
-      brandH1: 'Powanda Lighting — HR & Admin Portal',
-      brandSub: 'Audit-[HR-04] Session Auth • Dashboard & Reports',
-      tabDashboard: 'Dashboard & Graphs',
-      tabDaily: 'Daily Tasks (D-01–D-04)',
-      tabTraining: 'Training Log',
-      tabEvaluations: 'Evaluations (TL & QC)',
-      tabReports: 'Reports',
-      tabSettings: 'Session Info',
-      logout: 'Logout',
-      repTitle: 'HR & Admin Reports (Export / Print)',
-      repDaily: 'Daily Tasks Done',
-      repTrain: 'Total Trainings',
-      repEval: 'Monthly Evaluations',
-      btnCsvAudit: '⬇ Export Audit_Log (CSV)',
-      btnCsvTrain: '⬇ Export Training_Log (CSV)',
-      btnCsvEval: '⬇ Export Evaluation (CSV)',
-      btnPrint: '🖨 Print / Save PDF'
-    },
-    zh: {
-      brandH1: 'Powanda Lighting — 人事行政门户',
-      brandSub: 'Audit-[HR-04] 会话认证 • 仪表盘与报表',
-      tabDashboard: '仪表盘与图表',
-      tabDaily: '每日任务 (D-01–D-04)',
-      tabTraining: '培训记录',
-      tabEvaluations: '月度评估 (组长 & QC)',
-      tabReports: '报表 (Reports)',
-      tabSettings: '会话设置',
-      logout: '退出登录 (Logout)',
-      repTitle: '人事行政报表（导出 / 打印）',
-      repDaily: '今日已完成任务',
-      repTrain: '培训总场次',
-      repEval: '月度评估数',
-      btnCsvAudit: '⬇ 导出 Audit_Log (CSV)',
-      btnCsvTrain: '⬇ 导出 Training_Log (CSV)',
-      btnCsvEval: '⬇ 导出 Evaluation (CSV)',
-      btnPrint: '🖨 打印 / 保存 PDF'
-    }
-  };
-
-  // 2) Inject Reports Tab & Panel
-  const navTabs = document.querySelector('.nav-tabs');
-  const mainEl = document.querySelector('main.container');
-  const settingsBtn = document.getElementById('tabSettingsBtn');
-  if (navTabs && mainEl && !document.getElementById('panel-reports')) {
-    const repBtn = document.createElement('button');
-    repBtn.className = 'tab-btn';
-    repBtn.dataset.tab = 'reports';
-    repBtn.id = 'tabReportsBtn';
-    repBtn.textContent = LANG_MAP.km.tabReports;
-    navTabs.insertBefore(repBtn, settingsBtn || null);
-
-    const repPanel = document.createElement('section');
-    repPanel.id = 'panel-reports';
-    repPanel.className = 'panel';
-    repPanel.innerHTML = `
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title" id="repTitleEl">${LANG_MAP.km.repTitle}</h2>
-          <button type="button" class="btn btn-primary btn-sm" id="btnPrintReport">${LANG_MAP.km.btnPrint}</button>
-        </div>
-        <div class="kpi-grid" style="margin-bottom:14px;">
-          <div class="kpi-card">
-            <div class="kpi-label" id="repDailyLbl">${LANG_MAP.km.repDaily}</div>
-            <div class="kpi-value" id="repDailyVal">0 / 4</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label" id="repTrainLbl">${LANG_MAP.km.repTrain}</div>
-            <div class="kpi-value" id="repTrainVal">0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label" id="repEvalLbl">${LANG_MAP.km.repEval}</div>
-            <div class="kpi-value" id="repEvalVal">0</div>
-          </div>
-        </div>
-        <div class="actions-row">
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportAudit">${LANG_MAP.km.btnCsvAudit}</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportTrain">${LANG_MAP.km.btnCsvTrain}</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportEval">${LANG_MAP.km.btnCsvEval}</button>
-        </div>
-      </div>
-    `;
-    mainEl.appendChild(repPanel);
-
-    repBtn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      repBtn.classList.add('active');
-      repPanel.classList.add('active');
-      updateReportStats();
-    });
-  }
-
-  function updateReportStats() {
-    if (typeof state === 'undefined') return;
-    const dVal = document.getElementById('kpiDailyVal')?.textContent || '0 / 4';
-    const rD = document.getElementById('repDailyVal');
-    const rT = document.getElementById('repTrainVal');
-    const rE = document.getElementById('repEvalVal');
-    if (rD) rD.textContent = dVal;
-    if (rT) rT.textContent = String((state.trainings || []).length);
-    if (rE) rE.textContent = String((state.evaluations || []).length);
-  }
-
-  function downloadCsv(filename, rows) {
-    if (!rows || !rows.length) {
-      if (typeof showToast === 'function') showToast('No data to export', 'error');
-      return;
-    }
-    const keys = Object.keys(rows[0]);
-    const csv = [
-      keys.join(','),
-      ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))
-    ].join('\n');
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
-
-  document.getElementById('btnExportAudit')?.addEventListener('click', () => {
-    downloadCsv(`Powanda_Audit_Log_${new Date().toISOString().slice(0,10)}.csv`, state.auditLog || []);
-  });
-  document.getElementById('btnExportTrain')?.addEventListener('click', () => {
-    downloadCsv(`Powanda_Training_Log_${new Date().toISOString().slice(0,10)}.csv`, state.trainings || []);
-  });
-  document.getElementById('btnExportEval')?.addEventListener('click', () => {
-    downloadCsv(`Powanda_Monthly_Evaluation_${new Date().toISOString().slice(0,10)}.csv`, state.evaluations || []);
-  });
-  document.getElementById('btnPrintReport')?.addEventListener('click', () => {
-    updateReportStats();
-    window.print();
-  });
-
-  // 3) Apply Language Function
-  function setPortalLang(lang) {
-    const d = LANG_MAP[lang] || LANG_MAP.km;
-    try { localStorage.setItem('powanda_lang', lang); } catch (_) {}
-    document.documentElement.lang = lang;
-
-    const h1 = document.querySelector('.brand-text h1');
-    const sub = document.querySelector('.brand-text span');
-    if (h1) h1.textContent = d.brandH1;
-    if (sub) sub.textContent = d.brandSub;
-
-    const tabMap = {
-      dashboard: d.tabDashboard,
-      daily: d.tabDaily,
-      training: d.tabTraining,
-      evaluations: d.tabEvaluations,
-      reports: d.tabReports,
-      settings: d.tabSettings
-    };
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      const k = btn.dataset.tab;
-      if (tabMap[k]) btn.textContent = tabMap[k];
-    });
-
-    const lo = document.getElementById('btnLogout');
-    if (lo) lo.textContent = d.logout;
-
-    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-    setTxt('repTitleEl', d.repTitle);
-    setTxt('repDailyLbl', d.repDaily);
-    setTxt('repTrainLbl', d.repTrain);
-    setTxt('repEvalLbl', d.repEval);
-    setTxt('btnExportAudit', d.btnCsvAudit);
-    setTxt('btnExportTrain', d.btnCsvTrain);
-    setTxt('btnExportEval', d.btnCsvEval);
-    setTxt('btnPrintReport', d.btnPrint);
-
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === lang);
-    });
-  }
-
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      setPortalLang(lang);
-      if (typeof postToApi === 'function' && typeof session !== 'undefined' && session?.token) {
-        postToApi('update_preferred_lang', { preferred_lang: lang }).catch(() => {});
-      }
-    });
-  });
-
-  const savedLang = (() => { try { return localStorage.getItem('powanda_lang') || 'km'; } catch (_) { return 'km'; } })();
-  setPortalLang(savedLang);
-  updateReportStats();
-})();
-</script>
 </body>
 </html>
