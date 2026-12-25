@@ -757,9 +757,14 @@
       window.session = activeSession;
       const dict = I18N[state.lang] || I18N.km;
       const dot = document.getElementById('connDot');
-      if (activeSession && (activeSession.actor || activeSession.username)) {
+      const kpiActor = (document.getElementById('kpiActorVal')?.textContent || '').trim();
+      const kpiRole = (document.getElementById('kpiRoleVal')?.textContent || '').trim();
+      const actor = activeSession?.actor || activeSession?.username || (kpiActor && kpiActor !== '-' ? kpiActor : '');
+      const role = activeSession?.role || (kpiRole && kpiRole !== '-' ? kpiRole : '');
+
+      if (actor) {
         if (dot) dot.classList.add('connected');
-        setText('sessionUserLabel', `${activeSession.actor || activeSession.username} • ${activeSession.role || 'User'}`);
+        setText('sessionUserLabel', role ? `${actor} • ${role}` : actor);
       } else {
         if (dot) dot.classList.remove('connected');
         setText('sessionUserLabel', dict.notSignedIn);
@@ -1128,17 +1133,6 @@
     document.getElementById('evalFilterRole').addEventListener('change', () => renderAll(false));
     document.getElementById('btnSyncGet').addEventListener('click', () => syncFromApi(false));
     window.addEventListener('resize', moveTabIndicator);
-
-    const userLabelEl = document.getElementById('sessionUserLabel');
-    if (userLabelEl) {
-      new MutationObserver(() => {
-        const activeSession = session || loadSession();
-        const expected = activeSession && (activeSession.actor || activeSession.username)
-          ? `${activeSession.actor || activeSession.username} • ${activeSession.role || 'User'}`
-          : (I18N[state.lang] || I18N.km).notSignedIn;
-        if (userLabelEl.textContent !== expected) userLabelEl.textContent = expected;
-      }).observe(userLabelEl, { childList: true, characterData: true, subtree: true });
-    }
 
     document.getElementById('dailyDate').value = todayStr();
     document.getElementById('trDate').value = todayStr();
