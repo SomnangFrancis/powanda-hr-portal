@@ -271,9 +271,22 @@
         margin-bottom: 14px;
         font-size: 13px;
       }
-      #printSheet table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      #printSheet table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 28px; }
       #printSheet th, #printSheet td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
       #printSheet th { background: #f1f5f9; color: #0f172a; }
+      #printSheet .ps-sigs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+        margin-top: 26px;
+        page-break-inside: avoid;
+      }
+      #printSheet .ps-sig-box {
+        border-top: 1px solid #334155;
+        padding-top: 8px;
+        font-size: 12px;
+        color: #0f172a;
+      }
     }
   </style>
 </head>
@@ -290,6 +303,16 @@
         <thead id="psHead"></thead>
         <tbody id="psBody"></tbody>
       </table>
+    </div>
+    <div class="ps-sigs">
+      <div class="ps-sig-box">
+        <strong>HR & Compliance Manager</strong><br />
+        Signature / Date (SMETA / BSCI)
+      </div>
+      <div class="ps-sig-box">
+        <strong>Admin Director (Powanda Lighting)</strong><br />
+        Approved By / Date
+      </div>
     </div>
   </div>
 
