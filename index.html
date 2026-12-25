@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Powanda Lighting — HR & Admin Portal v11</title>
+  <title>Powanda Lighting — HR & Admin Portal v12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
       --danger-bg: #fef2f2;
       --radius: 12px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.09);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -41,14 +41,16 @@
       min-height: 100vh;
     }
 
-    /* Animations */
+    /* Motion Keyframes */
     @keyframes panelIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    @keyframes cardStagger {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes shimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
@@ -57,107 +59,107 @@
       0% { background: #dcfce7; }
       100% { background: transparent; }
     }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
     /* Login Overlay */
     .auth-screen {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #0f2036 0%, #1e3a5f 58%, #1d4ed8 100%);
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      z-index: 200;
-      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #0d1d31 0%, #1e3a5f 56%, #1d4ed8 100%);
+      display: grid; place-items: center; padding: 20px; z-index: 200;
+      transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
     }
     .auth-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .auth-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
-      animation: panelIn 0.32s var(--ease);
+      width: 100%; max-width: 420px; background: var(--surface); border-radius: 16px;
+      padding: 28px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      animation: cardStagger 0.35s var(--ease);
     }
     .auth-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
     .auth-badge {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--primary); color: #fff;
+      width: 44px; height: 44px; border-radius: 12px; background: var(--primary); color: #fff;
       display: grid; place-items: center; font-weight: 700; font-size: 17px;
     }
     .auth-head h2 { font-size: 18px; color: var(--primary); }
     .auth-head p { font-size: 12px; color: var(--text-muted); }
 
-    /* Header */
+    /* Top Header */
     .topbar {
-      background: var(--primary); color: #fff;
-      padding: 14px 20px;
+      background: var(--primary); color: #fff; padding: 14px 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       position: sticky; top: 0; z-index: 50; box-shadow: var(--shadow-md);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.14);
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(255, 255, 255, 0.14);
       display: grid; place-items: center; font-weight: 700; font-size: 16px;
     }
-    .brand-text h1 { font-size: 16px; font-weight: 700; line-height: 1.25; }
-    .brand-text span { font-size: 12px; color: rgba(255, 255, 255, 0.78); }
+    .brand-text h1 { font-size: 16px; font-weight: 700; line-height: 1.25; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .version-chip {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+    .brand-text span.sub { font-size: 12px; color: rgba(255, 255, 255, 0.78); }
 
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .status-pill {
       font-size: 12px; padding: 5px 10px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      display: flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.12); display: flex; align-items: center; gap: 7px;
     }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .status-dot.connected { background: #10b981; animation: pulseDot 2.2s infinite; }
 
-    .lang-switch {
-      display: flex; background: rgba(255, 255, 255, 0.12);
-      border-radius: 8px; padding: 3px; gap: 2px;
-    }
+    .lang-switch { display: flex; background: rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 3px; gap: 2px; }
     .lang-btn {
       border: none; background: transparent; color: rgba(255, 255, 255, 0.85);
-      font-family: inherit; font-size: 12px; font-weight: 600;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer;
-      transition: background 0.18s var(--ease), color 0.18s var(--ease), transform 0.12s var(--ease);
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.12s var(--ease);
     }
-    .lang-btn:active { transform: scale(0.95); }
+    .lang-btn:active { transform: scale(0.94); }
     .lang-btn.active { background: #fff; color: var(--primary); }
 
-    /* Nav Tabs */
+    /* Tabs + Sliding Indicator */
     .nav-wrap { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 20px; overflow-x: auto; }
-    .nav-tabs { display: flex; gap: 4px; max-width: 1200px; margin: 0 auto; }
+    .nav-tabs { position: relative; display: flex; gap: 4px; max-width: 1200px; margin: 0 auto; }
     .tab-btn {
       border: none; background: transparent; color: var(--text-muted);
-      font-family: inherit; font-size: 14px; font-weight: 600;
-      padding: 14px 16px; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap;
-      transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+      font-family: inherit; font-size: 14px; font-weight: 600; padding: 14px 16px; cursor: pointer; white-space: nowrap;
+      transition: color 0.2s var(--ease), background 0.2s var(--ease);
     }
     .tab-btn:hover { color: var(--primary); background: var(--surface-2); }
-    .tab-btn.active { color: var(--primary); border-bottom-color: var(--gold); }
+    .tab-btn.active { color: var(--primary); }
+    .tab-indicator {
+      position: absolute; bottom: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px;
+      transition: transform 0.28s var(--ease), width 0.28s var(--ease);
+    }
 
-    /* Container & Panels */
+    /* Main & Panels */
     .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
     .panel { display: none; }
-    .panel.active { display: block; animation: panelIn 0.24s var(--ease); }
+    .panel.active { display: block; animation: panelIn 0.26s var(--ease); }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
     .kpi-card, .card, .task-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
     }
+    .panel.active .kpi-card { animation: cardStagger 0.34s var(--ease) both; }
+    .panel.active .kpi-card:nth-child(2) { animation-delay: 55ms; }
+    .panel.active .kpi-card:nth-child(3) { animation-delay: 110ms; }
+    .panel.active .kpi-card:nth-child(4) { animation-delay: 165ms; }
     .kpi-card { padding: 18px; }
-    .kpi-card:hover, .task-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
+    .kpi-card:hover, .task-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
     .kpi-label { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 6px; }
     .kpi-value { font-size: 28px; font-weight: 700; color: var(--primary); }
     .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-    .progress-track { height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--success)); transition: width 0.45s var(--ease); }
+    .progress-track { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--success)); transition: width 0.55s var(--ease); }
 
     .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 20px; }
     .chart-box { position: relative; height: 260px; }
@@ -170,11 +172,11 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
     .field input, .field select {
-      font-family: inherit; font-size: 14px; padding: 9px 11px;
-      border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); outline: none;
+      font-family: inherit; font-size: 14px; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 8px; background: #fff; color: var(--text); outline: none;
       transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
     }
-    .field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
     .field.full { grid-column: 1 / -1; }
 
     .btn {
@@ -184,7 +186,7 @@
       transition: transform 0.14s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease);
     }
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
@@ -202,7 +204,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
     th { background: var(--surface-2); color: var(--text-muted); font-weight: 600; white-space: nowrap; }
-    tr.flash-row { animation: rowFlash 1.4s var(--ease); }
+    tr.flash-row { animation: rowFlash 1.6s var(--ease); }
 
     .skeleton-bar {
       height: 14px; border-radius: 6px;
@@ -224,7 +226,7 @@
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
       padding: 12px 18px; border-radius: 10px; font-size: 13px; z-index: 300;
-      opacity: 0; transform: translateY(12px); pointer-events: none; transition: 0.22s var(--ease);
+      opacity: 0; transform: translateY(14px); pointer-events: none; transition: 0.24s var(--ease);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
     .toast.success { background: var(--success); }
@@ -246,8 +248,8 @@
       <div class="auth-head">
         <div class="auth-badge">PL</div>
         <div>
-          <h2 data-i18n="loginTitle">Powanda HR Portal Login</h2>
-          <p data-i18n="loginSub">BSCI / SMETA Audit-Ready Session Auth</p>
+          <h2 data-i18n="loginTitle">ចូលប្រព័ន្ធ Powanda HR</h2>
+          <p data-i18n="loginSub">BSCI / SMETA Session Auth</p>
         </div>
       </div>
       <div class="form-grid" style="grid-template-columns: 1fr;">
@@ -256,11 +258,11 @@
           <input type="url" id="loginApiUrl" value="https://graceful-walnut-809183.hostingersite.com/webhook/powanda-hr-api" required />
         </div>
         <div class="field">
-          <label data-i18n="userLbl">Username</label>
+          <label data-i18n="userLbl">ឈ្មោះគណនី</label>
           <input type="text" id="loginUser" placeholder="admin.phalla" required autocomplete="username" />
         </div>
         <div class="field">
-          <label data-i18n="passLbl">Password</label>
+          <label data-i18n="passLbl">ពាក្យសម្ងាត់</label>
           <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" />
         </div>
       </div>
@@ -275,14 +277,17 @@
     <div class="brand">
       <div class="brand-logo">PL</div>
       <div class="brand-text">
-        <h1 data-i18n="brandH1">Powanda Lighting — ប្រព័ន្ធ HR & Admin</h1>
-        <span data-i18n="brandSub">Audit-[HR-04] Session Auth • ផ្ទាំងសង្ខេប & Reports</span>
+        <h1>
+          <span data-i18n="brandH1">Powanda Lighting — ប្រព័ន្ធ HR & Admin</span>
+          <span class="version-chip">v12 • 2026-12-25</span>
+        </h1>
+        <span class="sub" data-i18n="brandSub">Audit-[HR-04] Session Auth • ផ្ទាំងសង្ខេប & Reports</span>
       </div>
     </div>
     <div class="topbar-right">
       <div class="status-pill">
         <span class="status-dot" id="connDot"></span>
-        <span id="sessionUserLabel">Not Signed In</span>
+        <span id="sessionUserLabel" data-i18n="notSignedIn">Not Signed In</span>
       </div>
       <div class="lang-switch">
         <button type="button" class="lang-btn active" data-lang="km">ខ្មែរ</button>
@@ -295,13 +300,14 @@
 
   <!-- Navigation Tabs -->
   <nav class="nav-wrap">
-    <div class="nav-tabs">
+    <div class="nav-tabs" id="navTabs">
       <button type="button" class="tab-btn active" data-tab="dashboard" data-i18n="tabDashboard">ផ្ទាំងសង្ខេប & Graph</button>
       <button type="button" class="tab-btn" data-tab="daily" data-i18n="tabDaily">ការងារប្រចាំថ្ងៃ (D-01–D-04)</button>
       <button type="button" class="tab-btn" data-tab="training" data-i18n="tabTraining">កំណត់ត្រាបណ្តុះបណ្តាល</button>
       <button type="button" class="tab-btn" data-tab="evaluations" data-i18n="tabEvaluations">វាយតម្លៃប្រធានក្រុម & QC</button>
       <button type="button" class="tab-btn" data-tab="reports" data-i18n="tabReports">របាយការណ៍ (Reports)</button>
       <button type="button" class="tab-btn" data-tab="settings" id="tabSettingsBtn" data-i18n="tabSettings">ការកំណត់ Session</button>
+      <div class="tab-indicator" id="tabIndicator"></div>
     </div>
   </nav>
 
@@ -343,7 +349,7 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title" data-i18n="chartTrainTitle">សមាមាត្រអ្នកចូលរួមបណ្តុះបណ្តាល</h2>
-            <span class="badge badge-green">Female vs Male</span>
+            <span class="badge badge-green" data-i18n="chartTrainBadge">Female vs Male</span>
           </div>
           <div class="chart-box"><canvas id="trainingChart"></canvas></div>
         </div>
@@ -352,20 +358,14 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title" data-i18n="auditTitle">សកម្មភាពចុងក្រោយ (Audit_Log)</h2>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" id="btnSyncGet" data-i18n="btnSync">↻ ទាញទិន្នន័យ (GET)</button>
-          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnSyncGet" data-i18n="btnSync">↻ ទាញទិន្នន័យ (GET)</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th data-i18n="thTime">ម៉ោង</th>
-                <th data-i18n="thActor">អ្នកធ្វើ</th>
-                <th data-i18n="thSource">ប្រភព</th>
-                <th data-i18n="thCode">កូដ</th>
-                <th data-i18n="thStatus">ស្ថានភាព</th>
-                <th data-i18n="thNote">កំណត់ចំណាំ</th>
+                <th data-i18n="thTime">ម៉ោង</th><th data-i18n="thActor">អ្នកធ្វើ</th><th data-i18n="thSource">ប្រភព</th>
+                <th data-i18n="thCode">កូដ</th><th data-i18n="thStatus">ស្ថានភាព</th><th data-i18n="thNote">កំណត់ចំណាំ</th>
               </tr>
             </thead>
             <tbody id="auditTableBody"></tbody>
@@ -388,12 +388,12 @@
       <div class="card">
         <div class="card-header"><h2 class="card-title" data-i18n="trFormTitle">បន្ថែម / កែប្រែ វគ្គបណ្តុះបណ្តាល (Training_Log)</h2></div>
         <form id="trainingForm" class="form-grid">
-          <div class="field"><label data-i18n="trIdLbl">Training ID</label><input type="text" id="trId" data-i18n-ph="trIdPh" placeholder="TR-03" required /></div>
-          <div class="field"><label data-i18n="trCourseLbl">Course ID</label>
+          <div class="field"><label data-i18n="trIdLbl">លេខកូដវគ្គ</label><input type="text" id="trId" data-i18n-ph="trIdPh" placeholder="TR-03" required /></div>
+          <div class="field"><label data-i18n="trCourseLbl">កូដកម្មវិធី</label>
             <select id="trCourseId">
-              <option value="TM-01">TM-01 (EHS / Fire Drill)</option>
-              <option value="TM-02">TM-02 (C-TPAT Security)</option>
-              <option value="TM-03">TM-03 (HR / Labor Law)</option>
+              <option value="TM-01" data-i18n="tm01">TM-01 (EHS / Fire Drill)</option>
+              <option value="TM-02" data-i18n="tm02">TM-02 (C-TPAT Security)</option>
+              <option value="TM-03" data-i18n="tm03">TM-03 (HR / Labor Law)</option>
             </select>
           </div>
           <div class="field"><label data-i18n="trDateLbl">កាលបរិច្ឆេទ</label><input type="date" id="trDate" required /></div>
@@ -403,9 +403,12 @@
           <div class="field"><label data-i18n="trFemaleLbl">ស្រី (Female)</label><input type="number" id="trFemale" min="0" value="0" required /></div>
           <div class="field"><label data-i18n="trMaleLbl">ប្រុស (Male)</label><input type="number" id="trMale" min="0" value="0" required /></div>
           <div class="field"><label data-i18n="trStatusLbl">ស្ថានភាព</label>
-            <select id="trStatus"><option value="Completed">Completed</option><option value="Planned">Planned</option></select>
+            <select id="trStatus">
+              <option value="Completed" data-i18n="stCompleted">Completed</option>
+              <option value="Planned" data-i18n="stPlanned">Planned</option>
+            </select>
           </div>
-          <div class="field"><label data-i18n="trEvLbl">Evidence Link</label><input type="text" id="trEvidence" /></div>
+          <div class="field"><label data-i18n="trEvLbl">តំណភ្ជាប់ភស្តុតាង</label><input type="text" id="trEvidence" /></div>
           <div class="field full"><div class="actions-row"><button type="submit" class="btn btn-primary" id="btnSaveTraining" data-i18n="btnSaveTr">រក្សាទុកវគ្គបណ្តុះបណ្តាល</button></div></div>
         </form>
       </div>
@@ -415,13 +418,9 @@
           <table>
             <thead>
               <tr>
-                <th>ID</th>
-                <th data-i18n="thCourse">Course</th>
-                <th data-i18n="thDate">កាលបរិច្ឆេទ</th>
-                <th data-i18n="thTopic">ប្រធានបទ</th>
-                <th data-i18n="thTrainer">អ្នកបង្រៀន</th>
-                <th>F / M / Total</th>
-                <th data-i18n="thStatus">ស្ថានភាព</th>
+                <th>ID</th><th data-i18n="thCourse">កម្មវិធី</th><th data-i18n="thDate">កាលបរិច្ឆេទ</th>
+                <th data-i18n="thTopic">ប្រធានបទ</th><th data-i18n="thTrainer">អ្នកបង្រៀន</th>
+                <th data-i18n="thFmt">F / M / Total</th><th data-i18n="thStatus">ស្ថានភាព</th>
               </tr>
             </thead>
             <tbody id="trainingTableBody"></tbody>
@@ -437,13 +436,20 @@
           <div class="field"><label>Eval ID</label><input type="text" id="evId" placeholder="EV-03" required /></div>
           <div class="field"><label data-i18n="evMonthLbl">ខែ</label><input type="month" id="evMonth" value="2026-12" required /></div>
           <div class="field"><label data-i18n="evNameLbl">ឈ្មោះបុគ្គលិក</label><input type="text" id="evName" required /></div>
-          <div class="field"><label data-i18n="evRoleLbl">តួនាទី</label><select id="evRole"><option value="Team Leader">Team Leader</option><option value="QC">QC</option></select></div>
+          <div class="field"><label data-i18n="evRoleLbl">តួនាទី</label>
+            <select id="evRole"><option value="Team Leader">Team Leader</option><option value="QC">QC</option></select>
+          </div>
           <div class="field"><label data-i18n="evDeptLbl">ផ្នែក / Line</label><input type="text" id="evDept" required /></div>
           <div class="field"><label>Attendance (0-100)</label><input type="number" id="evAtt" min="0" max="100" value="90" required /></div>
           <div class="field"><label>Quality / Output (0-100)</label><input type="number" id="evQual" min="0" max="100" value="88" required /></div>
           <div class="field"><label>EHS / 5S (0-100)</label><input type="number" id="evEhs" min="0" max="100" value="92" required /></div>
-          <div class="field"><label data-i18n="evStatusLbl">ស្ថានភាព</label><select id="evStatus"><option value="Draft">Draft</option><option value="Approved">Approved (Admin)</option></select></div>
-          <div class="field"><label data-i18n="trEvLbl">Evidence Link</label><input type="text" id="evEvidence" /></div>
+          <div class="field"><label data-i18n="evStatusLbl">ស្ថានភាព</label>
+            <select id="evStatus">
+              <option value="Draft" data-i18n="stDraft">Draft</option>
+              <option value="Approved" data-i18n="stApproved">Approved (Admin)</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="trEvLbl">តំណភ្ជាប់ភស្តុតាង</label><input type="text" id="evEvidence" /></div>
           <div class="field full"><div class="actions-row"><button type="submit" class="btn btn-primary" id="btnSaveEval" data-i18n="btnSaveEv">រក្សាទុកការវាយតម្លៃ</button><span class="helper" id="evalPreview">Preview: Avg 90.0 • Grade A</span></div></div>
         </form>
       </div>
@@ -451,7 +457,9 @@
         <div class="card-header">
           <h2 class="card-title" data-i18n="evListTitle">តារាងវាយតម្លៃប្រចាំខែ</h2>
           <select id="evalFilterRole" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;">
-            <option value="ALL">All Roles</option><option value="Team Leader">Team Leader</option><option value="QC">QC</option>
+            <option value="ALL" data-i18n="allRoles">All Roles</option>
+            <option value="Team Leader">Team Leader</option>
+            <option value="QC">QC</option>
           </select>
         </div>
         <div class="table-wrap">
@@ -512,99 +520,106 @@
         loginTitle: 'ចូលប្រព័ន្ធ Powanda HR', loginSub: 'BSCI / SMETA Session Auth',
         apiUrlLbl: 'n8n Base / API URL', userLbl: 'ឈ្មោះគណនី', passLbl: 'ពាក្យសម្ងាត់', btnSignIn: 'ចូលប្រើប្រព័ន្ធ (Sign In)',
         brandH1: 'Powanda Lighting — ប្រព័ន្ធ HR & Admin', brandSub: 'Audit-[HR-04] Session Auth • ផ្ទាំងសង្ខេប & Reports',
-        logout: 'ចាកចេញ (Logout)', tabDashboard: 'ផ្ទាំងសង្ខេប & Graph', tabDaily: 'ការងារប្រចាំថ្ងៃ (D-01–D-04)',
+        notSignedIn: 'មិនទាន់ចូលប្រើ', logout: 'ចាកចេញ (Logout)',
+        tabDashboard: 'ផ្ទាំងសង្ខេប & Graph', tabDaily: 'ការងារប្រចាំថ្ងៃ (D-01–D-04)',
         tabTraining: 'កំណត់ត្រាបណ្តុះបណ្តាល', tabEvaluations: 'វាយតម្លៃប្រធានក្រុម & QC',
         tabReports: 'របាយការណ៍ (Reports)', tabSettings: 'ការកំណត់ Session',
         kpiDaily: 'ការងារប្រចាំថ្ងៃរួចរាល់', kpiTraining: 'វគ្គបណ្តុះបណ្តាលសរុប', kpiTrainSub: 'អ្នកចូលរួមសរុប៖',
         kpiEval: 'ការវាយតម្លៃប្រចាំខែ', kpiEvalSub: 'ពិន្ទុមធ្យម៖', kpiRole: 'តួនាទីអ្នកប្រើ',
         chartDailyTitle: 'ស្ថានភាពការងារប្រចាំថ្ងៃ (D-01–D-04)', chartTrainTitle: 'សមាមាត្រអ្នកចូលរួមបណ្តុះបណ្តាល',
+        chartTrainBadge: 'ស្រី vs ប្រុស', chartDone: 'រួចរាល់', chartPending: 'រង់ចាំ', chartFemale: 'ស្រី', chartMale: 'ប្រុស',
         auditTitle: 'សកម្មភាពចុងក្រោយ (Audit_Log)', btnSync: '↻ ទាញទិន្នន័យ (GET)',
         thTime: 'ម៉ោង', thActor: 'អ្នកធ្វើ', thSource: 'ប្រភព', thCode: 'កូដ', thStatus: 'ស្ថានភាព', thNote: 'កំណត់ចំណាំ',
         dailyTitle: 'កត់ត្រាការងារប្រចាំថ្ងៃ (ផ្ញើទៅ Audit_Log)', trFormTitle: 'បន្ថែម / កែប្រែ វគ្គបណ្តុះបណ្តាល (Training_Log)',
         trIdLbl: 'លេខកូដវគ្គ', trIdPh: 'ឧ. TR-03', trCourseLbl: 'កូដកម្មវិធី', trDateLbl: 'កាលបរិច្ឆេទ',
         trCatLbl: 'ប្រភេទ', trCatPh: 'EHS / C-TPAT', trTopicLbl: 'ប្រធានបទ', trTrainerLbl: 'អ្នកបង្រៀន',
         trFemaleLbl: 'ស្រី (Female)', trMaleLbl: 'ប្រុស (Male)', trStatusLbl: 'ស្ថានភាព', trEvLbl: 'តំណភ្ជាប់ភស្តុតាង',
+        tm01: 'TM-01 (សុវត្ថិភាព / ពន្លត់អគ្គិភ័យ)', tm02: 'TM-02 (សន្តិសុខ C-TPAT)', tm03: 'TM-03 (ច្បាប់ការងារ HR)',
+        stCompleted: 'រួចរាល់', stPlanned: 'បានគ្រោង', stDraft: 'ព្រាង', stApproved: 'បានអនុម័ត (Admin)', allRoles: 'គ្រប់តួនាទី',
         btnSaveTr: 'រក្សាទុកវគ្គបណ្តុះបណ្តាល', trListTitle: 'បញ្ជីវគ្គបណ្តុះបណ្តាល',
-        thCourse: 'កម្មវិធី', thDate: 'កាលបរិច្ឆេទ', thTopic: 'ប្រធានបទ', thTrainer: 'អ្នកបង្រៀន',
+        thCourse: 'កម្មវិធី', thDate: 'កាលបរិច្ឆេទ', thTopic: 'ប្រធានបទ', thTrainer: 'អ្នកបង្រៀន', thFmt: 'ស្រី / ប្រុស / សរុប',
         evFormTitle: 'វាយតម្លៃប្រចាំខែ (Team Leader & QC)', evMonthLbl: 'ខែ', evNameLbl: 'ឈ្មោះបុគ្គលិក',
         evRoleLbl: 'តួនាទី', evDeptLbl: 'ផ្នែក / Line', evStatusLbl: 'ស្ថានភាព', btnSaveEv: 'រក្សាទុកការវាយតម្លៃ',
         evListTitle: 'តារាងវាយតម្លៃប្រចាំខែ', thName: 'ឈ្មោះ',
         repTitle: 'របាយការណ៍ HR & Admin (Export / Print)', btnPrint: '🖨 Print / Save PDF',
         btnCsvAudit: '⬇ Export Audit_Log (CSV)', btnCsvTrain: '⬇ Export Training_Log (CSV)', btnCsvEval: '⬇ Export Evaluation (CSV)',
-        markDone: 'Mark Done', doneText: '✓ Done'
+        markDone: 'កត់រួចរាល់', doneText: '✓ រួចរាល់', pendingText: 'រង់ចាំ', syncedToast: 'បាន Sync រួចរាល់', noRecords: 'មិនមានទិន្នន័យ'
       },
       en: {
         loginTitle: 'Powanda HR Portal Login', loginSub: 'BSCI / SMETA Audit-Ready Session Auth',
         apiUrlLbl: 'n8n Base / API URL', userLbl: 'Username', passLbl: 'Password', btnSignIn: 'Sign In',
         brandH1: 'Powanda Lighting — HR & Admin Portal', brandSub: 'Audit-[HR-04] Session Auth • Dashboard & Reports',
-        logout: 'Logout', tabDashboard: 'Dashboard & Graphs', tabDaily: 'Daily Tasks (D-01–D-04)',
+        notSignedIn: 'Not Signed In', logout: 'Logout',
+        tabDashboard: 'Dashboard & Graphs', tabDaily: 'Daily Tasks (D-01–D-04)',
         tabTraining: 'Training Log', tabEvaluations: 'Evaluations (TL & QC)',
         tabReports: 'Reports', tabSettings: 'Session Info',
         kpiDaily: 'Daily Tasks Done', kpiTraining: 'Total Trainings', kpiTrainSub: 'Total Trainees:',
         kpiEval: 'Monthly Evaluations', kpiEvalSub: 'Average Score:', kpiRole: 'User Role',
         chartDailyTitle: 'Daily Task Status (D-01–D-04)', chartTrainTitle: 'Training Participation',
+        chartTrainBadge: 'Female vs Male', chartDone: 'Done', chartPending: 'Pending', chartFemale: 'Female', chartMale: 'Male',
         auditTitle: 'Recent Activity (Audit_Log)', btnSync: '↻ Sync Data (GET)',
         thTime: 'Time', thActor: 'Actor', thSource: 'Source', thCode: 'Code', thStatus: 'Status', thNote: 'Note',
         dailyTitle: 'Daily Checklist (Syncs to Audit_Log)', trFormTitle: 'Add / Update Training (Training_Log)',
         trIdLbl: 'Training ID', trIdPh: 'e.g. TR-03', trCourseLbl: 'Course ID', trDateLbl: 'Date',
         trCatLbl: 'Category', trCatPh: 'EHS / C-TPAT', trTopicLbl: 'Topic', trTrainerLbl: 'Trainer',
         trFemaleLbl: 'Female', trMaleLbl: 'Male', trStatusLbl: 'Status', trEvLbl: 'Evidence Link',
+        tm01: 'TM-01 (EHS / Fire Drill)', tm02: 'TM-02 (C-TPAT Security)', tm03: 'TM-03 (HR / Labor Law)',
+        stCompleted: 'Completed', stPlanned: 'Planned', stDraft: 'Draft', stApproved: 'Approved (Admin)', allRoles: 'All Roles',
         btnSaveTr: 'Save Training Log', trListTitle: 'Training Log List',
-        thCourse: 'Course', thDate: 'Date', thTopic: 'Topic', thTrainer: 'Trainer',
+        thCourse: 'Course', thDate: 'Date', thTopic: 'Topic', thTrainer: 'Trainer', thFmt: 'F / M / Total',
         evFormTitle: 'Monthly Evaluation (Team Leader & QC)', evMonthLbl: 'Month', evNameLbl: 'Employee Name',
         evRoleLbl: 'Role', evDeptLbl: 'Department / Line', evStatusLbl: 'Status', btnSaveEv: 'Save Evaluation',
         evListTitle: 'Monthly Evaluation Table', thName: 'Name',
         repTitle: 'HR & Admin Reports (Export / Print)', btnPrint: '🖨 Print / Save PDF',
         btnCsvAudit: '⬇ Export Audit_Log (CSV)', btnCsvTrain: '⬇ Export Training_Log (CSV)', btnCsvEval: '⬇ Export Evaluation (CSV)',
-        markDone: 'Mark Done', doneText: '✓ Done'
+        markDone: 'Mark Done', doneText: '✓ Done', pendingText: 'Pending', syncedToast: 'Synced', noRecords: 'No records'
       },
       zh: {
         loginTitle: 'Powanda HR 登录', loginSub: 'BSCI / SMETA 会话认证门户',
         apiUrlLbl: 'n8n 基础 / API 地址', userLbl: '用户名', passLbl: '密码', btnSignIn: '登录 (Sign In)',
         brandH1: 'Powanda Lighting — 人事行政门户', brandSub: 'Audit-[HR-04] 会话认证 • 仪表盘与报表',
-        logout: '退出登录', tabDashboard: '仪表盘与图表', tabDaily: '每日任务 (D-01–D-04)',
+        notSignedIn: '未登录', logout: '退出登录',
+        tabDashboard: '仪表盘与图表', tabDaily: '每日任务 (D-01–D-04)',
         tabTraining: '培训记录', tabEvaluations: '月度评估 (组长 & QC)',
         tabReports: '报表 (Reports)', tabSettings: '会话设置',
         kpiDaily: '今日已完成任务', kpiTraining: '培训总场次', kpiTrainSub: '参训总人数：',
         kpiEval: '月度评估数', kpiEvalSub: '平均分：', kpiRole: '用户角色',
         chartDailyTitle: '每日任务状态 (D-01–D-04)', chartTrainTitle: '培训参训比例',
+        chartTrainBadge: '女 vs 男', chartDone: '已完成', chartPending: '待处理', chartFemale: '女', chartMale: '男',
         auditTitle: '最新操作记录 (Audit_Log)', btnSync: '↻ 同步数据 (GET)',
         thTime: '时间', thActor: '操作人', thSource: '来源', thCode: '编号', thStatus: '状态', thNote: '备注',
         dailyTitle: '每日任务清单（同步至 Audit_Log）', trFormTitle: '新增 / 更新培训记录 (Training_Log)',
         trIdLbl: '培训编号', trIdPh: '例如 TR-03', trCourseLbl: '课程编号', trDateLbl: '日期',
         trCatLbl: '类别', trCatPh: 'EHS / C-TPAT', trTopicLbl: '主题', trTrainerLbl: '讲师',
         trFemaleLbl: '女员工', trMaleLbl: '男员工', trStatusLbl: '状态', trEvLbl: '凭证链接',
+        tm01: 'TM-01 (EHS / 消防演练)', tm02: 'TM-02 (C-TPAT 安防)', tm03: 'TM-03 (HR / 劳动法)',
+        stCompleted: '已完成', stPlanned: '已计划', stDraft: '草稿', stApproved: '已批准 (Admin)', allRoles: '全部岗位',
         btnSaveTr: '保存培训记录', trListTitle: '培训记录列表',
-        thCourse: '课程', thDate: '日期', thTopic: '主题', thTrainer: '讲师',
+        thCourse: '课程', thDate: '日期', thTopic: '主题', thTrainer: '讲师', thFmt: '女 / 男 / 合计',
         evFormTitle: '月度评估（组长 & QC）', evMonthLbl: '月份', evNameLbl: '员工姓名',
         evRoleLbl: '岗位', evDeptLbl: '部门 / 产线', evStatusLbl: '状态', btnSaveEv: '保存评估',
         evListTitle: '月度评估表', thName: '姓名',
         repTitle: '人事行政报表（导出 / 打印）', btnPrint: '🖨 打印 / 保存 PDF',
         btnCsvAudit: '⬇ 导出 Audit_Log (CSV)', btnCsvTrain: '⬇ 导出 Training_Log (CSV)', btnCsvEval: '⬇ 导出 Evaluation (CSV)',
-        markDone: '标记完成', doneText: '✓ 已完成'
+        markDone: '标记完成', doneText: '✓ 已完成', pendingText: '待处理', syncedToast: '已同步', noRecords: '暂无记录'
       }
     };
 
     let session = loadSession();
-    let lastFlashId = '';
+    let lastFlashKey = '';
     let state = {
-      lang: 'km',
-      dailyDone: {},
-      auditLog: [],
+      lang: 'km', dailyDone: {}, auditLog: [],
       trainings: [
         { id: 'TR-01', courseId: 'TM-01', date: '2026-12-08', category: 'EHS', topic: 'Fire Drill', trainer: 'EHS Officer', female: 42, male: 18, status: 'Completed' },
         { id: 'TR-02', courseId: 'TM-02', date: '2026-12-18', category: 'C-TPAT', topic: 'Gate Security', trainer: 'Admin Dept', female: 4, male: 12, status: 'Completed' }
       ],
       evaluations: []
     };
-    let dailyChartInstance = null;
-    let trainingChartInstance = null;
+    let dailyChart = null, trainingChart = null;
 
-    function loadSession() {
-      try { const raw = window.sessionStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
-    }
-    function saveSession(s) { window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); session = s; }
-    function clearSession() { window.sessionStorage.removeItem(SESSION_KEY); session = null; }
+    function loadSession() { try { const r = sessionStorage.getItem(SESSION_KEY); return r ? JSON.parse(r) : null; } catch (_) { return null; } }
+    function saveSession(s) { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); session = s; }
+    function clearSession() { sessionStorage.removeItem(SESSION_KEY); session = null; }
     function nowUtc7() { return new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Phnom_Penh' }); }
     function todayStr() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' }); }
     function calcGrade(avg) { return avg >= 90 ? 'A' : avg >= 80 ? 'B' : avg >= 70 ? 'C' : 'D'; }
@@ -612,29 +627,22 @@
 
     function setBtnLoading(btn, loading) {
       if (!btn) return;
-      if (loading) {
-        btn.dataset.origHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = `<span class="spinner"></span>`;
-      } else {
-        btn.disabled = false;
-        if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
-      }
+      if (loading) { btn.dataset.orig = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+      else { btn.disabled = false; if (btn.dataset.orig) btn.innerHTML = btn.dataset.orig; }
     }
-
     function showToast(msg, type = '') {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = `toast show ${type}`;
-      setTimeout(() => { el.className = 'toast'; }, 3200);
+      el.textContent = msg; el.className = `toast show ${type}`;
+      setTimeout(() => { el.className = 'toast'; }, 3000);
+    }
+    function getAuthHeaders() {
+      return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${session?.token || ''}`, 'X-Powanda-Session': session?.token || '' };
     }
 
-    function getAuthHeaders() {
-      return {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${session?.token || ''}`,
-        'X-Powanda-Session': session?.token || ''
-      };
+    function moveTabIndicator() {
+      const active = document.querySelector('.tab-btn.active');
+      const ind = document.getElementById('tabIndicator');
+      if (active && ind) { ind.style.width = `${active.offsetWidth}px`; ind.style.transform = `translateX(${active.offsetLeft}px)`; }
     }
 
     function applyI18n(lang) {
@@ -642,129 +650,50 @@
       state.lang = lang;
       try { localStorage.setItem('powanda_lang', lang); } catch (_) {}
       document.documentElement.lang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
-      });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        const key = el.dataset.i18nPh;
-        if (dict[key]) el.placeholder = dict[key];
-      });
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k]; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (dict[k]) el.placeholder = dict[k]; });
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      moveTabIndicator();
       renderAll();
     }
 
     function renderSkeletonTable() {
-      document.getElementById('auditTableBody').innerHTML = Array.from({ length: 3 }, () => `
-        <tr><td colspan="6"><div class="skeleton-bar"></div></td></tr>
-      `).join('');
+      document.getElementById('auditTableBody').innerHTML = Array.from({ length: 3 }, () => '<tr><td colspan="6"><div class="skeleton-bar"></div></td></tr>').join('');
     }
 
-    // Login
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const apiUrl = document.getElementById('loginApiUrl').value.trim().replace(/\/powanda-hr-api\/?$/, '');
-      const username = document.getElementById('loginUser').value.trim();
-      const password = document.getElementById('loginPass').value;
-      const btn = document.getElementById('btnLoginSubmit');
-      setBtnLoading(btn, true);
-      try {
-        const res = await fetch(`${apiUrl}/powanda-auth-login`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok || !data.session_token) throw new Error(data.message || 'Login failed');
-        saveSession({ apiUrl: `${apiUrl}/powanda-hr-api`, token: data.session_token, username, actor: data.name || username, role: data.role || 'Viewer' });
-        document.getElementById('authScreen').classList.add('hidden');
-        updateSessionUI();
-        await syncFromApi(true);
-        showToast(`Welcome ${session.actor}`, 'success');
-      } catch (err) {
-        showToast(err.message, 'error');
-      } finally {
-        setBtnLoading(btn, false);
-      }
-    });
-
-    // Logout
-    document.getElementById('btnLogout').addEventListener('click', async () => {
-      const baseUrl = (session?.apiUrl || '').replace(/\/powanda-hr-api\/?$/, '');
-      if (baseUrl && session?.token) {
-        try {
-          await fetch(`${baseUrl}/powanda-auth-logout`, {
-            method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ session_token: session.token })
-          });
-        } catch (_) {}
-      }
-      clearSession();
-      document.getElementById('authScreen').classList.remove('hidden');
-    });
-
-    function updateSessionUI() {
-      if (!session) return;
-      document.getElementById('sessionUserLabel').textContent = `${session.actor} • ${session.role}`;
-      document.getElementById('kpiRoleVal').textContent = session.role;
-      document.getElementById('kpiActorVal').textContent = session.actor;
-      document.getElementById('sessionInfoText').textContent = `User: ${session.username} | Actor: ${session.actor} | Role: ${session.role}`;
-      document.getElementById('tabSettingsBtn').style.display = isAdminRole(session.role) ? '' : 'none';
-    }
-
-    async function postToApi(action, payload) {
-      const res = await fetch(session.apiUrl, {
-        method: 'POST', headers: getAuthHeaders(),
-        body: JSON.stringify({ event_id: `WEB-${action}-${Date.now()}`, source: 'WEB', action, timestamp_utc7: nowUtc7(), payload })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.status === 401) { clearSession(); document.getElementById('authScreen').classList.remove('hidden'); throw new Error('Session expired'); }
-      if (!res.ok || data.ok === false) throw new Error(data.message || `HTTP ${res.status}`);
-      return data;
-    }
-
-    async function syncFromApi(silent = false) {
-      if (!session?.apiUrl || !session?.token) return;
-      renderSkeletonTable();
-      const res = await fetch(`${session.apiUrl}?action=portal_snapshot`, { method: 'GET', headers: getAuthHeaders() });
-      const data = await res.json().catch(() => ({}));
-      if (res.status === 401) { clearSession(); document.getElementById('authScreen').classList.remove('hidden'); return; }
-      if (!res.ok || data.ok === false) throw new Error(data.message || `GET ${res.status}`);
-
-      if (Array.isArray(data.audit_log)) {
-        const nextDone = {};
-        state.auditLog = data.audit_log.map(r => {
-          const ts = String(r.Timestamp_UTC7 || '').trim();
-          const task = String(r.Task_ID || '').trim();
-          const status = String(r.New_Value || 'Done').trim();
-          if (ts.slice(0, 10) && task && status.toLowerCase() === 'done') nextDone[`${ts.slice(0, 10)}|${task}`] = true;
-          return { ts, actor: r.Name || '', source: r.Source_Chat_ID || 'WEB', task, status, note: r.Result || '' };
-        }).reverse();
-        state.dailyDone = nextDone;
-      }
-      renderAll();
-      if (!silent) showToast('Synced', 'success');
-    }
-
-    function renderCharts(today) {
+    function updateCharts(today) {
       if (typeof Chart === 'undefined') return;
+      const dict = I18N[state.lang] || I18N.km;
       const doneFlags = DAILY_TASKS.map(t => (state.dailyDone[`${today}|${t.id}`] ? 1 : 0));
       const pendingFlags = DAILY_TASKS.map(t => (state.dailyDone[`${today}|${t.id}`] ? 0 : 1));
-      const dCtx = document.getElementById('dailyChart').getContext('2d');
-      if (dailyChartInstance) dailyChartInstance.destroy();
-      dailyChartInstance = new Chart(dCtx, {
-        type: 'bar',
-        data: { labels: DAILY_TASKS.map(t => t.id), datasets: [{ label: 'Done', data: doneFlags, backgroundColor: '#059669' }, { label: 'Pending', data: pendingFlags, backgroundColor: '#f59e0b' }] },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 1, ticks: { stepSize: 1 } } } }
-      });
-
       const femaleTotal = state.trainings.reduce((s, r) => s + Number(r.female || 0), 0);
       const maleTotal = state.trainings.reduce((s, r) => s + Number(r.male || 0), 0);
-      const tCtx = document.getElementById('trainingChart').getContext('2d');
-      if (trainingChartInstance) trainingChartInstance.destroy();
-      trainingChartInstance = new Chart(tCtx, {
-        type: 'doughnut',
-        data: { labels: ['Female', 'Male'], datasets: [{ data: [femaleTotal, maleTotal], backgroundColor: ['#2563eb', '#1e3a5f'] }] },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
+
+      if (!dailyChart) {
+        dailyChart = new Chart(document.getElementById('dailyChart').getContext('2d'), {
+          type: 'bar',
+          data: { labels: DAILY_TASKS.map(t => t.id), datasets: [{ label: dict.chartDone, data: doneFlags, backgroundColor: '#059669' }, { label: dict.chartPending, data: pendingFlags, backgroundColor: '#f59e0b' }] },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 1, ticks: { stepSize: 1 } } } }
+        });
+      } else {
+        dailyChart.data.datasets[0].label = dict.chartDone;
+        dailyChart.data.datasets[0].data = doneFlags;
+        dailyChart.data.datasets[1].label = dict.chartPending;
+        dailyChart.data.datasets[1].data = pendingFlags;
+        dailyChart.update('active');
+      }
+
+      if (!trainingChart) {
+        trainingChart = new Chart(document.getElementById('trainingChart').getContext('2d'), {
+          type: 'doughnut',
+          data: { labels: [dict.chartFemale, dict.chartMale], datasets: [{ data: [femaleTotal, maleTotal], backgroundColor: ['#2563eb', '#1e3a5f'] }] },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      } else {
+        trainingChart.data.labels = [dict.chartFemale, dict.chartMale];
+        trainingChart.data.datasets[0].data = [femaleTotal, maleTotal];
+        trainingChart.update('active');
+      }
     }
 
     function renderAll() {
@@ -779,28 +708,18 @@
       document.getElementById('kpiEvalVal').textContent = state.evaluations.length;
       const avgAll = state.evaluations.length ? state.evaluations.reduce((s, e) => s + (Number(e.att) + Number(e.qual) + Number(e.ehs)) / 3, 0) / state.evaluations.length : 0;
       document.getElementById('kpiEvalAvg').textContent = avgAll.toFixed(1);
-
       document.getElementById('repDailyVal').textContent = `${doneCount} / ${DAILY_TASKS.length}`;
       document.getElementById('repTrainVal').textContent = String(state.trainings.length);
       document.getElementById('repEvalVal').textContent = String(state.evaluations.length);
 
-      document.getElementById('auditTableBody').innerHTML = (state.auditLog || []).slice(0, 20).map((row, idx) => `
-        <tr class="${idx === 0 && lastFlashId === row.ts + row.task ? 'flash-row' : ''}">
-          <td>${row.ts || ''}</td><td>${row.actor || ''}</td><td><span class="badge badge-blue">${row.source || 'WEB'}</span></td>
-          <td><strong>${row.task || ''}</strong></td><td><span class="badge badge-green">${row.status || 'Done'}</span></td><td>${row.note || ''}</td>
-        </tr>
-      `).join('') || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No records</td></tr>`;
+      document.getElementById('auditTableBody').innerHTML = (state.auditLog || []).slice(0, 20).map(row => {
+        const flash = lastFlashKey && lastFlashKey === `${row.ts}|${row.task}` ? 'flash-row' : '';
+        return `<tr class="${flash}"><td>${row.ts || ''}</td><td>${row.actor || ''}</td><td><span class="badge badge-blue">${row.source || 'WEB'}</span></td><td><strong>${row.task || ''}</strong></td><td><span class="badge badge-green">${row.status || 'Done'}</span></td><td>${row.note || ''}</td></tr>`;
+      }).join('') || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">${dict.noRecords}</td></tr>`;
 
       document.getElementById('dailyTaskGrid').innerHTML = DAILY_TASKS.map(t => {
         const isDone = Boolean(state.dailyDone[`${today}|${t.id}`]);
-        const title = t.title[state.lang] || t.title.km;
-        return `
-          <div class="task-card">
-            <div class="task-top"><span class="task-code">${t.id}</span><span class="badge ${isDone ? 'badge-green' : 'badge-amber'}">${isDone ? 'Done' : 'Pending'}</span></div>
-            <div class="task-desc">${title}</div>
-            <button type="button" class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm" ${isDone ? 'disabled' : ''} onclick="markDailyTask('${t.id}')">${isDone ? dict.doneText : dict.markDone}</button>
-          </div>
-        `;
+        return `<div class="task-card"><div class="task-top"><span class="task-code">${t.id}</span><span class="badge ${isDone ? 'badge-green' : 'badge-amber'}">${isDone ? dict.doneText : dict.pendingText}</span></div><div class="task-desc">${t.title[state.lang] || t.title.km}</div><button type="button" class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm" ${isDone ? 'disabled' : ''} onclick="markDailyTask('${t.id}')">${isDone ? dict.doneText : dict.markDone}</button></div>`;
       }).join('');
 
       document.getElementById('trainingTableBody').innerHTML = state.trainings.map(r => {
@@ -814,7 +733,67 @@
         return `<tr><td><strong>${e.id}</strong></td><td>${e.month}</td><td>${e.name}</td><td>${e.role}</td><td>${e.dept}</td><td><strong>${avg}</strong></td><td><span class="badge badge-green">${calcGrade(Number(avg))}</span></td><td>${e.status}</td></tr>`;
       }).join('');
 
-      renderCharts(today);
+      updateCharts(today);
+    }
+
+    async function postToApi(action, payload) {
+      const res = await fetch(session.apiUrl, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ event_id: `WEB-${action}-${Date.now()}`, source: 'WEB', action, timestamp_utc7: nowUtc7(), payload }) });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) { clearSession(); document.getElementById('authScreen').classList.remove('hidden'); throw new Error('Session expired'); }
+      if (!res.ok || data.ok === false) throw new Error(data.message || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function syncFromApi(silent = false) {
+      if (!session?.apiUrl || !session?.token) return;
+      renderSkeletonTable();
+      const res = await fetch(`${session.apiUrl}?action=portal_snapshot`, { method: 'GET', headers: getAuthHeaders() });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) { clearSession(); document.getElementById('authScreen').classList.remove('hidden'); return; }
+      if (!res.ok || data.ok === false) throw new Error(data.message || `GET ${res.status}`);
+      if (Array.isArray(data.audit_log)) {
+        const nextDone = {};
+        state.auditLog = data.audit_log.map(r => {
+          const ts = String(r.Timestamp_UTC7 || '').trim(), task = String(r.Task_ID || '').trim(), status = String(r.New_Value || 'Done').trim();
+          if (ts.slice(0, 10) && task && status.toLowerCase() === 'done') nextDone[`${ts.slice(0, 10)}|${task}`] = true;
+          return { ts, actor: r.Name || '', source: r.Source_Chat_ID || 'WEB', task, status, note: r.Result || '' };
+        }).reverse();
+        state.dailyDone = nextDone;
+      }
+      renderAll();
+      if (!silent) showToast((I18N[state.lang] || I18N.km).syncedToast, 'success');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const apiUrl = document.getElementById('loginApiUrl').value.trim().replace(/\/powanda-hr-api\/?$/, '');
+      const btn = document.getElementById('btnLoginSubmit'); setBtnLoading(btn, true);
+      try {
+        const res = await fetch(`${apiUrl}/powanda-auth-login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: document.getElementById('loginUser').value.trim(), password: document.getElementById('loginPass').value }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !data.session_token) throw new Error(data.message || 'Login failed');
+        saveSession({ apiUrl: `${apiUrl}/powanda-hr-api`, token: data.session_token, username: document.getElementById('loginUser').value.trim(), actor: data.name || document.getElementById('loginUser').value.trim(), role: data.role || 'Viewer' });
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('connDot').classList.add('connected');
+        updateSessionUI(); await syncFromApi(true);
+      } catch (err) { showToast(err.message, 'error'); } finally { setBtnLoading(btn, false); }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      const baseUrl = (session?.apiUrl || '').replace(/\/powanda-hr-api\/?$/, '');
+      if (baseUrl && session?.token) { try { await fetch(`${baseUrl}/powanda-auth-logout`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ session_token: session.token }) }); } catch (_) {} }
+      clearSession(); document.getElementById('connDot').classList.remove('connected'); document.getElementById('authScreen').classList.remove('hidden');
+    });
+
+    function updateSessionUI() {
+      if (!session) return;
+      document.getElementById('connDot').classList.add('connected');
+      document.getElementById('sessionUserLabel').textContent = `${session.actor} • ${session.role}`;
+      document.getElementById('kpiRoleVal').textContent = session.role;
+      document.getElementById('kpiActorVal').textContent = session.actor;
+      document.getElementById('sessionInfoText').textContent = `User: ${session.username} | Actor: ${session.actor} | Role: ${session.role}`;
+      document.getElementById('tabSettingsBtn').style.display = isAdminRole(session.role) ? '' : 'none';
+      moveTabIndicator();
     }
 
     window.markDailyTask = async function(taskId) {
@@ -822,51 +801,31 @@
       if (state.dailyDone[`${date}|${taskId}`]) return;
       try {
         await postToApi('append_audit_log', { task_id: taskId, date, status: 'Done', note: `WEB (${date})` });
-        const ts = nowUtc7();
-        lastFlashId = ts + taskId;
+        const ts = nowUtc7(); lastFlashKey = `${ts}|${taskId}`;
         state.dailyDone[`${date}|${taskId}`] = true;
         state.auditLog.unshift({ ts, actor: session.actor, source: 'WEB', task: taskId, status: 'Done', note: `WEB (${date})` });
-        renderAll();
-        showToast(`Synced: ${taskId}`, 'success');
+        renderAll(); showToast(`Synced: ${taskId}`, 'success');
       } catch (err) { showToast(err.message, 'error'); }
     };
 
     document.getElementById('trainingForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('btnSaveTraining');
-      setBtnLoading(btn, true);
-      const record = {
-        id: document.getElementById('trId').value.trim(), courseId: document.getElementById('trCourseId').value,
-        date: document.getElementById('trDate').value, category: document.getElementById('trCategory').value.trim(),
-        topic: document.getElementById('trTopic').value.trim(), trainer: document.getElementById('trTrainer').value.trim(),
-        female: Number(document.getElementById('trFemale').value), male: Number(document.getElementById('trMale').value),
-        status: document.getElementById('trStatus').value
-      };
+      e.preventDefault(); const btn = document.getElementById('btnSaveTraining'); setBtnLoading(btn, true);
+      const record = { id: document.getElementById('trId').value.trim(), courseId: document.getElementById('trCourseId').value, date: document.getElementById('trDate').value, category: document.getElementById('trCategory').value.trim(), topic: document.getElementById('trTopic').value.trim(), trainer: document.getElementById('trTrainer').value.trim(), female: Number(document.getElementById('trFemale').value), male: Number(document.getElementById('trMale').value), status: document.getElementById('trStatus').value };
       try {
         await postToApi('upsert_training_log', { training_id: record.id, course_id: record.courseId, date: record.date, category: record.category, topic: record.topic, trainer: record.trainer, female: record.female, male: record.male, status: record.status, evidence_link: document.getElementById('trEvidence').value.trim() });
-        const idx = state.trainings.findIndex(x => x.id === record.id);
-        if (idx >= 0) state.trainings[idx] = record; else state.trainings.unshift(record);
-        renderAll(); showToast(`Synced: ${record.id}`, 'success');
-        e.target.reset(); document.getElementById('trDate').value = todayStr();
+        const idx = state.trainings.findIndex(x => x.id === record.id); if (idx >= 0) state.trainings[idx] = record; else state.trainings.unshift(record);
+        renderAll(); showToast(`Synced: ${record.id}`, 'success'); e.target.reset(); document.getElementById('trDate').value = todayStr();
       } catch (err) { showToast(err.message, 'error'); } finally { setBtnLoading(btn, false); }
     });
 
     document.getElementById('evalForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const status = document.getElementById('evStatus').value;
+      e.preventDefault(); const status = document.getElementById('evStatus').value;
       if (status === 'Approved' && !isAdminRole(session?.role)) { showToast('Admin only', 'error'); return; }
-      const btn = document.getElementById('btnSaveEval');
-      setBtnLoading(btn, true);
-      const record = {
-        id: document.getElementById('evId').value.trim(), month: document.getElementById('evMonth').value,
-        name: document.getElementById('evName').value.trim(), role: document.getElementById('evRole').value,
-        dept: document.getElementById('evDept').value.trim(), att: Number(document.getElementById('evAtt').value),
-        qual: Number(document.getElementById('evQual').value), ehs: Number(document.getElementById('evEhs').value), status
-      };
+      const btn = document.getElementById('btnSaveEval'); setBtnLoading(btn, true);
+      const record = { id: document.getElementById('evId').value.trim(), month: document.getElementById('evMonth').value, name: document.getElementById('evName').value.trim(), role: document.getElementById('evRole').value, dept: document.getElementById('evDept').value.trim(), att: Number(document.getElementById('evAtt').value), qual: Number(document.getElementById('evQual').value), ehs: Number(document.getElementById('evEhs').value), status };
       try {
         await postToApi('upsert_monthly_evaluation', { eval_id: record.id, month: record.month, employee_name: record.name, role: record.role, department: record.dept, attendance_score: record.att, quality_or_output_score: record.qual, ehs_5s_score: record.ehs, reviewer: session.actor, status, evidence_link: document.getElementById('evEvidence').value.trim() });
-        const idx = state.evaluations.findIndex(x => x.id === record.id);
-        if (idx >= 0) state.evaluations[idx] = record; else state.evaluations.unshift(record);
+        const idx = state.evaluations.findIndex(x => x.id === record.id); if (idx >= 0) state.evaluations[idx] = record; else state.evaluations.unshift(record);
         renderAll(); showToast(`Synced: ${record.id}`, 'success');
       } catch (err) { showToast(err.message, 'error'); } finally { setBtnLoading(btn, false); }
     });
@@ -882,12 +841,11 @@
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+      btn.classList.add('active'); document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+      moveTabIndicator();
     }));
     document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      applyI18n(lang);
+      const lang = btn.dataset.lang; applyI18n(lang);
       if (session?.token) postToApi('update_preferred_lang', { preferred_lang: lang }).catch(() => {});
     }));
     document.getElementById('btnExportAudit').addEventListener('click', () => downloadCsv(`Powanda_Audit_Log_${todayStr()}.csv`, state.auditLog || []));
@@ -897,6 +855,7 @@
     document.getElementById('dailyDate').addEventListener('change', renderAll);
     document.getElementById('evalFilterRole').addEventListener('change', renderAll);
     document.getElementById('btnSyncGet').addEventListener('click', () => syncFromApi(false).catch(e => showToast(e.message, 'error')));
+    window.addEventListener('resize', moveTabIndicator);
 
     document.getElementById('dailyDate').value = todayStr();
     document.getElementById('trDate').value = todayStr();
