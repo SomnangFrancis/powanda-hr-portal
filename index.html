@@ -228,7 +228,7 @@
       color: var(--text);
     }
 
-    #printHeader { display: none; }
+    #printSheet { display: none; }
 
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
@@ -241,21 +241,57 @@
     .helper { font-size: 12px; color: var(--text-muted); }
 
     @media print {
-      .topbar, .nav-wrap, .auth-screen, .toast, #rcPrintBtn, #rcDownloadCsv, [data-range] { display: none !important; }
-      .panel { display: block !important; }
-      body { background: #fff; }
-      #printHeader {
-        display: block;
+      body.printing-report .topbar,
+      body.printing-report .nav-wrap,
+      body.printing-report .auth-screen,
+      body.printing-report .toast,
+      body.printing-report .container {
+        display: none !important;
+      }
+      body.printing-report {
+        background: #fff !important;
+      }
+      body.printing-report #printSheet {
+        display: block !important;
+        padding: 20px;
+        color: #0f172a;
+      }
+      #printSheet .ps-head {
         border-bottom: 2px solid #1e3a5f;
         padding-bottom: 10px;
         margin-bottom: 14px;
       }
-      #printHeader h2 { font-size: 18px; color: #1e3a5f; margin-bottom: 4px; }
-      #printHeader p { font-size: 12px; color: #475569; }
+      #printSheet h2 { font-size: 18px; color: #1e3a5f; margin-bottom: 4px; }
+      #printSheet .ps-meta { font-size: 12px; color: #475569; }
+      #printSheet .ps-summary {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        font-size: 13px;
+      }
+      #printSheet table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      #printSheet th, #printSheet td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
+      #printSheet th { background: #f1f5f9; color: #0f172a; }
     }
   </style>
 </head>
 <body>
+
+  <div id="printSheet">
+    <div class="ps-head">
+      <h2 id="psTitle"></h2>
+      <div class="ps-meta" id="psMeta"></div>
+    </div>
+    <div class="ps-summary" id="psSummary"></div>
+    <div class="table-wrap">
+      <table>
+        <thead id="psHead"></thead>
+        <tbody id="psBody"></tbody>
+      </table>
+    </div>
+  </div>
 
   <div id="authScreen" class="auth-screen">
     <form id="loginForm" class="auth-card">
@@ -489,7 +525,6 @@
     </section>
 
     <section id="panel-reports" class="panel">
-      <div id="printHeader"><h2 id="phTitle"></h2><p id="phMeta"></p></div>
       <div class="card">
         <div class="card-header">
           <h2 class="card-title" data-i18n="rcTitle">មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)</h2>
@@ -713,22 +748,15 @@
     let dailyChart = null, trainingChart = null;
 
     function loadSession() {
-      try {
-        const r = sessionStorage.getItem(SESSION_KEY);
-        return r ? JSON.parse(r) : null;
-      } catch (_) {
-        return null;
-      }
+      try { const r = sessionStorage.getItem(SESSION_KEY); return r ? JSON.parse(r) : null; } catch (_) { return null; }
     }
     function saveSession(s) {
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
-      session = s;
-      window.session = s;
+      session = s; window.session = s;
     }
     function clearSession() {
       sessionStorage.removeItem(SESSION_KEY);
-      session = null;
-      window.session = null;
+      session = null; window.session = null;
     }
     function nowUtc7() { return new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Phnom_Penh' }); }
     function todayStr() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' }); }
@@ -748,20 +776,17 @@
       setTimeout(() => { el.className = 'toast'; }, 3000);
     }
     function getAuthHeaders() {
-      const activeSession = session || loadSession();
-      return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${activeSession?.token || ''}`, 'X-Powanda-Session': activeSession?.token || '' };
+      const s = session || loadSession();
+      return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${s?.token || ''}`, 'X-Powanda-Session': s?.token || '' };
     }
 
     function paintSessionLabel() {
-      const activeSession = session || loadSession();
-      window.session = activeSession;
+      const s = session || loadSession();
+      window.session = s;
       const dict = I18N[state.lang] || I18N.km;
       const dot = document.getElementById('connDot');
-      const kpiActor = (document.getElementById('kpiActorVal')?.textContent || '').trim();
-      const kpiRole = (document.getElementById('kpiRoleVal')?.textContent || '').trim();
-      const actor = activeSession?.actor || activeSession?.username || (kpiActor && kpiActor !== '-' ? kpiActor : '');
-      const role = activeSession?.role || (kpiRole && kpiRole !== '-' ? kpiRole : '');
-
+      const actor = s?.actor || s?.username || '';
+      const role = s?.role || '';
       if (actor) {
         if (dot) dot.classList.add('connected');
         setText('sessionUserLabel', role ? `${actor} • ${role}` : actor);
@@ -873,8 +898,8 @@
     }
 
     async function postToApi(action, payload) {
-      const activeSession = session || loadSession();
-      const res = await fetch(activeSession.apiUrl, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ event_id: `WEB-${action}-${Date.now()}`, source: 'WEB', action, timestamp_utc7: nowUtc7(), payload }) });
+      const s = session || loadSession();
+      const res = await fetch(s.apiUrl, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ event_id: `WEB-${action}-${Date.now()}`, source: 'WEB', action, timestamp_utc7: nowUtc7(), payload }) });
       const data = await res.json().catch(() => ({}));
       if (res.status === 401) { clearSession(); paintSessionLabel(); document.getElementById('authScreen').classList.remove('hidden'); throw new Error('Session expired'); }
       if (!res.ok || data.ok === false) throw new Error(data.message || `HTTP ${res.status}`);
@@ -882,13 +907,13 @@
     }
 
     async function syncFromApi(silent = false) {
-      const activeSession = session || loadSession();
-      if (!activeSession?.apiUrl || !activeSession?.token) return;
+      const s = session || loadSession();
+      if (!s?.apiUrl || !s?.token) return;
       renderSkeletonTable();
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12000);
       try {
-        const res = await fetch(`${activeSession.apiUrl}?action=portal_snapshot`, { method: 'GET', headers: getAuthHeaders(), signal: controller.signal });
+        const res = await fetch(`${s.apiUrl}?action=portal_snapshot`, { method: 'GET', headers: getAuthHeaders(), signal: controller.signal });
         const data = await res.json().catch(() => ({}));
         if (res.status === 401) { clearSession(); paintSessionLabel(); document.getElementById('authScreen').classList.remove('hidden'); return; }
         if (!res.ok || data.ok === false) throw new Error(data.message || `GET ${res.status}`);
@@ -934,12 +959,10 @@
         renderAll();
         if (!silent) showToast((I18N[state.lang] || I18N.km).syncedToast, 'success');
       } catch (err) {
-        const msg = err?.name === 'AbortError' ? 'GET timeout (12s) — ពិនិត្យ n8n Audit-[HR-04]' : (err?.message || 'GET failed');
+        const msg = err?.name === 'AbortError' ? 'GET timeout (12s)' : (err?.message || 'GET failed');
         document.getElementById('auditTableBody').innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--danger);padding:14px;">GET Error: ${msg}</td></tr>`;
         if (!silent) showToast(msg, 'error');
-      } finally {
-        clearTimeout(timer);
-      }
+      } finally { clearTimeout(timer); }
     }
 
     const rcType = document.getElementById('rcType');
@@ -972,10 +995,8 @@
       ];
       if (type === 'weekly') {
         const ref = to || todayStr();
-        const weekAgo = new Date(ref + 'T00:00:00');
-        weekAgo.setDate(weekAgo.getDate() - 6);
-        const wFrom = weekAgo.toISOString().slice(0, 10);
-        return (state.auditLog || []).filter(r => inRange(r.ts, wFrom, ref)).map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
+        const w = new Date(ref + 'T00:00:00'); w.setDate(w.getDate() - 6);
+        return (state.auditLog || []).filter(r => inRange(r.ts, w.toISOString().slice(0, 10), ref)).map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
       }
       if (type === 'audit') {
         return audit.filter(r => !r.task || /^D-|^CAP|^AUDIT/i.test(r.task) || String(r.note || '').toUpperCase().includes('SUCCESS')).map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
@@ -983,24 +1004,13 @@
       return audit.map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
     }
 
-    function updatePrintHeader() {
-      const typeText = rcType.options[rcType.selectedIndex]?.textContent || rcType.value;
-      const from = rcFrom.value || 'All';
-      const to = rcTo.value || 'All';
-      const activeSession = session || loadSession();
-      const actor = activeSession?.actor || activeSession?.username || 'Guest';
-      const role = activeSession?.role || '-';
-      setText('phTitle', `Powanda Lighting — ${typeText}`);
-      setText('phMeta', `Period: ${from} → ${to} | Generated by: ${actor} (${role}) | UTC+7: ${nowUtc7()}`);
-    }
-
     function renderReportCenter() {
       const dict = I18N[state.lang] || I18N.km;
       const colMap = dict.rcCols || {};
       const type = rcType.value;
       const typeTitle = rcType.options[rcType.selectedIndex]?.textContent || type;
-      const metaText = dict.rcMeta?.[type] || '';
-      setText('rcTypeSummary', `${typeTitle}${metaText ? ' — ' + metaText : ''}`);
+      const summaryText = `${typeTitle}${dict.rcMeta?.[type] ? ' — ' + dict.rcMeta[type] : ''}`;
+      setText('rcTypeSummary', summaryText);
 
       const rows = getFilteredRows();
       setText('rcRowCount', String(rows.length));
@@ -1010,13 +1020,46 @@
       if (!rows.length) {
         thead.innerHTML = '';
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">${dict.rcNoData}</td></tr>`;
-        updatePrintHeader();
         return;
       }
       const keys = Object.keys(rows[0]);
       thead.innerHTML = `<tr>${keys.map(k => `<th>${colMap[k] || k}</th>`).join('')}</tr>`;
       tbody.innerHTML = rows.slice(0, 50).map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ''}</td>`).join('')}</tr>`).join('');
-      updatePrintHeader();
+    }
+
+    function printSelectedReport() {
+      const dict = I18N[state.lang] || I18N.km;
+      const colMap = dict.rcCols || {};
+      const s = session || loadSession();
+      const type = rcType.value;
+      const typeTitle = rcType.options[rcType.selectedIndex]?.textContent || type;
+      const from = rcFrom.value || 'All';
+      const to = rcTo.value || 'All';
+      const rows = getFilteredRows();
+
+      setText('psTitle', `Powanda Lighting — ${typeTitle}`);
+      setText('psMeta', `Period: ${from} → ${to} | User: ${s?.actor || s?.username || 'Guest'} (${s?.role || '-'}) | UTC+7: ${nowUtc7()}`);
+      setText('psSummary', `${document.getElementById('rcTypeSummary')?.textContent || ''} | Rows: ${rows.length}`);
+
+      const psHead = document.getElementById('psHead');
+      const psBody = document.getElementById('psBody');
+      if (!rows.length) {
+        psHead.innerHTML = '';
+        psBody.innerHTML = `<tr><td>${dict.rcNoData}</td></tr>`;
+      } else {
+        const keys = Object.keys(rows[0]);
+        psHead.innerHTML = `<tr>${keys.map(k => `<th>${colMap[k] || k}</th>`).join('')}</tr>`;
+        psBody.innerHTML = rows.map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ''}</td>`).join('')}</tr>`).join('');
+      }
+
+      const prevTitle = document.title;
+      document.title = `Powanda_${type}_${from}_to_${to}`;
+      document.body.classList.add('printing-report');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-report');
+        document.title = prevTitle;
+      }, 400);
     }
 
     function setQuickRange(kind) {
@@ -1032,21 +1075,14 @@
 
     document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => setQuickRange(b.dataset.range)));
     [rcType, rcFrom, rcTo].forEach(el => el.addEventListener('change', renderReportCenter));
-    document.getElementById('rcPrintBtn').addEventListener('click', () => {
-      updatePrintHeader();
-      window.print();
-    });
+    document.getElementById('rcPrintBtn').addEventListener('click', printSelectedReport);
     document.getElementById('rcDownloadCsv').addEventListener('click', () => {
       const rows = getFilteredRows();
       if (!rows.length) { showToast('No data', 'error'); return; }
       const keys = Object.keys(rows[0]);
       const csv = [keys.join(','), ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `Powanda_${rcType.value}_Report_${rcTo.value || 'export'}.csv`;
-      a.click();
-      URL.revokeObjectURL(a.href);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Powanda_${rcType.value}_Report_${rcTo.value || 'export'}.csv`; a.click(); URL.revokeObjectURL(a.href);
     });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -1064,32 +1100,32 @@
     });
 
     document.getElementById('btnLogout').addEventListener('click', async () => {
-      const activeSession = session || loadSession();
-      const baseUrl = (activeSession?.apiUrl || '').replace(/\/powanda-hr-api\/?$/, '');
-      if (baseUrl && activeSession?.token) { try { await fetch(`${baseUrl}/powanda-auth-logout`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ session_token: activeSession.token }) }); } catch (_) {} }
+      const s = session || loadSession();
+      const baseUrl = (s?.apiUrl || '').replace(/\/powanda-hr-api\/?$/, '');
+      if (baseUrl && s?.token) { try { await fetch(`${baseUrl}/powanda-auth-logout`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ session_token: s.token }) }); } catch (_) {} }
       clearSession(); paintSessionLabel(); document.getElementById('authScreen').classList.remove('hidden');
     });
 
     function updateSessionUI() {
-      const activeSession = session || loadSession();
-      if (!activeSession) { paintSessionLabel(); return; }
+      const s = session || loadSession();
       paintSessionLabel();
-      setText('kpiRoleVal', activeSession.role);
-      setText('kpiActorVal', activeSession.actor);
-      setText('sessionInfoText', `User: ${activeSession.username} | Actor: ${activeSession.actor} | Role: ${activeSession.role}`);
-      document.getElementById('tabSettingsBtn').style.display = isAdminRole(activeSession.role) ? '' : 'none';
+      if (!s) return;
+      setText('kpiRoleVal', s.role);
+      setText('kpiActorVal', s.actor);
+      setText('sessionInfoText', `User: ${s.username} | Actor: ${s.actor} | Role: ${s.role}`);
+      document.getElementById('tabSettingsBtn').style.display = isAdminRole(s.role) ? '' : 'none';
       moveTabIndicator();
     }
 
     window.markDailyTask = async function(taskId) {
-      const activeSession = session || loadSession();
+      const s = session || loadSession();
       const date = normDate(document.getElementById('dailyDate').value || todayStr());
       if (state.dailyDone[`${date}|${taskId}`]) return;
       try {
         await postToApi('append_audit_log', { task_id: taskId, date, status: 'Done', note: `WEB (${date})` });
         const ts = nowUtc7(); lastFlashKey = `${ts}|${taskId}`;
         state.dailyDone[`${date}|${taskId}`] = true;
-        state.auditLog.unshift({ ts, actor: activeSession.actor, source: 'WEB', task: taskId, status: 'Done', note: `WEB (${date})` });
+        state.auditLog.unshift({ ts, actor: s.actor, source: 'WEB', task: taskId, status: 'Done', note: `WEB (${date})` });
         renderAll(); showToast(`Synced: ${taskId}`, 'success');
       } catch (err) { showToast(err.message, 'error'); }
     };
@@ -1106,12 +1142,12 @@
 
     document.getElementById('evalForm').addEventListener('submit', async (e) => {
       e.preventDefault(); const status = document.getElementById('evStatus').value;
-      const activeSession = session || loadSession();
-      if (status === 'Approved' && !isAdminRole(activeSession?.role)) { showToast('Admin only', 'error'); return; }
+      const s = session || loadSession();
+      if (status === 'Approved' && !isAdminRole(s?.role)) { showToast('Admin only', 'error'); return; }
       const btn = document.getElementById('btnSaveEval'); setBtnLoading(btn, true);
       const record = { id: document.getElementById('evId').value.trim(), month: document.getElementById('evMonth').value, name: document.getElementById('evName').value.trim(), role: document.getElementById('evRole').value, dept: document.getElementById('evDept').value.trim(), att: Number(document.getElementById('evAtt').value), qual: Number(document.getElementById('evQual').value), ehs: Number(document.getElementById('evEhs').value), status };
       try {
-        await postToApi('upsert_monthly_evaluation', { eval_id: record.id, month: record.month, employee_name: record.name, role: record.role, department: record.dept, attendance_score: record.att, quality_or_output_score: record.qual, ehs_5s_score: record.ehs, reviewer: activeSession.actor, status, evidence_link: document.getElementById('evEvidence').value.trim() });
+        await postToApi('upsert_monthly_evaluation', { eval_id: record.id, month: record.month, employee_name: record.name, role: record.role, department: record.dept, attendance_score: record.att, quality_or_output_score: record.qual, ehs_5s_score: record.ehs, reviewer: s.actor, status, evidence_link: document.getElementById('evEvidence').value.trim() });
         const idx = state.evaluations.findIndex(x => x.id === record.id); if (idx >= 0) state.evaluations[idx] = record; else state.evaluations.unshift(record);
         renderAll(); showToast(`Synced: ${record.id}`, 'success');
       } catch (err) { showToast(err.message, 'error'); } finally { setBtnLoading(btn, false); }
@@ -1126,8 +1162,8 @@
     }));
     document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
       const lang = btn.dataset.lang; applyI18n(lang);
-      const activeSession = session || loadSession();
-      if (activeSession?.token) postToApi('update_preferred_lang', { preferred_lang: lang }).catch(() => {});
+      const s = session || loadSession();
+      if (s?.token) postToApi('update_preferred_lang', { preferred_lang: lang }).catch(() => {});
     }));
     document.getElementById('dailyDate').addEventListener('change', () => renderAll(false));
     document.getElementById('evalFilterRole').addEventListener('change', () => renderAll(false));
