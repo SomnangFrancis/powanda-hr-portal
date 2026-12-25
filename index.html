@@ -863,5 +863,134 @@
     applyI18n(savedLang);
     if (session && session.token) { document.getElementById('authScreen').classList.add('hidden'); updateSessionUI(); syncFromApi(true).catch(() => {}); }
   </script>
+  <script>
+(function () {
+  const repPanel = document.getElementById('panel-reports');
+  if (!repPanel) return;
+
+  repPanel.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)</h2>
+        <button type="button" class="btn btn-primary btn-sm" id="rcPrintBtn">🖨 Print / Save PDF</button>
+      </div>
+      <div class="form-grid" style="margin-bottom:14px;">
+        <div class="field">
+          <label>ប្រភេទរបាយការណ៍ (Report Type)</label>
+          <select id="rcType">
+            <option value="daily">1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)</option>
+            <option value="weekly">2. ប្រចាំសប្តាហ៍ (Weekly Summary)</option>
+            <option value="monthly">3. ប្រចាំខែ (Monthly Evaluation & HR)</option>
+            <option value="annual">4. ប្រចាំឆ្នាំ (Annual 2026 Overview)</option>
+            <option value="training">5. បណ្តុះបណ្តាល (Training Log)</option>
+            <option value="audit">6. អូឌិត & សវនកម្ម (Audit Log / CAP)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ចាប់ពីថ្ងៃ (From Date)</label>
+          <input type="date" id="rcFrom" />
+        </div>
+        <div class="field">
+          <label>ដល់ថ្ងៃ (To Date)</label>
+          <input type="date" id="rcTo" />
+        </div>
+      </div>
+      <div class="actions-row" style="margin-bottom:16px;">
+        <button type="button" class="btn btn-outline btn-sm" data-range="today">ថ្ងៃនេះ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-range="week">៧ ថ្ងៃចុងក្រោយ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-range="month">ខែនេះ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-range="year">ឆ្នាំ 2026</button>
+        <button type="button" class="btn btn-success btn-sm" id="rcDownloadCsv">⬇ Download CSV (Excel)</button>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:14px;">
+        <div class="kpi-card"><div class="kpi-label">ចំនួនជួរទិន្នន័យ (Rows)</div><div class="kpi-value" id="rcRowCount">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">ចន្លោះកាលបរិច្ឆេទ</div><div class="kpi-value" style="font-size:16px;" id="rcRangeLabel">-</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="rcTableHead"></thead>
+          <tbody id="rcTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const rcType = document.getElementById('rcType');
+  const rcFrom = document.getElementById('rcFrom');
+  const rcTo = document.getElementById('rcTo');
+
+  function inRange(dateStr, from, to) {
+    const d = String(dateStr || '').slice(0, 10);
+    if (!d) return true;
+    if (from && d < from) return false;
+    if (to && d > to) return false;
+    return true;
+  }
+
+  function getFilteredRows() {
+    const type = rcType.value;
+    const from = rcFrom.value;
+    const to = rcTo.value;
+    const audit = (window.state?.auditLog || []).filter(r => inRange(r.ts, from, to));
+    const trains = (window.state?.trainings || []).filter(r => inRange(r.date, from, to));
+    const evals = (window.state?.evaluations || []).filter(e => inRange(e.month ? e.month + '-01' : '', from, to));
+
+    if (type === 'training') return trains.map(r => ({ ID: r.id, Course: r.courseId, Date: r.date, Category: r.category, Topic: r.topic, Trainer: r.trainer, Female: r.female, Male: r.male, Total: Number(r.female||0)+Number(r.male||0), Status: r.status }));
+    if (type === 'monthly') return evals.map(e => ({ Eval_ID: e.id, Month: e.month, Name: e.name, Role: e.role, Dept: e.dept, Att: e.att, Quality: e.qual, EHS: e.ehs, Avg: ((Number(e.att)+Number(e.qual)+Number(e.ehs))/3).toFixed(1), Status: e.status }));
+    if (type === 'annual') return [
+      { Metric: 'Audit_Log Records', Count: audit.length, Period: `${from || 'All'} → ${to || 'All'}` },
+      { Metric: 'Training Sessions', Count: trains.length, Period: `${from || 'All'} → ${to || 'All'}` },
+      { Metric: 'Total Trainees', Count: trains.reduce((s, r) => s + Number(r.female||0) + Number(r.male||0), 0), Period: `${from || 'All'} → ${to || 'All'}` },
+      { Metric: 'Monthly Evaluations', Count: evals.length, Period: `${from || 'All'} → ${to || 'All'}` }
+    ];
+    return audit.map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
+  }
+
+  function renderReportCenter() {
+    const rows = getFilteredRows();
+    document.getElementById('rcRowCount').textContent = String(rows.length);
+    document.getElementById('rcRangeLabel').textContent = `${rcFrom.value || 'All'} → ${rcTo.value || 'All'}`;
+    const thead = document.getElementById('rcTableHead');
+    const tbody = document.getElementById('rcTableBody');
+    if (!rows.length) {
+      thead.innerHTML = '';
+      tbody.innerHTML = '<tr><td style="text-align:center;color:var(--text-muted);padding:16px;">មិនមានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះទេ</td></tr>';
+      return;
+    }
+    const keys = Object.keys(rows[0]);
+    thead.innerHTML = `<tr>${keys.map(k => `<th>${k}</th>`).join('')}</tr>`;
+    tbody.innerHTML = rows.slice(0, 50).map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ''}</td>`).join('')}</tr>`).join('');
+  }
+
+  function setQuickRange(kind) {
+    const now = new Date();
+    const fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' });
+    rcTo.value = fmt(now);
+    if (kind === 'today') rcFrom.value = fmt(now);
+    else if (kind === 'week') { const w = new Date(now); w.setDate(w.getDate() - 6); rcFrom.value = fmt(w); }
+    else if (kind === 'month') rcFrom.value = `${fmt(now).slice(0, 7)}-01`;
+    else if (kind === 'year') rcFrom.value = `${fmt(now).slice(0, 4)}-01-01`;
+    renderReportCenter();
+  }
+
+  document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => setQuickRange(b.dataset.range)));
+  [rcType, rcFrom, rcTo].forEach(el => el.addEventListener('change', renderReportCenter));
+  document.getElementById('rcPrintBtn').addEventListener('click', () => window.print());
+  document.getElementById('rcDownloadCsv').addEventListener('click', () => {
+    const rows = getFilteredRows();
+    if (!rows.length) return;
+    const keys = Object.keys(rows[0]);
+    const csv = [keys.join(','), ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Powanda_${rcType.value}_Report_${rcTo.value || 'export'}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  setQuickRange('month');
+})();
+</script>
 </body>
 </html>
