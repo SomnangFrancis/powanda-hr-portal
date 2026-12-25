@@ -272,16 +272,20 @@
       gap: 6px;
       transition: 0.15s;
     }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover { opacity: 0.92; }
+    .btn-success:hover:not(:disabled) { opacity: 0.92; }
     .btn-outline {
       background: #fff;
       border-color: var(--border);
       color: var(--text);
     }
-    .btn-outline:hover { background: var(--surface-2); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
     .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
 
     .actions-row {
@@ -687,7 +691,7 @@
         </div>
         <form id="settingsForm" class="form-grid">
           <div class="field full">
-            <label>n8n Webhook URL (POST)</label>
+            <label>n8n Webhook URL (POST / GET)</label>
             <input type="url" id="cfgUrl" placeholder="https://graceful-walnut-809183.hostingersite.com/webhook/powanda-hr-api" />
           </div>
           <div class="field">
@@ -873,7 +877,12 @@
 
     const DEFAULT_STATE = {
       lang: 'km',
-      config: { url: 'https://graceful-walnut-809183.hostingersite.com/webhook/powanda-hr-api', token: 'PW_HR_2026_84kL9xQ2mP', actor: 'Chea Phalla', role: 'Admin' },
+      config: {
+        url: 'https://graceful-walnut-809183.hostingersite.com/webhook/powanda-hr-api',
+        token: 'PW_HR_2026_84kL9xQ2mP',
+        actor: 'Chea Phalla',
+        role: 'Admin'
+      },
       dailyDone: {},
       queue: [],
       auditLog: [
@@ -988,14 +997,14 @@
       }
     }
 
-    async function syncFromApi() {
+    async function syncFromApi(silent = false) {
       const url = (state.config.url || '').trim();
       if (!url) {
-        showToast('កំពុងប្រើ Demo Mode (សូមដាក់ Webhook URL ក្នុង «ការកំណត់ API»)', '');
+        if (!silent) showToast('កំពុងប្រើ Demo Mode (សូមដាក់ Webhook URL ក្នុង «ការកំណត់ API»)', '');
         return;
       }
       const month = (document.getElementById('evMonth').value || todayStr().slice(0, 7));
-      const params = new URLSearchParams({ action: 'portal_snapshot', month, limit: '100' });
+      const params = new URLSearchParams({ action: 'portal_snapshot', month, limit: '200' });
       const res = await fetch(`${url}?${params.toString()}`, {
         method: 'GET',
         headers: { 'X-Powanda-Token': state.config.token || '' }
@@ -1004,47 +1013,59 @@
       if (!res.ok || data.ok === false) {
         throw new Error(data.message || `GET Error (${res.status})`);
       }
-      if (Array.isArray(data.audit_log)) {
-        state.auditLog = data.audit_log.map(r => ({
-          ts: r.timestamp_utc7 || r.ts || '',
-          actor: r.actor || '',
-          source: r.source || 'TG',
-          task: r.task_id || r.task || '',
-          status: r.status || 'Done',
-          note: r.note || ''
-        }));
+
+      const rawAudit = Array.isArray(data.audit_log) ? data.audit_log : (Array.isArray(data.data) ? data.data : null);
+      if (rawAudit) {
+        const nextDone = {};
+        const mapped = [];
+        for (const r of rawAudit) {
+          const ts = String(r.Timestamp_UTC7 || r.timestamp_utc7 || r.ts || '').trim();
+          const actor = String(r.Name || r.actor || '').trim();
+          const source = String(r.Source_Chat_ID || r.source || 'WEB').trim();
+          const task = String(r.Task_ID || r.task_id || r.task || '').trim();
+          const status = String(r.New_Value || r.status || 'Done').trim();
+          const note = String(r.Result || r.note || '').trim();
+          const dayKey = ts.slice(0, 10);
+          if (dayKey && task && status.toLowerCase() === 'done') {
+            nextDone[`${dayKey}|${task}`] = true;
+          }
+          if (ts || task) mapped.push({ ts, actor, source, task, status, note });
+        }
+        state.dailyDone = nextDone;
+        state.auditLog = mapped.reverse();
       }
+
       if (Array.isArray(data.training_log)) {
         state.trainings = data.training_log.map(r => ({
-          id: r.training_id || r.id,
-          courseId: r.course_id || r.courseId || '',
-          date: r.date || '',
-          category: r.category || '',
-          topic: r.topic || '',
-          trainer: r.trainer || '',
-          female: Number(r.female || 0),
-          male: Number(r.male || 0),
-          status: r.status || 'Completed',
-          evidence: r.evidence_link || r.evidence || ''
+          id: r.training_id || r.Training_ID || r.id,
+          courseId: r.course_id || r.Course_ID || r.courseId || '',
+          date: r.date || r.Date || '',
+          category: r.category || r.Category || '',
+          topic: r.topic || r.Topic || '',
+          trainer: r.trainer || r.Trainer || '',
+          female: Number(r.female ?? r.Female ?? 0),
+          male: Number(r.male ?? r.Male ?? 0),
+          status: r.status || r.Status || 'Completed',
+          evidence: r.evidence_link || r.Evidence_Link || r.evidence || ''
         }));
       }
       if (Array.isArray(data.monthly_evaluation)) {
         state.evaluations = data.monthly_evaluation.map(e => ({
-          id: e.eval_id || e.id,
-          month: e.month || month,
-          name: e.employee_name || e.name || '',
-          role: e.role || 'Team Leader',
-          dept: e.department || e.dept || '',
-          att: Number(e.attendance_score ?? e.att ?? 0),
-          qual: Number(e.quality_or_output_score ?? e.qual ?? 0),
-          ehs: Number(e.ehs_5s_score ?? e.ehs ?? 0),
-          status: e.status || 'Draft',
-          evidence: e.evidence_link || e.evidence || ''
+          id: e.eval_id || e.Eval_ID || e.id,
+          month: e.month || e.Month || month,
+          name: e.employee_name || e.Employee_Name || e.name || '',
+          role: e.role || e.Role || 'Team Leader',
+          dept: e.department || e.Department || e.dept || '',
+          att: Number(e.attendance_score ?? e.Attendance_Score ?? e.att ?? 0),
+          qual: Number(e.quality_or_output_score ?? e.Quality_or_Output_Score ?? e.qual ?? 0),
+          ehs: Number(e.ehs_5s_score ?? e.EHS_5S_Score ?? e.ehs ?? 0),
+          status: e.status || e.Status || 'Draft',
+          evidence: e.evidence_link || e.Evidence_Link || e.evidence || ''
         }));
       }
       saveState();
       renderAll();
-      showToast('បានទាញទិន្នន័យពី Google Sheet រួចរាល់', 'success');
+      if (!silent) showToast('បានទាញទិន្នន័យពី Google Sheet រួចរាល់', 'success');
     }
 
     async function retryQueue() {
@@ -1157,7 +1178,7 @@
         `).join('');
       }
 
-      // Daily Tasks Grid
+      // Daily Tasks Grid (locked when Done)
       const grid = document.getElementById('dailyTaskGrid');
       grid.innerHTML = DAILY_TASKS.map(t => {
         const isDone = Boolean(state.dailyDone[`${today}|${t.id}`]);
@@ -1168,8 +1189,10 @@
               <span class="badge ${isDone ? 'badge-green' : 'badge-amber'}">${isDone ? 'Done' : 'Pending'}</span>
             </div>
             <div class="task-desc">${t.title}</div>
-            <button class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm" onclick="markDailyTask('${t.id}')">
-              ${isDone ? '✓ Done (Send Again)' : 'Mark Done'}
+            <button class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm"
+              ${isDone ? 'disabled' : ''}
+              onclick="markDailyTask('${t.id}')">
+              ${isDone ? '✓ Done' : 'Mark Done'}
             </button>
           </div>
         `;
@@ -1219,6 +1242,7 @@
     // ---------- Actions ----------
     window.markDailyTask = async function(taskId) {
       const date = document.getElementById('dailyDate').value || todayStr();
+      if (state.dailyDone[`${date}|${taskId}`]) return;
       try {
         const res = await postToApi('append_audit_log', {
           task_id: taskId,
@@ -1303,14 +1327,24 @@
         document.getElementById('trDate').value = todayStr();
       } catch (err) {
         if (err && err.isNetworkError) {
-          state.dailyDone[`${date}|${taskId}`] = true;
-          state.auditLog.unshift({
+          if (!Array.isArray(state.queue)) state.queue = [];
+          state.queue.push({
+            id: `Q-${Date.now()}`,
+            action: 'upsert_training_log',
+            payload: {
+              training_id: record.id,
+              course_id: record.courseId,
+              date: record.date,
+              category: record.category,
+              topic: record.topic,
+              trainer: record.trainer,
+              female: record.female,
+              male: record.male,
+              status: record.status,
+              evidence_link: record.evidence
+            },
             ts: nowUtc7(),
-            actor: state.config.actor,
-            source: 'LOCAL',
-            task: taskId,
-            status: 'Queued',
-            note: `API failed — ${err.message}`
+            label: record.id
           });
           saveState();
           renderAll();
@@ -1372,14 +1406,25 @@
         showToast(res.demo ? `Saved locally: ${record.id}` : `Synced to Monthly_Evaluation: ${record.id}`, 'success');
       } catch (err) {
         if (err && err.isNetworkError) {
-          state.dailyDone[`${date}|${taskId}`] = true;
-          state.auditLog.unshift({
+          if (!Array.isArray(state.queue)) state.queue = [];
+          state.queue.push({
+            id: `Q-${Date.now()}`,
+            action: 'upsert_monthly_evaluation',
+            payload: {
+              eval_id: record.id,
+              month: record.month,
+              employee_name: record.name,
+              role: record.role,
+              department: record.dept,
+              attendance_score: record.att,
+              quality_or_output_score: record.qual,
+              ehs_5s_score: record.ehs,
+              reviewer: state.config.actor,
+              status: record.status,
+              evidence_link: record.evidence
+            },
             ts: nowUtc7(),
-            actor: state.config.actor,
-            source: 'LOCAL',
-            task: taskId,
-            status: 'Queued',
-            note: `API failed — ${err.message}`
+            label: record.id
           });
           saveState();
           renderAll();
@@ -1430,7 +1475,7 @@
 
     document.getElementById('dailyDate').addEventListener('change', renderAll);
     document.getElementById('btnSyncGet').addEventListener('click', () => {
-      syncFromApi().catch(err => showToast(err.message, 'error'));
+      syncFromApi(false).catch(err => showToast(err.message, 'error'));
     });
     document.getElementById('btnRetryQueue').addEventListener('click', () => {
       retryQueue().catch(err => showToast(err.message, 'error'));
@@ -1450,6 +1495,7 @@
 
     initValues();
     renderAll();
+    syncFromApi(true).catch(() => {});
   </script>
 </body>
 </html>
