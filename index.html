@@ -471,34 +471,34 @@
     <section id="panel-reports" class="panel">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)</h2>
-          <button type="button" class="btn btn-primary btn-sm" id="rcPrintBtn">🖨 Print / Save PDF</button>
+          <h2 class="card-title" data-i18n="rcTitle">មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="rcPrintBtn" data-i18n="rcPrint">🖨 Print / Save PDF</button>
         </div>
         <div class="form-grid" style="margin-bottom:14px;">
           <div class="field">
-            <label>ប្រភេទរបាយការណ៍ (Report Type)</label>
+            <label data-i18n="rcTypeLbl">ប្រភេទរបាយការណ៍ (Report Type)</label>
             <select id="rcType">
-              <option value="daily">1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)</option>
-              <option value="weekly">2. ប្រចាំសប្តាហ៍ (Weekly Summary)</option>
-              <option value="monthly">3. ប្រចាំខែ (Monthly Evaluation & HR)</option>
-              <option value="annual">4. ប្រចាំឆ្នាំ (Annual 2026 Overview)</option>
-              <option value="training">5. បណ្តុះបណ្តាល (Training Log)</option>
-              <option value="audit">6. អូឌិត & សវនកម្ម (Audit Log / CAP)</option>
+              <option value="daily" data-i18n="rcOptDaily">1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)</option>
+              <option value="weekly" data-i18n="rcOptWeekly">2. ប្រចាំសប្តាហ៍ (Weekly Summary)</option>
+              <option value="monthly" data-i18n="rcOptMonthly">3. ប្រចាំខែ (Monthly Evaluation & HR)</option>
+              <option value="annual" data-i18n="rcOptAnnual">4. ប្រចាំឆ្នាំ (Annual 2026 Overview)</option>
+              <option value="training" data-i18n="rcOptTraining">5. បណ្តុះបណ្តាល (Training Log)</option>
+              <option value="audit" data-i18n="rcOptAudit">6. អូឌិត & សវនកម្ម (Audit Log / CAP)</option>
             </select>
           </div>
-          <div class="field"><label>ចាប់ពីថ្ងៃ (From Date)</label><input type="date" id="rcFrom" /></div>
-          <div class="field"><label>ដល់ថ្ងៃ (To Date)</label><input type="date" id="rcTo" /></div>
+          <div class="field"><label data-i18n="rcFromLbl">ចាប់ពីថ្ងៃ (From Date)</label><input type="date" id="rcFrom" /></div>
+          <div class="field"><label data-i18n="rcToLbl">ដល់ថ្ងៃ (To Date)</label><input type="date" id="rcTo" /></div>
         </div>
         <div class="actions-row" style="margin-bottom:16px;">
-          <button type="button" class="btn btn-outline btn-sm" data-range="today">ថ្ងៃនេះ</button>
-          <button type="button" class="btn btn-outline btn-sm" data-range="week">៧ ថ្ងៃចុងក្រោយ</button>
-          <button type="button" class="btn btn-outline btn-sm" data-range="month">ខែនេះ</button>
-          <button type="button" class="btn btn-outline btn-sm" data-range="year">ឆ្នាំ 2026</button>
-          <button type="button" class="btn btn-success btn-sm" id="rcDownloadCsv">⬇ Download CSV (Excel)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-range="today" data-i18n="rcRangeToday">ថ្ងៃនេះ</button>
+          <button type="button" class="btn btn-outline btn-sm" data-range="week" data-i18n="rcRangeWeek">៧ ថ្ងៃចុងក្រោយ</button>
+          <button type="button" class="btn btn-outline btn-sm" data-range="month" data-i18n="rcRangeMonth">ខែនេះ</button>
+          <button type="button" class="btn btn-outline btn-sm" data-range="year" data-i18n="rcRangeYear">ឆ្នាំ 2026</button>
+          <button type="button" class="btn btn-success btn-sm" id="rcDownloadCsv" data-i18n="rcCsv">⬇ Download CSV (Excel)</button>
         </div>
         <div class="kpi-grid" style="margin-bottom:14px;">
-          <div class="kpi-card"><div class="kpi-label">ចំនួនជួរទិន្នន័យ (Rows)</div><div class="kpi-value" id="rcRowCount">0</div></div>
-          <div class="kpi-card"><div class="kpi-label">ចន្លោះកាលបរិច្ឆេទ</div><div class="kpi-value" style="font-size:16px;" id="rcRangeLabel">-</div></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="rcRowsLbl">ចំនួនជួរទិន្នន័យ (Rows)</div><div class="kpi-value" id="rcRowCount">0</div></div>
+          <div class="kpi-card"><div class="kpi-label" data-i18n="rcRangeLbl">ចន្លោះកាលបរិច្ឆេទ</div><div class="kpi-value" style="font-size:16px;" id="rcRangeLabel">-</div></div>
         </div>
         <div class="table-wrap">
           <table>
@@ -554,7 +554,22 @@
         evFormTitle: 'វាយតម្លៃប្រចាំខែ (Team Leader & QC)', evMonthLbl: 'ខែ', evNameLbl: 'ឈ្មោះបុគ្គលិក',
         evRoleLbl: 'តួនាទី', evDeptLbl: 'ផ្នែក / Line', evStatusLbl: 'ស្ថានភាព', btnSaveEv: 'រក្សាទុកការវាយតម្លៃ',
         evListTitle: 'តារាងវាយតម្លៃប្រចាំខែ', thName: 'ឈ្មោះ',
-        markDone: 'កត់រួចរាល់', doneText: '✓ រួចរាល់', pendingText: 'រង់ចាំ', syncedToast: 'បាន Sync រួចរាល់', noRecords: 'មិនមានទិន្នន័យ'
+        markDone: 'កត់រួចរាល់', doneText: '✓ រួចរាល់', pendingText: 'រង់ចាំ', syncedToast: 'បាន Sync រួចរាល់', noRecords: 'មិនមានទិន្នន័យ',
+        rcTitle: 'មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)', rcPrint: '🖨 Print / Save PDF',
+        rcTypeLbl: 'ប្រភេទរបាយការណ៍ (Report Type)', rcFromLbl: 'ចាប់ពីថ្ងៃ (From Date)', rcToLbl: 'ដល់ថ្ងៃ (To Date)',
+        rcRangeToday: 'ថ្ងៃនេះ', rcRangeWeek: '៧ ថ្ងៃចុងក្រោយ', rcRangeMonth: 'ខែនេះ', rcRangeYear: 'ឆ្នាំ 2026',
+        rcCsv: '⬇ Download CSV (Excel)', rcRowsLbl: 'ចំនួនជួរទិន្នន័យ (Rows)', rcRangeLbl: 'ចន្លោះកាលបរិច្ឆេទ',
+        rcNoData: 'មិនមានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះទេ',
+        rcOptDaily: '1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)', rcOptWeekly: '2. ប្រចាំសប្តាហ៍ (Weekly Summary)',
+        rcOptMonthly: '3. ប្រចាំខែ (Monthly Evaluation & HR)', rcOptAnnual: '4. ប្រចាំឆ្នាំ (Annual 2026 Overview)',
+        rcOptTraining: '5. បណ្តុះបណ្តាល (Training Log)', rcOptAudit: '6. អូឌិត & សវនកម្ម (Audit Log / CAP)',
+        rcCols: {
+          Time_UTC7: 'ម៉ោង (UTC+7)', Actor: 'អ្នកធ្វើ', Source: 'ប្រភព', Task_ID: 'កូដ', Status: 'ស្ថានភាព', Note: 'កំណត់ចំណាំ',
+          ID: 'លេខកូដ', Course: 'កម្មវិធី', Date: 'កាលបរិច្ឆេទ', Category: 'ប្រភេទ', Topic: 'ប្រធានបទ', Trainer: 'អ្នកបង្រៀន',
+          Female: 'ស្រី', Male: 'ប្រុស', Total: 'សរុប', Eval_ID: 'លេខវាយតម្លៃ', Month: 'ខែ', Name: 'ឈ្មោះ',
+          Role: 'តួនាទី', Dept: 'ផ្នែក', Att: 'វត្តមាន', Quality: 'គុណភាព', EHS: 'EHS/5S', Avg: 'មធ្យម',
+          Metric: 'សូចនាករ', Count: 'ចំនួន', Period: 'កំឡុងពេល'
+        }
       },
       en: {
         loginTitle: 'Powanda HR Portal Login', loginSub: 'BSCI / SMETA Audit-Ready Session Auth',
@@ -581,7 +596,16 @@
         evFormTitle: 'Monthly Evaluation (Team Leader & QC)', evMonthLbl: 'Month', evNameLbl: 'Employee Name',
         evRoleLbl: 'Role', evDeptLbl: 'Department / Line', evStatusLbl: 'Status', btnSaveEv: 'Save Evaluation',
         evListTitle: 'Monthly Evaluation Table', thName: 'Name',
-        markDone: 'Mark Done', doneText: '✓ Done', pendingText: 'Pending', syncedToast: 'Synced', noRecords: 'No records'
+        markDone: 'Mark Done', doneText: '✓ Done', pendingText: 'Pending', syncedToast: 'Synced', noRecords: 'No records',
+        rcTitle: 'Report Center (v13)', rcPrint: '🖨 Print / Save PDF',
+        rcTypeLbl: 'Report Type', rcFromLbl: 'From Date', rcToLbl: 'To Date',
+        rcRangeToday: 'Today', rcRangeWeek: 'Last 7 Days', rcRangeMonth: 'This Month', rcRangeYear: 'Year 2026',
+        rcCsv: '⬇ Download CSV (Excel)', rcRowsLbl: 'Rows', rcRangeLbl: 'Date Range',
+        rcNoData: 'No records in this date range',
+        rcOptDaily: '1. Daily Report (D-01–D-04)', rcOptWeekly: '2. Weekly Summary',
+        rcOptMonthly: '3. Monthly Evaluation & HR', rcOptAnnual: '4. Annual 2026 Overview',
+        rcOptTraining: '5. Training Log', rcOptAudit: '6. Audit Log / CAP',
+        rcCols: {}
       },
       zh: {
         loginTitle: 'Powanda HR 登录', loginSub: 'BSCI / SMETA 会话认证门户',
@@ -608,7 +632,22 @@
         evFormTitle: '月度评估（组长 & QC）', evMonthLbl: '月份', evNameLbl: '员工姓名',
         evRoleLbl: '岗位', evDeptLbl: '部门 / 产线', evStatusLbl: '状态', btnSaveEv: '保存评估',
         evListTitle: '月度评估表', thName: '姓名',
-        markDone: '标记完成', doneText: '✓ 已完成', pendingText: '待处理', syncedToast: '已同步', noRecords: '暂无记录'
+        markDone: '标记完成', doneText: '✓ 已完成', pendingText: '待处理', syncedToast: '已同步', noRecords: '暂无记录',
+        rcTitle: '报表中心 / Report Center (v13)', rcPrint: '🖨 打印 / 保存 PDF',
+        rcTypeLbl: '报表类型', rcFromLbl: '开始日期', rcToLbl: '结束日期',
+        rcRangeToday: '今天', rcRangeWeek: '近 7 天', rcRangeMonth: '本月', rcRangeYear: '2026 年',
+        rcCsv: '⬇ 导出 CSV (Excel)', rcRowsLbl: '数据行数', rcRangeLbl: '日期范围',
+        rcNoData: '该日期范围内暂无数据',
+        rcOptDaily: '1. 日报 (Daily Report — D-01–D-04)', rcOptWeekly: '2. 周报 (Weekly Summary)',
+        rcOptMonthly: '3. 月度评估与人事 (Monthly Evaluation & HR)', rcOptAnnual: '4. 2026 年度总览 (Annual Overview)',
+        rcOptTraining: '5. 培训记录 (Training Log)', rcOptAudit: '6. 审核与纠正措施 (Audit Log / CAP)',
+        rcCols: {
+          Time_UTC7: '时间 (UTC+7)', Actor: '操作人', Source: '来源', Task_ID: '编号', Status: '状态', Note: '备注',
+          ID: '编号', Course: '课程', Date: '日期', Category: '类别', Topic: '主题', Trainer: '讲师',
+          Female: '女', Male: '男', Total: '合计', Eval_ID: '评估编号', Month: '月份', Name: '姓名',
+          Role: '岗位', Dept: '部门', Att: '考勤', Quality: '质量', EHS: 'EHS/5S', Avg: '平均分',
+          Metric: '指标', Count: '数量', Period: '周期'
+        }
       }
     };
 
@@ -821,7 +860,6 @@
       }
     }
 
-    // Report Center v13
     const rcType = document.getElementById('rcType');
     const rcFrom = document.getElementById('rcFrom');
     const rcTo = document.getElementById('rcTo');
@@ -854,6 +892,8 @@
     }
 
     function renderReportCenter() {
+      const dict = I18N[state.lang] || I18N.km;
+      const colMap = dict.rcCols || {};
       const rows = getFilteredRows();
       setText('rcRowCount', String(rows.length));
       setText('rcRangeLabel', `${rcFrom.value || 'All'} → ${rcTo.value || 'All'}`);
@@ -861,11 +901,11 @@
       const tbody = document.getElementById('rcTableBody');
       if (!rows.length) {
         thead.innerHTML = '';
-        tbody.innerHTML = '<tr><td style="text-align:center;color:var(--text-muted);padding:16px;">មិនមានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះទេ</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">${dict.rcNoData}</td></tr>`;
         return;
       }
       const keys = Object.keys(rows[0]);
-      thead.innerHTML = `<tr>${keys.map(k => `<th>${k}</th>`).join('')}</tr>`;
+      thead.innerHTML = `<tr>${keys.map(k => `<th>${colMap[k] || k}</th>`).join('')}</tr>`;
       tbody.innerHTML = rows.slice(0, 50).map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ''}</td>`).join('')}</tr>`).join('');
     }
 
@@ -985,168 +1025,5 @@
     applyI18n(savedLang);
     if (session && session.token) { document.getElementById('authScreen').classList.add('hidden'); updateSessionUI(); syncFromApi(true); }
   </script>
-  <script>
-(function () {
-  const REP_DICT = {
-    km: {
-      title: 'មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)',
-      print: '🖨 Print / Save PDF',
-      typeLbl: 'ប្រភេទរបាយការណ៍ (Report Type)',
-      fromLbl: 'ចាប់ពីថ្ងៃ (From Date)',
-      toLbl: 'ដល់ថ្ងៃ (To Date)',
-      rToday: 'ថ្ងៃនេះ',
-      rWeek: '៧ ថ្ងៃចុងក្រោយ',
-      rMonth: 'ខែនេះ',
-      rYear: 'ឆ្នាំ 2026',
-      csv: '⬇ Download CSV (Excel)',
-      rowsLbl: 'ចំនួនជួរទិន្នន័យ (Rows)',
-      rangeLbl: 'ចន្លោះកាលបរិច្ឆេទ',
-      noData: 'មិនមានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះទេ',
-      optDaily: '1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)',
-      optWeekly: '2. ប្រចាំសប្តាហ៍ (Weekly Summary)',
-      optMonthly: '3. ប្រចាំខែ (Monthly Evaluation & HR)',
-      optAnnual: '4. ប្រចាំឆ្នាំ (Annual 2026 Overview)',
-      optTraining: '5. បណ្តុះបណ្តាល (Training Log)',
-      optAudit: '6. អូឌិត & សវនកម្ម (Audit Log / CAP)',
-      cols: {
-        Time_UTC7: 'ម៉ោង (UTC+7)', Actor: 'អ្នកធ្វើ', Source: 'ប្រភព', Task_ID: 'កូដ', Status: 'ស្ថានភាព', Note: 'កំណត់ចំណាំ',
-        ID: 'លេខកូដ', Course: 'កម្មវិធី', Date: 'កាលបរិច្ឆេទ', Category: 'ប្រភេទ', Topic: 'ប្រធានបទ', Trainer: 'អ្នកបង្រៀន',
-        Female: 'ស្រី', Male: 'ប្រុស', Total: 'សរុប',
-        Eval_ID: 'លេខវាយតម្លៃ', Month: 'ខែ', Name: 'ឈ្មោះ', Role: 'តួនាទី', Dept: 'ផ្នែក',
-        Att: 'វត្តមាន', Quality: 'គុណភាព', EHS: 'EHS/5S', Avg: 'មធ្យម',
-        Metric: 'សូចនាករ', Count: 'ចំនួន', Period: 'កំឡុងពេល'
-      }
-    },
-    en: {
-      title: 'Report Center (v13)',
-      print: '🖨 Print / Save PDF',
-      typeLbl: 'Report Type',
-      fromLbl: 'From Date',
-      toLbl: 'To Date',
-      rToday: 'Today',
-      rWeek: 'Last 7 Days',
-      rMonth: 'This Month',
-      rYear: 'Year 2026',
-      csv: '⬇ Download CSV (Excel)',
-      rowsLbl: 'Rows',
-      rangeLbl: 'Date Range',
-      noData: 'No records in this date range',
-      optDaily: '1. Daily Report (D-01–D-04)',
-      optWeekly: '2. Weekly Summary',
-      optMonthly: '3. Monthly Evaluation & HR',
-      optAnnual: '4. Annual 2026 Overview',
-      optTraining: '5. Training Log',
-      optAudit: '6. Audit Log / CAP',
-      cols: {}
-    },
-    zh: {
-      title: '报表中心 / Report Center (v13)',
-      print: '🖨 打印 / 保存 PDF',
-      typeLbl: '报表类型',
-      fromLbl: '开始日期',
-      toLbl: '结束日期',
-      rToday: '今天',
-      rWeek: '近 7 天',
-      rMonth: '本月',
-      rYear: '2026 年',
-      csv: '⬇ 导出 CSV (Excel)',
-      rowsLbl: '数据行数',
-      rangeLbl: '日期范围',
-      noData: '该日期范围内暂无数据',
-      optDaily: '1. 日报 (Daily Report — D-01–D-04)',
-      optWeekly: '2. 周报 (Weekly Summary)',
-      optMonthly: '3. 月度评估与人事 (Monthly Evaluation & HR)',
-      optAnnual: '4. 2026 年度总览 (Annual Overview)',
-      optTraining: '5. 培训记录 (Training Log)',
-      optAudit: '6. 审核与纠正措施 (Audit Log / CAP)',
-      cols: {
-        Time_UTC7: '时间 (UTC+7)', Actor: '操作人', Source: '来源', Task_ID: '编号', Status: '状态', Note: '备注',
-        ID: '编号', Course: '课程', Date: '日期', Category: '类别', Topic: '主题', Trainer: '讲师',
-        Female: '女', Male: '男', Total: '合计',
-        Eval_ID: '评估编号', Month: '月份', Name: '姓名', Role: '岗位', Dept: '部门',
-        Att: '考勤', Quality: '质量', EHS: 'EHS/5S', Avg: '平均分',
-        Metric: '指标', Count: '数量', Period: '周期'
-      }
-    }
-  };
-
-  function getLang() {
-    return (window.state && window.state.lang) || localStorage.getItem('powanda_lang') || 'km';
-  }
-
-  function applyReportI18n() {
-    const panel = document.getElementById('panel-reports');
-    if (!panel) return;
-    const lang = getLang();
-    const d = REP_DICT[lang] || REP_DICT.km;
-
-    const titleEl = panel.querySelector('.card-title');
-    if (titleEl) titleEl.textContent = d.title;
-
-    const printBtn = document.getElementById('rcPrintBtn');
-    if (printBtn) printBtn.textContent = d.print;
-
-    const csvBtn = document.getElementById('rcDownloadCsv');
-    if (csvBtn) csvBtn.textContent = d.csv;
-
-    const labels = panel.querySelectorAll('.form-grid .field label');
-    if (labels[0]) labels[0].textContent = d.typeLbl;
-    if (labels[1]) labels[1].textContent = d.fromLbl;
-    if (labels[2]) labels[2].textContent = d.toLbl;
-
-    const rangeMap = { today: d.rToday, week: d.rWeek, month: d.rMonth, year: d.rYear };
-    panel.querySelectorAll('[data-range]').forEach(btn => {
-      if (rangeMap[btn.dataset.range]) btn.textContent = rangeMap[btn.dataset.range];
-    });
-
-    const kpiLabels = panel.querySelectorAll('.kpi-grid .kpi-label');
-    if (kpiLabels[0]) kpiLabels[0].textContent = d.rowsLbl;
-    if (kpiLabels[1]) kpiLabels[1].textContent = d.rangeLbl;
-
-    const sel = document.getElementById('rcType');
-    if (sel && sel.options.length >= 6) {
-      sel.options[0].textContent = d.optDaily;
-      sel.options[1].textContent = d.optWeekly;
-      sel.options[2].textContent = d.optMonthly;
-      sel.options[3].textContent = d.optAnnual;
-      sel.options[4].textContent = d.optTraining;
-      sel.options[5].textContent = d.optAudit;
-    }
-
-    const thead = document.getElementById('rcTableHead');
-    if (thead) {
-      const colMap = d.cols || {};
-      thead.querySelectorAll('th').forEach(th => {
-        const key = th.dataset.rawKey || th.textContent.trim();
-        th.dataset.rawKey = key;
-        th.textContent = colMap[key] || key;
-      });
-    }
-
-    const emptyTd = panel.querySelector('#rcTableBody td[colspan]');
-    if (emptyTd) emptyTd.textContent = d.noData;
-  }
-
-  const origApply = window.applyI18n;
-  if (typeof origApply === 'function') {
-    window.applyI18n = function (lang) {
-      const res = origApply(lang);
-      applyReportI18n();
-      return res;
-    };
-  }
-
-  const origRenderRep = window.renderReportCenter;
-  if (typeof origRenderRep === 'function') {
-    window.renderReportCenter = function () {
-      const res = origRenderRep();
-      applyReportI18n();
-      return res;
-    };
-  }
-
-  applyReportI18n();
-})();
-</script>
 </body>
 </html>
