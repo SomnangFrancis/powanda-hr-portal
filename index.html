@@ -41,7 +41,6 @@
       min-height: 100vh;
     }
 
-    /* Motion Keyframes */
     @keyframes panelIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -67,7 +66,6 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
-    /* Login Overlay */
     .auth-screen {
       position: fixed; inset: 0;
       background: linear-gradient(135deg, #0d1d31 0%, #1e3a5f 56%, #1d4ed8 100%);
@@ -88,7 +86,6 @@
     .auth-head h2 { font-size: 18px; color: var(--primary); }
     .auth-head p { font-size: 12px; color: var(--text-muted); }
 
-    /* Top Header */
     .topbar {
       background: var(--primary); color: #fff; padding: 14px 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -123,7 +120,6 @@
     .lang-btn:active { transform: scale(0.94); }
     .lang-btn.active { background: #fff; color: var(--primary); }
 
-    /* Tabs + Sliding Indicator */
     .nav-wrap { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 20px; overflow-x: auto; }
     .nav-tabs { position: relative; display: flex; gap: 4px; max-width: 1200px; margin: 0 auto; }
     .tab-btn {
@@ -139,7 +135,6 @@
       transition: transform 0.28s var(--ease), width 0.28s var(--ease);
     }
 
-    /* Main & Panels */
     .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
     .panel { display: none; }
     .panel.active { display: block; animation: panelIn 0.26s var(--ease); }
@@ -234,7 +229,7 @@
     .helper { font-size: 12px; color: var(--text-muted); }
 
     @media print {
-      .topbar, .nav-wrap, .auth-screen, .toast, #btnPrintReport, #btnExportAudit, #btnExportTrain, #btnExportEval, #rcPrintBtn, #rcDownloadCsv, [data-range] { display: none !important; }
+      .topbar, .nav-wrap, .auth-screen, .toast, #rcPrintBtn, #rcDownloadCsv, [data-range] { display: none !important; }
       .panel { display: block !important; }
       body { background: #fff; }
     }
@@ -242,7 +237,6 @@
 </head>
 <body>
 
-  <!-- Login Screen -->
   <div id="authScreen" class="auth-screen">
     <form id="loginForm" class="auth-card">
       <div class="auth-head">
@@ -272,7 +266,6 @@
     </form>
   </div>
 
-  <!-- Header -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">PL</div>
@@ -298,7 +291,6 @@
     </div>
   </header>
 
-  <!-- Navigation Tabs -->
   <nav class="nav-wrap">
     <div class="nav-tabs" id="navTabs">
       <button type="button" class="tab-btn active" data-tab="dashboard" data-i18n="tabDashboard">ផ្ទាំងសង្ខេប & Graph</button>
@@ -311,7 +303,6 @@
     </div>
   </nav>
 
-  <!-- Main Content -->
   <main class="container">
     <section id="panel-dashboard" class="panel active">
       <div class="kpi-grid">
@@ -480,18 +471,40 @@
     <section id="panel-reports" class="panel">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title" data-i18n="repTitle">របាយការណ៍ HR & Admin (Export / Print)</h2>
-          <button type="button" class="btn btn-primary btn-sm" id="btnPrintReport" data-i18n="btnPrint">🖨 Print / Save PDF</button>
+          <h2 class="card-title">មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="rcPrintBtn">🖨 Print / Save PDF</button>
+        </div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label>ប្រភេទរបាយការណ៍ (Report Type)</label>
+            <select id="rcType">
+              <option value="daily">1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)</option>
+              <option value="weekly">2. ប្រចាំសប្តាហ៍ (Weekly Summary)</option>
+              <option value="monthly">3. ប្រចាំខែ (Monthly Evaluation & HR)</option>
+              <option value="annual">4. ប្រចាំឆ្នាំ (Annual 2026 Overview)</option>
+              <option value="training">5. បណ្តុះបណ្តាល (Training Log)</option>
+              <option value="audit">6. អូឌិត & សវនកម្ម (Audit Log / CAP)</option>
+            </select>
+          </div>
+          <div class="field"><label>ចាប់ពីថ្ងៃ (From Date)</label><input type="date" id="rcFrom" /></div>
+          <div class="field"><label>ដល់ថ្ងៃ (To Date)</label><input type="date" id="rcTo" /></div>
+        </div>
+        <div class="actions-row" style="margin-bottom:16px;">
+          <button type="button" class="btn btn-outline btn-sm" data-range="today">ថ្ងៃនេះ</button>
+          <button type="button" class="btn btn-outline btn-sm" data-range="week">៧ ថ្ងៃចុងក្រោយ</button>
+          <button type="button" class="btn btn-outline btn-sm" data-range="month">ខែនេះ</button>
+          <button type="button" class="btn btn-outline btn-sm" data-range="year">ឆ្នាំ 2026</button>
+          <button type="button" class="btn btn-success btn-sm" id="rcDownloadCsv">⬇ Download CSV (Excel)</button>
         </div>
         <div class="kpi-grid" style="margin-bottom:14px;">
-          <div class="kpi-card"><div class="kpi-label" data-i18n="kpiDaily">ការងារប្រចាំថ្ងៃរួចរាល់</div><div class="kpi-value" id="repDailyVal">0 / 4</div></div>
-          <div class="kpi-card"><div class="kpi-label" data-i18n="kpiTraining">វគ្គបណ្តុះបណ្តាលសរុប</div><div class="kpi-value" id="repTrainVal">0</div></div>
-          <div class="kpi-card"><div class="kpi-label" data-i18n="kpiEval">ការវាយតម្លៃប្រចាំខែ</div><div class="kpi-value" id="repEvalVal">0</div></div>
+          <div class="kpi-card"><div class="kpi-label">ចំនួនជួរទិន្នន័យ (Rows)</div><div class="kpi-value" id="rcRowCount">0</div></div>
+          <div class="kpi-card"><div class="kpi-label">ចន្លោះកាលបរិច្ឆេទ</div><div class="kpi-value" style="font-size:16px;" id="rcRangeLabel">-</div></div>
         </div>
-        <div class="actions-row">
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportAudit" data-i18n="btnCsvAudit">⬇ Export Audit_Log (CSV)</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportTrain" data-i18n="btnCsvTrain">⬇ Export Training_Log (CSV)</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportEval" data-i18n="btnCsvEval">⬇ Export Evaluation (CSV)</button>
+        <div class="table-wrap">
+          <table>
+            <thead id="rcTableHead"></thead>
+            <tbody id="rcTableBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -541,8 +554,6 @@
         evFormTitle: 'វាយតម្លៃប្រចាំខែ (Team Leader & QC)', evMonthLbl: 'ខែ', evNameLbl: 'ឈ្មោះបុគ្គលិក',
         evRoleLbl: 'តួនាទី', evDeptLbl: 'ផ្នែក / Line', evStatusLbl: 'ស្ថានភាព', btnSaveEv: 'រក្សាទុកការវាយតម្លៃ',
         evListTitle: 'តារាងវាយតម្លៃប្រចាំខែ', thName: 'ឈ្មោះ',
-        repTitle: 'របាយការណ៍ HR & Admin (Export / Print)', btnPrint: '🖨 Print / Save PDF',
-        btnCsvAudit: '⬇ Export Audit_Log (CSV)', btnCsvTrain: '⬇ Export Training_Log (CSV)', btnCsvEval: '⬇ Export Evaluation (CSV)',
         markDone: 'កត់រួចរាល់', doneText: '✓ រួចរាល់', pendingText: 'រង់ចាំ', syncedToast: 'បាន Sync រួចរាល់', noRecords: 'មិនមានទិន្នន័យ'
       },
       en: {
@@ -570,8 +581,6 @@
         evFormTitle: 'Monthly Evaluation (Team Leader & QC)', evMonthLbl: 'Month', evNameLbl: 'Employee Name',
         evRoleLbl: 'Role', evDeptLbl: 'Department / Line', evStatusLbl: 'Status', btnSaveEv: 'Save Evaluation',
         evListTitle: 'Monthly Evaluation Table', thName: 'Name',
-        repTitle: 'HR & Admin Reports (Export / Print)', btnPrint: '🖨 Print / Save PDF',
-        btnCsvAudit: '⬇ Export Audit_Log (CSV)', btnCsvTrain: '⬇ Export Training_Log (CSV)', btnCsvEval: '⬇ Export Evaluation (CSV)',
         markDone: 'Mark Done', doneText: '✓ Done', pendingText: 'Pending', syncedToast: 'Synced', noRecords: 'No records'
       },
       zh: {
@@ -599,8 +608,6 @@
         evFormTitle: '月度评估（组长 & QC）', evMonthLbl: '月份', evNameLbl: '员工姓名',
         evRoleLbl: '岗位', evDeptLbl: '部门 / 产线', evStatusLbl: '状态', btnSaveEv: '保存评估',
         evListTitle: '月度评估表', thName: '姓名',
-        repTitle: '人事行政报表（导出 / 打印）', btnPrint: '🖨 打印 / 保存 PDF',
-        btnCsvAudit: '⬇ 导出 Audit_Log (CSV)', btnCsvTrain: '⬇ 导出 Training_Log (CSV)', btnCsvEval: '⬇ 导出 Evaluation (CSV)',
         markDone: '标记完成', doneText: '✓ 已完成', pendingText: '待处理', syncedToast: '已同步', noRecords: '暂无记录'
       }
     };
@@ -627,6 +634,7 @@
     function normDate(v) { return String(v || '').trim().replace(/\//g, '-').slice(0, 10); }
     function calcGrade(avg) { return avg >= 90 ? 'A' : avg >= 80 ? 'B' : avg >= 70 ? 'C' : 'D'; }
     function isAdminRole(role) { return /admin/i.test(String(role || '')); }
+    function setText(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
 
     function setBtnLoading(btn, loading) {
       if (!btn) return;
@@ -706,18 +714,19 @@
     function renderAll(langOnly = false) {
       const dict = I18N[state.lang] || I18N.km;
       const today = document.getElementById('dailyDate').value || todayStr();
-      document.getElementById('todayDateLabel').textContent = today;
+      setText('todayDateLabel', today);
       const doneCount = DAILY_TASKS.filter(t => state.dailyDone[`${today}|${t.id}`]).length;
-      document.getElementById('kpiDailyVal').textContent = `${doneCount} / ${DAILY_TASKS.length}`;
-      document.getElementById('dailyProgressFill').style.width = `${(doneCount / DAILY_TASKS.length) * 100}%`;
-      document.getElementById('kpiTrainingVal').textContent = state.trainings.length;
-      document.getElementById('kpiTrainees').textContent = state.trainings.reduce((s, r) => s + Number(r.female || 0) + Number(r.male || 0), 0);
-      document.getElementById('kpiEvalVal').textContent = state.evaluations.length;
+      setText('kpiDailyVal', `${doneCount} / ${DAILY_TASKS.length}`);
+      const fill = document.getElementById('dailyProgressFill');
+      if (fill) fill.style.width = `${(doneCount / DAILY_TASKS.length) * 100}%`;
+      setText('kpiTrainingVal', state.trainings.length);
+      setText('kpiTrainees', state.trainings.reduce((s, r) => s + Number(r.female || 0) + Number(r.male || 0), 0));
+      setText('kpiEvalVal', state.evaluations.length);
       const avgAll = state.evaluations.length ? state.evaluations.reduce((s, e) => s + (Number(e.att) + Number(e.qual) + Number(e.ehs)) / 3, 0) / state.evaluations.length : 0;
-      document.getElementById('kpiEvalAvg').textContent = avgAll.toFixed(1);
-      document.getElementById('repDailyVal').textContent = `${doneCount} / ${DAILY_TASKS.length}`;
-      document.getElementById('repTrainVal').textContent = String(state.trainings.length);
-      document.getElementById('repEvalVal').textContent = String(state.evaluations.length);
+      setText('kpiEvalAvg', avgAll.toFixed(1));
+      setText('repDailyVal', `${doneCount} / ${DAILY_TASKS.length}`);
+      setText('repTrainVal', String(state.trainings.length));
+      setText('repEvalVal', String(state.evaluations.length));
 
       document.getElementById('auditTableBody').innerHTML = (state.auditLog || []).slice(0, 20).map(row => {
         const flash = lastFlashKey && lastFlashKey === `${row.ts}|${row.task}` ? 'flash-row' : '';
@@ -741,7 +750,7 @@
       }).join('');
 
       updateCharts(today, langOnly);
-      if (typeof window.renderReportCenter === 'function') window.renderReportCenter();
+      renderReportCenter();
     }
 
     async function postToApi(action, payload) {
@@ -755,8 +764,10 @@
     async function syncFromApi(silent = false) {
       if (!session?.apiUrl || !session?.token) return;
       renderSkeletonTable();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
       try {
-        const res = await fetch(`${session.apiUrl}?action=portal_snapshot`, { method: 'GET', headers: getAuthHeaders() });
+        const res = await fetch(`${session.apiUrl}?action=portal_snapshot`, { method: 'GET', headers: getAuthHeaders(), signal: controller.signal });
         const data = await res.json().catch(() => ({}));
         if (res.status === 401) { clearSession(); document.getElementById('authScreen').classList.remove('hidden'); return; }
         if (!res.ok || data.ok === false) throw new Error(data.message || `GET ${res.status}`);
@@ -802,10 +813,88 @@
         renderAll();
         if (!silent) showToast((I18N[state.lang] || I18N.km).syncedToast, 'success');
       } catch (err) {
-        document.getElementById('auditTableBody').innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--danger);padding:14px;">GET Error: ${err.message}</td></tr>`;
-        if (!silent) showToast(err.message, 'error');
+        const msg = err?.name === 'AbortError' ? 'GET timeout (12s) — ពិនិត្យ n8n Audit-[HR-04]' : (err?.message || 'GET failed');
+        document.getElementById('auditTableBody').innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--danger);padding:14px;">GET Error: ${msg}</td></tr>`;
+        if (!silent) showToast(msg, 'error');
+      } finally {
+        clearTimeout(timer);
       }
     }
+
+    // Report Center v13
+    const rcType = document.getElementById('rcType');
+    const rcFrom = document.getElementById('rcFrom');
+    const rcTo = document.getElementById('rcTo');
+
+    function inRange(dateStr, from, to) {
+      const d = normDate(dateStr);
+      if (!d) return true;
+      if (from && d < from) return false;
+      if (to && d > to) return false;
+      return true;
+    }
+
+    function getFilteredRows() {
+      const type = rcType.value;
+      const from = rcFrom.value;
+      const to = rcTo.value;
+      const audit = (state.auditLog || []).filter(r => inRange(r.ts, from, to));
+      const trains = (state.trainings || []).filter(r => inRange(r.date, from, to));
+      const evals = (state.evaluations || []).filter(e => inRange(e.month ? e.month + '-01' : '', from, to));
+
+      if (type === 'training') return trains.map(r => ({ ID: r.id, Course: r.courseId, Date: r.date, Category: r.category, Topic: r.topic, Trainer: r.trainer, Female: r.female, Male: r.male, Total: Number(r.female || 0) + Number(r.male || 0), Status: r.status }));
+      if (type === 'monthly') return evals.map(e => ({ Eval_ID: e.id, Month: e.month, Name: e.name, Role: e.role, Dept: e.dept, Att: e.att, Quality: e.qual, EHS: e.ehs, Avg: ((Number(e.att) + Number(e.qual) + Number(e.ehs)) / 3).toFixed(1), Status: e.status }));
+      if (type === 'annual') return [
+        { Metric: 'Audit_Log Records', Count: audit.length, Period: `${from || 'All'} → ${to || 'All'}` },
+        { Metric: 'Training Sessions', Count: trains.length, Period: `${from || 'All'} → ${to || 'All'}` },
+        { Metric: 'Total Trainees', Count: trains.reduce((sum, r) => sum + Number(r.female || 0) + Number(r.male || 0), 0), Period: `${from || 'All'} → ${to || 'All'}` },
+        { Metric: 'Monthly Evaluations', Count: evals.length, Period: `${from || 'All'} → ${to || 'All'}` }
+      ];
+      return audit.map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
+    }
+
+    function renderReportCenter() {
+      const rows = getFilteredRows();
+      setText('rcRowCount', String(rows.length));
+      setText('rcRangeLabel', `${rcFrom.value || 'All'} → ${rcTo.value || 'All'}`);
+      const thead = document.getElementById('rcTableHead');
+      const tbody = document.getElementById('rcTableBody');
+      if (!rows.length) {
+        thead.innerHTML = '';
+        tbody.innerHTML = '<tr><td style="text-align:center;color:var(--text-muted);padding:16px;">មិនមានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះទេ</td></tr>';
+        return;
+      }
+      const keys = Object.keys(rows[0]);
+      thead.innerHTML = `<tr>${keys.map(k => `<th>${k}</th>`).join('')}</tr>`;
+      tbody.innerHTML = rows.slice(0, 50).map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ''}</td>`).join('')}</tr>`).join('');
+    }
+
+    function setQuickRange(kind) {
+      const now = new Date();
+      const fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' });
+      rcTo.value = fmt(now);
+      if (kind === 'today') rcFrom.value = fmt(now);
+      else if (kind === 'week') { const w = new Date(now); w.setDate(w.getDate() - 6); rcFrom.value = fmt(w); }
+      else if (kind === 'month') rcFrom.value = `${fmt(now).slice(0, 7)}-01`;
+      else if (kind === 'year') rcFrom.value = `${fmt(now).slice(0, 4)}-01-01`;
+      renderReportCenter();
+    }
+
+    document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => setQuickRange(b.dataset.range)));
+    [rcType, rcFrom, rcTo].forEach(el => el.addEventListener('change', renderReportCenter));
+    document.getElementById('rcPrintBtn').addEventListener('click', () => window.print());
+    document.getElementById('rcDownloadCsv').addEventListener('click', () => {
+      const rows = getFilteredRows();
+      if (!rows.length) { showToast('No data', 'error'); return; }
+      const keys = Object.keys(rows[0]);
+      const csv = [keys.join(','), ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Powanda_${rcType.value}_Report_${rcTo.value || 'export'}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -831,10 +920,10 @@
     function updateSessionUI() {
       if (!session) return;
       document.getElementById('connDot').classList.add('connected');
-      document.getElementById('sessionUserLabel').textContent = `${session.actor} • ${session.role}`;
-      document.getElementById('kpiRoleVal').textContent = session.role;
-      document.getElementById('kpiActorVal').textContent = session.actor;
-      document.getElementById('sessionInfoText').textContent = `User: ${session.username} | Actor: ${session.actor} | Role: ${session.role}`;
+      setText('sessionUserLabel', `${session.actor} • ${session.role}`);
+      setText('kpiRoleVal', session.role);
+      setText('kpiActorVal', session.actor);
+      setText('sessionInfoText', `User: ${session.username} | Actor: ${session.actor} | Role: ${session.role}`);
       document.getElementById('tabSettingsBtn').style.display = isAdminRole(session.role) ? '' : 'none';
       moveTabIndicator();
     }
@@ -873,29 +962,17 @@
       } catch (err) { showToast(err.message, 'error'); } finally { setBtnLoading(btn, false); }
     });
 
-    function downloadCsv(filename, rows) {
-      if (!rows.length) { showToast('No data', 'error'); return; }
-      const keys = Object.keys(rows[0]);
-      const csv = [keys.join(','), ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
-      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); URL.revokeObjectURL(a.href);
-    }
-
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active'); document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
       moveTabIndicator();
-      if (btn.dataset.tab === 'reports' && typeof window.renderReportCenter === 'function') window.renderReportCenter();
+      if (btn.dataset.tab === 'reports') renderReportCenter();
     }));
     document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
       const lang = btn.dataset.lang; applyI18n(lang);
       if (session?.token) postToApi('update_preferred_lang', { preferred_lang: lang }).catch(() => {});
     }));
-    document.getElementById('btnExportAudit').addEventListener('click', () => downloadCsv(`Powanda_Audit_Log_${todayStr()}.csv`, state.auditLog || []));
-    document.getElementById('btnExportTrain').addEventListener('click', () => downloadCsv(`Powanda_Training_Log_${todayStr()}.csv`, state.trainings || []));
-    document.getElementById('btnExportEval').addEventListener('click', () => downloadCsv(`Powanda_Monthly_Evaluation_${todayStr()}.csv`, state.evaluations || []));
-    document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
     document.getElementById('dailyDate').addEventListener('change', () => renderAll(false));
     document.getElementById('evalFilterRole').addEventListener('change', () => renderAll(false));
     document.getElementById('btnSyncGet').addEventListener('click', () => syncFromApi(false));
@@ -903,192 +980,10 @@
 
     document.getElementById('dailyDate').value = todayStr();
     document.getElementById('trDate').value = todayStr();
+    setQuickRange('month');
     const savedLang = (() => { try { return localStorage.getItem('powanda_lang') || 'km'; } catch (_) { return 'km'; } })();
     applyI18n(savedLang);
     if (session && session.token) { document.getElementById('authScreen').classList.add('hidden'); updateSessionUI(); syncFromApi(true); }
   </script>
-
-  <script>
-    (function () {
-      const repPanel = document.getElementById('panel-reports');
-      if (!repPanel) return;
-
-      repPanel.innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)</h2>
-            <button type="button" class="btn btn-primary btn-sm" id="rcPrintBtn">🖨 Print / Save PDF</button>
-          </div>
-          <div class="form-grid" style="margin-bottom:14px;">
-            <div class="field">
-              <label>ប្រភេទរបាយការណ៍ (Report Type)</label>
-              <select id="rcType">
-                <option value="daily">1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)</option>
-                <option value="weekly">2. ប្រចាំសប្តាហ៍ (Weekly Summary)</option>
-                <option value="monthly">3. ប្រចាំខែ (Monthly Evaluation & HR)</option>
-                <option value="annual">4. ប្រចាំឆ្នាំ (Annual 2026 Overview)</option>
-                <option value="training">5. បណ្តុះបណ្តាល (Training Log)</option>
-                <option value="audit">6. អូឌិត & សវនកម្ម (Audit Log / CAP)</option>
-              </select>
-            </div>
-            <div class="field"><label>ចាប់ពីថ្ងៃ (From Date)</label><input type="date" id="rcFrom" /></div>
-            <div class="field"><label>ដល់ថ្ងៃ (To Date)</label><input type="date" id="rcTo" /></div>
-          </div>
-          <div class="actions-row" style="margin-bottom:16px;">
-            <button type="button" class="btn btn-outline btn-sm" data-range="today">ថ្ងៃនេះ</button>
-            <button type="button" class="btn btn-outline btn-sm" data-range="week">៧ ថ្ងៃចុងក្រោយ</button>
-            <button type="button" class="btn btn-outline btn-sm" data-range="month">ខែនេះ</button>
-            <button type="button" class="btn btn-outline btn-sm" data-range="year">ឆ្នាំ 2026</button>
-            <button type="button" class="btn btn-success btn-sm" id="rcDownloadCsv">⬇ Download CSV (Excel)</button>
-          </div>
-          <div class="kpi-grid" style="margin-bottom:14px;">
-            <div class="kpi-card"><div class="kpi-label">ចំនួនជួរទិន្នន័យ (Rows)</div><div class="kpi-value" id="rcRowCount">0</div></div>
-            <div class="kpi-card"><div class="kpi-label">ចន្លោះកាលបរិច្ឆេទ</div><div class="kpi-value" style="font-size:16px;" id="rcRangeLabel">-</div></div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead id="rcTableHead"></thead>
-              <tbody id="rcTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      const rcType = document.getElementById('rcType');
-      const rcFrom = document.getElementById('rcFrom');
-      const rcTo = document.getElementById('rcTo');
-
-      function inRange(dateStr, from, to) {
-        const d = String(dateStr || '').replace(/\//g, '-').slice(0, 10);
-        if (!d) return true;
-        if (from && d < from) return false;
-        if (to && d > to) return false;
-        return true;
-      }
-
-      function getFilteredRows() {
-        const type = rcType.value;
-        const from = rcFrom.value;
-        const to = rcTo.value;
-        const s = window.state || {};
-        const audit = (s.auditLog || []).filter(r => inRange(r.ts, from, to));
-        const trains = (s.trainings || []).filter(r => inRange(r.date, from, to));
-        const evals = (s.evaluations || []).filter(e => inRange(e.month ? e.month + '-01' : '', from, to));
-
-        if (type === 'training') return trains.map(r => ({ ID: r.id, Course: r.courseId, Date: r.date, Category: r.category, Topic: r.topic, Trainer: r.trainer, Female: r.female, Male: r.male, Total: Number(r.female || 0) + Number(r.male || 0), Status: r.status }));
-        if (type === 'monthly') return evals.map(e => ({ Eval_ID: e.id, Month: e.month, Name: e.name, Role: e.role, Dept: e.dept, Att: e.att, Quality: e.qual, EHS: e.ehs, Avg: ((Number(e.att) + Number(e.qual) + Number(e.ehs)) / 3).toFixed(1), Status: e.status }));
-        if (type === 'annual') return [
-          { Metric: 'Audit_Log Records', Count: audit.length, Period: `${from || 'All'} → ${to || 'All'}` },
-          { Metric: 'Training Sessions', Count: trains.length, Period: `${from || 'All'} → ${to || 'All'}` },
-          { Metric: 'Total Trainees', Count: trains.reduce((sum, r) => sum + Number(r.female || 0) + Number(r.male || 0), 0), Period: `${from || 'All'} → ${to || 'All'}` },
-          { Metric: 'Monthly Evaluations', Count: evals.length, Period: `${from || 'All'} → ${to || 'All'}` }
-        ];
-        return audit.map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
-      }
-
-      window.renderReportCenter = function () {
-        const rows = getFilteredRows();
-        document.getElementById('rcRowCount').textContent = String(rows.length);
-        document.getElementById('rcRangeLabel').textContent = `${rcFrom.value || 'All'} → ${rcTo.value || 'All'}`;
-        const thead = document.getElementById('rcTableHead');
-        const tbody = document.getElementById('rcTableBody');
-        if (!rows.length) {
-          thead.innerHTML = '';
-          tbody.innerHTML = '<tr><td style="text-align:center;color:var(--text-muted);padding:16px;">មិនមានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះទេ</td></tr>';
-          return;
-        }
-        const keys = Object.keys(rows[0]);
-        thead.innerHTML = `<tr>${keys.map(k => `<th>${k}</th>`).join('')}</tr>`;
-        tbody.innerHTML = rows.slice(0, 50).map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ''}</td>`).join('')}</tr>`).join('');
-      };
-
-      function setQuickRange(kind) {
-        const now = new Date();
-        const fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' });
-        rcTo.value = fmt(now);
-        if (kind === 'today') rcFrom.value = fmt(now);
-        else if (kind === 'week') { const w = new Date(now); w.setDate(w.getDate() - 6); rcFrom.value = fmt(w); }
-        else if (kind === 'month') rcFrom.value = `${fmt(now).slice(0, 7)}-01`;
-        else if (kind === 'year') rcFrom.value = `${fmt(now).slice(0, 4)}-01-01`;
-        window.renderReportCenter();
-      }
-
-      document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => setQuickRange(b.dataset.range)));
-      [rcType, rcFrom, rcTo].forEach(el => el.addEventListener('change', window.renderReportCenter));
-      document.getElementById('rcPrintBtn').addEventListener('click', () => window.print());
-      document.getElementById('rcDownloadCsv').addEventListener('click', () => {
-        const rows = getFilteredRows();
-        if (!rows.length) return;
-        const keys = Object.keys(rows[0]);
-        const csv = [keys.join(','), ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
-        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `Powanda_${rcType.value}_Report_${rcTo.value || 'export'}.csv`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
-      setQuickRange('month');
-    })();
-  </script>
-  <script>
-(function () {
-  const origSync = window.syncFromApi;
-  if (typeof origSync !== 'function') return;
-
-  window.syncFromApi = async function (silent = false) {
-    const tbody = document.getElementById('auditTableBody');
-    const origFetch = window.fetch;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
-
-    window.fetch = (url, opts = {}) => {
-      if (String(url).includes('powanda-hr-api') && (opts.method || 'GET').toUpperCase() === 'GET') {
-        return origFetch(url, { ...opts, signal: controller.signal });
-      }
-      return origFetch(url, opts);
-    };
-
-    try {
-      return await origSync(silent);
-    } catch (err) {
-      const msg = err?.name === 'AbortError' ? 'GET timeout (12s) — ពិនិត្យ n8n Audit-[HR-04]' : (err?.message || 'GET failed');
-      if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--danger);padding:14px;">${msg}</td></tr>`;
-      }
-      if (typeof showToast === 'function' && !silent) showToast(msg, 'error');
-    } finally {
-      clearTimeout(timer);
-      window.fetch = origFetch;
-    }
-  };
-})();
-</script>
-  <script>
-(function () {
-  const origRenderAll = window.renderAll;
-  if (typeof origRenderAll === 'function') {
-    window.renderAll = function (langOnly = false) {
-      const ids = ['repDailyVal', 'repTrainVal', 'repEvalVal'];
-      const created = [];
-      ids.forEach((id) => {
-        if (!document.getElementById(id)) {
-          const span = document.createElement('span');
-          span.id = id;
-          span.style.display = 'none';
-          document.body.appendChild(span);
-          created.push(span);
-        }
-      });
-      try {
-        return origRenderAll(langOnly);
-      } finally {
-        created.forEach((el) => el.remove());
-      }
-    };
-  }
-})();
-</script>
 </body>
 </html>
