@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Powanda Lighting — HR & Admin Portal v9 (Safe)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1e3a5f;
+      --primary-hover: #152c49;
+      --accent: #2563eb;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Khmer', 'Inter', 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-md);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand-text span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+    .status-dot.connected { background: #10b981; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      overflow-x: auto;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 14px 16px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards & Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: 0.15s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .field.full { grid-column: 1 / -1; }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { opacity: 0.92; }
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--success-bg); color: var(--success); }
+    .badge-amber { background: var(--warning-bg); color: var(--warning); }
+    .badge-red { background: var(--danger-bg); color: var(--danger); }
+    .badge-blue { background: #eff6ff; color: var(--accent); }
+
+    /* Task Cards */
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .task-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .task-code {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .task-desc {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.2s ease;
+      max-width: 360px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+
+    .helper {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .alert-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">PL</div>
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">Powanda Lighting — HR & Admin Portal</h1>
+        <span data-i18n="appSubtitle">Audit-[HR-04] WebApp API • Google Sheets Sync</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-pill" id="connStatus">
+        <span class="status-dot" id="connDot"></span>
+        <span id="connText" data-i18n="modeDemo">Demo Mode</span>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="km">ខ្មែរ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-wrap">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="dashboard" data-i18n="tabDashboard">ផ្ទាំងសង្ខេប</button>
+      <button class="tab-btn" data-tab="daily" data-i18n="tabDaily">ការងារប្រចាំថ្ងៃ (D-01–D-04)</button>
+      <button class="tab-btn" data-tab="training" data-i18n="tabTraining">កំណត់ត្រាបណ្តុះបណ្តាល</button>
+      <button class="tab-btn" data-tab="evaluations" data-i18n="tabEvaluations">វាយតម្លៃប្រធានក្រុម & QC</button>
+      <button class="tab-btn" data-tab="settings" data-i18n="tabSettings">ការកំណត់ API</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- 1. DASHBOARD -->
+    <section id="panel-dashboard" class="panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiDailyDone">ការងារប្រចាំថ្ងៃរួចរាល់</div>
+          <div class="kpi-value" id="kpiDailyVal">0 / 4</div>
+          <div class="kpi-sub" id="todayDateLabel">2026-12-25</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiTraining">វគ្គបណ្តុះបណ្តាលសរុប</div>
+          <div class="kpi-value" id="kpiTrainingVal">2</div>
+          <div class="kpi-sub" data-i18n="kpiTrainingSub">អ្នកចូលរួមសរុប៖ <strong id="kpiTrainees">76</strong> នាក់</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiEval">ការវាយតម្លៃប្រចាំខែ</div>
+          <div class="kpi-value" id="kpiEvalVal">2</div>
+          <div class="kpi-sub" data-i18n="kpiEvalSub">ពិន្ទុមធ្យម៖ <strong id="kpiEvalAvg">90.0</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiRole">តួនាទីអ្នកប្រើ</div>
+          <div class="kpi-value" style="font-size:22px;" id="kpiRoleVal">Admin</div>
+          <div class="kpi-sub" id="kpiActorVal">Chea Phalla</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="recentAuditTitle">សកម្មភាពចុងក្រោយ (Audit_Log)</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnRetryQueue">↻ ផ្ញើជួរ Queued ឡើងវិញ (<span id="queueCount">0</span>)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnSyncGet">↻ ទាញទិន្នន័យ (GET)</button>
+            <span class="badge badge-blue">Asia/Phnom_Penh</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colTime">ម៉ោង</th>
+                <th data-i18n="colActor">អ្នកធ្វើ</th>
+                <th data-i18n="colSource">ប្រភព</th>
+                <th data-i18n="colTask">កូដ</th>
+                <th data-i18n="colStatus">ស្ថានភាព</th>
+                <th data-i18n="colNote">កំណត់ចំណាំ</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DAILY TASKS -->
+    <section id="panel-daily" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="dailyTitle">កត់ត្រាការងារប្រចាំថ្ងៃ (ផ្ញើទៅ Audit_Log)</h2>
+          <input type="date" id="dailyDate" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;">
+        </div>
+        <div class="task-grid" id="dailyTaskGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. TRAINING LOG -->
+    <section id="panel-training" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="trainingFormTitle">បន្ថែម / កែប្រែ វគ្គបណ្តុះបណ្តាល (Training_Log)</h2>
+        </div>
+        <form id="trainingForm" class="form-grid">
+          <div class="field">
+            <label>Training ID</label>
+            <input type="text" id="trId" placeholder="TR-03" required />
+          </div>
+          <div class="field">
+            <label>Course ID</label>
+            <select id="trCourseId">
+              <option value="TM-01">TM-01 (EHS / Fire Drill)</option>
+              <option value="TM-02">TM-02 (C-TPAT Security)</option>
+              <option value="TM-03">TM-03 (HR / Labor Law)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="colDate">កាលបរិច្ឆេទ</label>
+            <input type="date" id="trDate" required />
+          </div>
+          <div class="field">
+            <label data-i18n="lblCategory">ប្រភេទ</label>
+            <input type="text" id="trCategory" placeholder="EHS / C-TPAT" required />
+          </div>
+          <div class="field full">
+            <label data-i18n="lblTopic">ប្រធានបទ</label>
+            <input type="text" id="trTopic" placeholder="ការជម្លៀសបន្ទាន់ និងបំពង់ពន្លត់អគ្គីភ័យ" required />
+          </div>
+          <div class="field">
+            <label data-i18n="lblTrainer">អ្នកបង្រៀន</label>
+            <input type="text" id="trTrainer" placeholder="EHS Officer" required />
+          </div>
+          <div class="field">
+            <label data-i18n="lblFemale">ស្រី (Female)</label>
+            <input type="number" id="trFemale" min="0" value="0" required />
+          </div>
+          <div class="field">
+            <label data-i18n="lblMale">ប្រុស (Male)</label>
+            <input type="number" id="trMale" min="0" value="0" required />
+          </div>
+          <div class="field">
+            <label data-i18n="colStatus">ស្ថានភាព</label>
+            <select id="trStatus">
+              <option value="Completed">Completed</option>
+              <option value="Planned">Planned</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Evidence Link</label>
+            <input type="text" id="trEvidence" placeholder="Drive/TR-03.pdf" />
+          </div>
+          <div class="field full">
+            <div class="actions-row">
+              <button type="submit" class="btn btn-primary" data-i18n="btnSaveTraining">រក្សាទុកវគ្គបណ្តុះបណ្តាល</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="trainingListTitle">បញ្ជីវគ្គបណ្តុះបណ្តាល</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Course</th>
+                <th data-i18n="colDate">កាលបរិច្ឆេទ</th>
+                <th data-i18n="lblTopic">ប្រធានបទ</th>
+                <th data-i18n="lblTrainer">អ្នកបង្រៀន</th>
+                <th>F / M / Total</th>
+                <th data-i18n="colStatus">ស្ថានភាព</th>
+              </tr>
+            </thead>
+            <tbody id="trainingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MONTHLY EVALUATIONS -->
+    <section id="panel-evaluations" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="evalFormTitle">វាយតម្លៃប្រចាំខែ (Team Leader & QC)</h2>
+          <span class="helper" data-i18n="evalRbacNote">* មានតែ Admin ទេដែលអាចជ្រើស Approved</span>
+        </div>
+        <form id="evalForm" class="form-grid">
+          <div class="field">
+            <label>Eval ID</label>
+            <input type="text" id="evId" placeholder="EV-03" required />
+          </div>
+          <div class="field">
+            <label data-i18n="lblMonth">ខែ</label>
+            <input type="month" id="evMonth" value="2026-12" required />
+          </div>
+          <div class="field">
+            <label data-i18n="lblEmpName">ឈ្មោះបុគ្គលិក</label>
+            <input type="text" id="evName" placeholder="Chanthy" required />
+          </div>
+          <div class="field">
+            <label data-i18n="lblRole">តួនាទី</label>
+            <select id="evRole">
+              <option value="Team Leader">Team Leader</option>
+              <option value="QC">QC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lblDept">ផ្នែក / Line</label>
+            <input type="text" id="evDept" placeholder="Line A / Final QC" required />
+          </div>
+          <div class="field">
+            <label>Attendance (0-100)</label>
+            <input type="number" id="evAtt" min="0" max="100" value="90" required />
+          </div>
+          <div class="field">
+            <label>Quality / Output (0-100)</label>
+            <input type="number" id="evQual" min="0" max="100" value="88" required />
+          </div>
+          <div class="field">
+            <label>EHS / 5S (0-100)</label>
+            <input type="number" id="evEhs" min="0" max="100" value="92" required />
+          </div>
+          <div class="field">
+            <label data-i18n="colStatus">ស្ថានភាព</label>
+            <select id="evStatus">
+              <option value="Draft">Draft</option>
+              <option value="Approved">Approved (Admin)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Evidence Link</label>
+            <input type="text" id="evEvidence" placeholder="Drive/EV-03.pdf" />
+          </div>
+          <div class="field full">
+            <div class="actions-row">
+              <button type="submit" class="btn btn-primary" data-i18n="btnSaveEval">រក្សាទុកការវាយតម្លៃ</button>
+              <span class="helper" id="evalPreview">Preview: Avg 90.0 • Grade A</span>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="evalListTitle">តារាងវាយតម្លៃប្រចាំខែ</h2>
+          <select id="evalFilterRole" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;">
+            <option value="ALL">All Roles</option>
+            <option value="Team Leader">Team Leader</option>
+            <option value="QC">QC</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th data-i18n="lblMonth">ខែ</th>
+                <th data-i18n="lblEmpName">ឈ្មោះ</th>
+                <th data-i18n="lblRole">តួនាទី</th>
+                <th data-i18n="lblDept">ផ្នែក</th>
+                <th>Avg</th>
+                <th>Grade</th>
+                <th data-i18n="colStatus">ស្ថានភាព</th>
+              </tr>
+            </thead>
+            <tbody id="evalTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SETTINGS -->
+    <section id="panel-settings" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="settingsTitle">ភ្ជាប់ទៅ Audit-[HR-04] Powanda WebApp API</h2>
+        </div>
+        <div class="alert-info" data-i18n="settingsHint">
+          បើមិនទាន់បំពេញ Webhook URL ទេ ប្រព័ន្ធនឹងដំណើរការជា Demo Mode (រក្សាទុកក្នុង Browser របស់អ្នក)។ ពេលអ្នកបំពេញ URL និង Token រួច ទិន្នន័យនឹងផ្ញើចូល Google Sheet ដោយផ្ទាល់។
+        </div>
+        <form id="settingsForm" class="form-grid">
+          <div class="field full">
+            <label>n8n Webhook URL (POST)</label>
+            <input type="url" id="cfgUrl" placeholder="https://graceful-walnut-809183.hostingersite.com/webhook/powanda-hr-api" />
+          </div>
+          <div class="field">
+            <label>X-Powanda-Token</label>
+            <input type="password" id="cfgToken" placeholder="PW_HR_2026_84kL9xQ2mP" />
+          </div>
+          <div class="field">
+            <label>Actor Name</label>
+            <input type="text" id="cfgActor" value="Chea Phalla" />
+          </div>
+          <div class="field">
+            <label>Role (RBAC)</label>
+            <select id="cfgRole">
+              <option value="Admin">Admin</option>
+              <option value="Editor">Editor</option>
+              <option value="Viewer">Viewer</option>
+            </select>
+          </div>
+          <div class="field full">
+            <div class="actions-row">
+              <button type="submit" class="btn btn-success" data-i18n="btnSaveSettings">រក្សាទុកការកំណត់</button>
+              <button type="button" class="btn btn-outline" id="btnResetDemo" data-i18n="btnResetDemo">សម្អាតទិន្នន័យ Demo</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ---------- i18n Dictionary ----------
+    const I18N = {
+      km: {
+        appTitle: 'Powanda Lighting — ប្រព័ន្ធ HR & Admin',
+        appSubtitle: 'Audit-[HR-04] WebApp API • ភ្ជាប់ Google Sheets',
+        modeDemo: 'Demo Mode (ក្នុង Browser)',
+        modeLive: 'ភ្ជាប់ n8n API រួចរាល់',
+        tabDashboard: 'ផ្ទាំងសង្ខេប',
+        tabDaily: 'ការងារប្រចាំថ្ងៃ (D-01–D-04)',
+        tabTraining: 'កំណត់ត្រាបណ្តុះបណ្តាល',
+        tabEvaluations: 'វាយតម្លៃប្រធានក្រុម & QC',
+        tabSettings: 'ការកំណត់ API',
+        kpiDailyDone: 'ការងារប្រចាំថ្ងៃរួចរាល់',
+        kpiTraining: 'វគ្គបណ្តុះបណ្តាលសរុប',
+        kpiTrainingSub: 'អ្នកចូលរួមសរុប៖',
+        kpiEval: 'ការវាយតម្លៃប្រចាំខែ',
+        kpiEvalSub: 'ពិន្ទុមធ្យម៖',
+        kpiRole: 'តួនាទីអ្នកប្រើ',
+        recentAuditTitle: 'សកម្មភាពចុងក្រោយ (Audit_Log)',
+        colTime: 'ម៉ោង',
+        colActor: 'អ្នកធ្វើ',
+        colSource: 'ប្រភព',
+        colTask: 'កូដ',
+        colStatus: 'ស្ថានភាព',
+        colNote: 'កំណត់ចំណាំ',
+        colDate: 'កាលបរិច្ឆេទ',
+        dailyTitle: 'កត់ត្រាការងារប្រចាំថ្ងៃ (ផ្ញើទៅ Audit_Log)',
+        trainingFormTitle: 'បន្ថែម / កែប្រែ វគ្គបណ្តុះបណ្តាល (Training_Log)',
+        trainingListTitle: 'បញ្ជីវគ្គបណ្តុះបណ្តាល',
+        lblCategory: 'ប្រភេទ',
+        lblTopic: 'ប្រធានបទ',
+        lblTrainer: 'អ្នកបង្រៀន',
+        lblFemale: 'ស្រី (Female)',
+        lblMale: 'ប្រុស (Male)',
+        btnSaveTraining: 'រក្សាទុកវគ្គបណ្តុះបណ្តាល',
+        evalFormTitle: 'វាយតម្លៃប្រចាំខែ (Team Leader & QC)',
+        evalListTitle: 'តារាងវាយតម្លៃប្រចាំខែ',
+        evalRbacNote: '* មានតែ Admin ទេដែលអាចជ្រើស Approved',
+        lblMonth: 'ខែ',
+        lblEmpName: 'ឈ្មោះបុគ្គលិក',
+        lblRole: 'តួនាទី',
+        lblDept: 'ផ្នែក / Line',
+        btnSaveEval: 'រក្សាទុកការវាយតម្លៃ',
+        settingsTitle: 'ភ្ជាប់ទៅ Audit-[HR-04] Powanda WebApp API',
+        settingsHint: 'បើមិនទាន់បំពេញ Webhook URL ទេ ប្រព័ន្ធនឹងដំណើរការជា Demo Mode (រក្សាទុកក្នុង Browser របស់អ្នក)។ ពេលអ្នកបំពេញ URL និង Token រួច ទិន្នន័យនឹងផ្ញើចូល Google Sheet ដោយផ្ទាល់។',
+        btnSaveSettings: 'រក្សាទុកការកំណត់',
+        btnResetDemo: 'សម្អាតទិន្នន័យ Demo'
+      },
+      en: {
+        appTitle: 'Powanda Lighting — HR & Admin Portal',
+        appSubtitle: 'Audit-[HR-04] WebApp API • Google Sheets Sync',
+        modeDemo: 'Demo Mode (Local)',
+        modeLive: 'Connected to n8n API',
+        tabDashboard: 'Dashboard',
+        tabDaily: 'Daily Tasks (D-01–D-04)',
+        tabTraining: 'Training Log',
+        tabEvaluations: 'Evaluations (TL & QC)',
+        tabSettings: 'API Settings',
+        kpiDailyDone: 'Daily Tasks Completed',
+        kpiTraining: 'Total Training Sessions',
+        kpiTrainingSub: 'Total trainees:',
+        kpiEval: 'Monthly Evaluations',
+        kpiEvalSub: 'Average score:',
+        kpiRole: 'Current Role',
+        recentAuditTitle: 'Recent Activity (Audit_Log)',
+        colTime: 'Time',
+        colActor: 'Actor',
+        colSource: 'Source',
+        colTask: 'ID',
+        colStatus: 'Status',
+        colNote: 'Note',
+        colDate: 'Date',
+        dailyTitle: 'Daily Checklist (Sync to Audit_Log)',
+        trainingFormTitle: 'Add / Update Training Session (Training_Log)',
+        trainingListTitle: 'Training Sessions',
+        lblCategory: 'Category',
+        lblTopic: 'Topic',
+        lblTrainer: 'Trainer',
+        lblFemale: 'Female',
+        lblMale: 'Male',
+        btnSaveTraining: 'Save Training Session',
+        evalFormTitle: 'Monthly Evaluation (Team Leader & QC)',
+        evalListTitle: 'Evaluation Records',
+        evalRbacNote: '* Only Admin can select Approved',
+        lblMonth: 'Month',
+        lblEmpName: 'Employee Name',
+        lblRole: 'Role',
+        lblDept: 'Department / Line',
+        btnSaveEval: 'Save Evaluation',
+        settingsTitle: 'Connect to Audit-[HR-04] Powanda WebApp API',
+        settingsHint: 'Leave Webhook URL empty to use Demo Mode (saved in your browser). Once configured, records will POST directly to Google Sheets via n8n.',
+        btnSaveSettings: 'Save Settings',
+        btnResetDemo: 'Reset Demo Data'
+      },
+      zh: {
+        appTitle: 'Powanda Lighting — 人事行政门户',
+        appSubtitle: 'Audit-[HR-04] WebApp API • Google Sheets 同步',
+        modeDemo: '演示模式（本地）',
+        modeLive: '已连接 n8n API',
+        tabDashboard: '仪表盘',
+        tabDaily: '每日任务 (D-01–D-04)',
+        tabTraining: '培训记录',
+        tabEvaluations: '月度评估 (组长 & QC)',
+        tabSettings: 'API 设置',
+        kpiDailyDone: '今日已完成任务',
+        kpiTraining: '培训总场次',
+        kpiTrainingSub: '参训总人数：',
+        kpiEval: '月度评估数',
+        kpiEvalSub: '平均分：',
+        kpiRole: '当前角色',
+        recentAuditTitle: '最近操作记录 (Audit_Log)',
+        colTime: '时间',
+        colActor: '操作人',
+        colSource: '来源',
+        colTask: '编号',
+        colStatus: '状态',
+        colNote: '备注',
+        colDate: '日期',
+        dailyTitle: '每日检查清单（同步至 Audit_Log）',
+        trainingFormTitle: '新增 / 更新培训记录 (Training_Log)',
+        trainingListTitle: '培训列表',
+        lblCategory: '类别',
+        lblTopic: '主题',
+        lblTrainer: '讲师',
+        lblFemale: '女 (Female)',
+        lblMale: '男 (Male)',
+        btnSaveTraining: '保存培训记录',
+        evalFormTitle: '月度绩效评估（组长 & QC）',
+        evalListTitle: '评估记录表',
+        evalRbacNote: '* 仅 Admin 可选择 Approved',
+        lblMonth: '月份',
+        lblEmpName: '员工姓名',
+        lblRole: '岗位',
+        lblDept: '部门 / 产线',
+        btnSaveEval: '保存评估',
+        settingsTitle: '连接 Audit-[HR-04] Powanda WebApp API',
+        settingsHint: '如未填写 Webhook URL，系统将使用本地演示模式。填写 URL 与 Token 后，数据将直接通过 n8n 写入 Google Sheet。',
+        btnSaveSettings: '保存设置',
+        btnResetDemo: '重置演示数据'
+      }
+    };
+
+    // ---------- Default Data ----------
+    const DAILY_TASKS = [
+      { id: 'D-01', title: 'Daily Flash Report (Attendance & Manpower)' },
+      { id: 'D-02', title: 'EHS / 5S Floor Walk & Fire Safety Check' },
+      { id: 'D-03', title: 'C-TPAT Gate Security & Visitor Log Check' },
+      { id: 'D-04', title: 'Pending Approvals & Grievance Box Check' }
+    ];
+
+    const DEFAULT_STATE = {
+      lang: 'km',
+      config: { url: 'https://graceful-walnut-809183.hostingersite.com/webhook/powanda-hr-api', token: 'PW_HR_2026_84kL9xQ2mP', actor: 'Chea Phalla', role: 'Admin' },
+      dailyDone: {},
+      queue: [],
+      auditLog: [
+        { ts: '2026-12-25 08:15:00', actor: 'Chea Phalla', source: 'TG', task: 'D-01', status: 'Done', note: 'Morning attendance report sent' }
+      ],
+      trainings: [
+        { id: 'TR-01', courseId: 'TM-01', date: '2026-12-08', category: 'EHS / Fire Drill', topic: 'ការជម្លៀសបន្ទាន់ និងបំពង់ពន្លត់អគ្គីភ័យ', trainer: 'EHS Officer', female: 42, male: 18, status: 'Completed', evidence: 'Drive/TR-01.pdf' },
+        { id: 'TR-02', courseId: 'TM-02', date: '2026-12-18', category: 'C-TPAT Security', topic: 'សន្តិសុខច្រកចូល-ចេញ និងការត្រួតពិនិត្យកុងតឺន័រ', trainer: 'Admin Dept', female: 4, male: 12, status: 'Completed', evidence: 'Drive/TR-02.pdf' }
+      ],
+      evaluations: [
+        { id: 'EV-01', month: '2026-12', name: 'Sok Dara', role: 'Team Leader', dept: 'Line A', att: 92, qual: 88, ehs: 90, status: 'Approved', evidence: 'Drive/EV-01.pdf' },
+        { id: 'EV-02', month: '2026-12', name: 'Chanthy', role: 'QC', dept: 'Final QC', att: 95, qual: 91, ehs: 89, status: 'Draft', evidence: 'Drive/EV-02.pdf' }
+      ]
+    };
+
+    const STORAGE_KEY = 'powanda_hr_portal_v6_state';
+    let state = loadState();
+
+    function cloneObj(obj) {
+      return typeof structuredClone === 'function' ? structuredClone(obj) : JSON.parse(JSON.stringify(obj));
+    }
+    function loadState() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+        if (!raw) return cloneObj(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const merged = { ...cloneObj(DEFAULT_STATE), ...parsed };
+        if (!merged.config || !merged.config.url) {
+          merged.config = { ...cloneObj(DEFAULT_STATE.config), ...(parsed.config || {}) };
+          if (!merged.config.url) merged.config.url = DEFAULT_STATE.config.url;
+          if (!merged.config.token) merged.config.token = DEFAULT_STATE.config.token;
+        }
+        return merged;
+      } catch (e) {
+        return cloneObj(DEFAULT_STATE);
+      }
+    }
+    function saveState() {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+      } catch (e) {
+        // Ignore storage errors in sandboxed preview iframes
+      }
+    }
+
+    // ---------- Helpers ----------
+    function nowUtc7() {
+      return new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Phnom_Penh' });
+    }
+    function todayStr() {
+      return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' });
+    }
+    function calcGrade(avg) {
+      if (avg >= 90) return 'A';
+      if (avg >= 80) return 'B';
+      if (avg >= 70) return 'C';
+      return 'D';
+    }
+    function showToast(msg, type = '') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast show ${type}`;
+      setTimeout(() => { el.className = 'toast'; }, 3200);
+    }
+
+    // ---------- API Client (Audit-[HR-04]) ----------
+    function explainFetchError(err, url) {
+      const isFile = location.protocol === 'file:';
+      const isTestHook = url.includes('/webhook-test/');
+      const parts = [];
+      if (isFile) parts.push('កំពុងបើកពី file:// (Browser ច្រើនប្លុក CORS)');
+      if (isTestHook) parts.push('កំពុងប្រើ /webhook-test/ (ត្រូវចុច Listen មុន)');
+      parts.push(`URL: ${url}`);
+      parts.push(err && err.message ? err.message : 'Network/CORS blocked');
+      return parts.join(' • ');
+    }
+
+    async function postToApi(action, payload) {
+      const url = (state.config.url || '').trim();
+      if (!url) {
+        return { ok: true, demo: true };
+      }
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Powanda-Token': state.config.token || ''
+          },
+          body: JSON.stringify({
+            event_id: `WEB-${action}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            source: 'WEB',
+            actor: state.config.actor || 'Unknown',
+            actor_role: state.config.role || 'Viewer',
+            action,
+            timestamp_utc7: nowUtc7(),
+            payload
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.message || `HTTP ${res.status} (${url})`);
+        }
+        return data;
+      } catch (err) {
+        const detail = explainFetchError(err, url);
+        const wrapped = new Error(detail);
+        wrapped.isNetworkError = true;
+        throw wrapped;
+      }
+    }
+
+    async function syncFromApi() {
+      const url = (state.config.url || '').trim();
+      if (!url) {
+        showToast('កំពុងប្រើ Demo Mode (សូមដាក់ Webhook URL ក្នុង «ការកំណត់ API»)', '');
+        return;
+      }
+      const month = (document.getElementById('evMonth').value || todayStr().slice(0, 7));
+      const params = new URLSearchParams({ action: 'portal_snapshot', month, limit: '100' });
+      const res = await fetch(`${url}?${params.toString()}`, {
+        method: 'GET',
+        headers: { 'X-Powanda-Token': state.config.token || '' }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.message || `GET Error (${res.status})`);
+      }
+      if (Array.isArray(data.audit_log)) {
+        state.auditLog = data.audit_log.map(r => ({
+          ts: r.timestamp_utc7 || r.ts || '',
+          actor: r.actor || '',
+          source: r.source || 'TG',
+          task: r.task_id || r.task || '',
+          status: r.status || 'Done',
+          note: r.note || ''
+        }));
+      }
+      if (Array.isArray(data.training_log)) {
+        state.trainings = data.training_log.map(r => ({
+          id: r.training_id || r.id,
+          courseId: r.course_id || r.courseId || '',
+          date: r.date || '',
+          category: r.category || '',
+          topic: r.topic || '',
+          trainer: r.trainer || '',
+          female: Number(r.female || 0),
+          male: Number(r.male || 0),
+          status: r.status || 'Completed',
+          evidence: r.evidence_link || r.evidence || ''
+        }));
+      }
+      if (Array.isArray(data.monthly_evaluation)) {
+        state.evaluations = data.monthly_evaluation.map(e => ({
+          id: e.eval_id || e.id,
+          month: e.month || month,
+          name: e.employee_name || e.name || '',
+          role: e.role || 'Team Leader',
+          dept: e.department || e.dept || '',
+          att: Number(e.attendance_score ?? e.att ?? 0),
+          qual: Number(e.quality_or_output_score ?? e.qual ?? 0),
+          ehs: Number(e.ehs_5s_score ?? e.ehs ?? 0),
+          status: e.status || 'Draft',
+          evidence: e.evidence_link || e.evidence || ''
+        }));
+      }
+      saveState();
+      renderAll();
+      showToast('បានទាញទិន្នន័យពី Google Sheet រួចរាល់', 'success');
+    }
+
+    async function retryQueue() {
+      if (!Array.isArray(state.queue) || state.queue.length === 0) {
+        showToast('គ្មានជួរ Queued សម្រាប់ផ្ញើទេ', '');
+        return;
+      }
+      const url = (state.config.url || '').trim();
+      if (!url) {
+        showToast('សូមបំពេញ Webhook URL ក្នុង «ការកំណត់ API» ជាមុន', 'error');
+        return;
+      }
+      const remaining = [];
+      let sent = 0;
+      for (const item of state.queue) {
+        try {
+          await postToApi(item.action, item.payload);
+          sent++;
+          state.auditLog.unshift({
+            ts: nowUtc7(),
+            actor: state.config.actor,
+            source: 'WEB',
+            task: item.label || item.action,
+            status: 'Synced',
+            note: `Retried OK (${item.ts})`
+          });
+        } catch (err) {
+          remaining.push(item);
+        }
+      }
+      state.queue = remaining;
+      saveState();
+      renderAll();
+      if (sent > 0 && remaining.length === 0) {
+        showToast(`ផ្ញើឡើងវិញជោគជ័យទាំងអស់ (${sent} ជួរ)!`, 'success');
+      } else if (sent > 0) {
+        showToast(`ផ្ញើបាន ${sent} ជួរ (នៅសល់ ${remaining.length} ជួរ)`, 'success');
+      } else {
+        showToast(`មិនទាន់អាចភ្ជាប់ API បានទេ (នៅសល់ ${remaining.length} ជួរ)`, 'error');
+      }
+    }
+
+    // ---------- Language ----------
+    function applyLanguage(lang) {
+      state.lang = lang;
+      saveState();
+      const dict = I18N[lang] || I18N.km;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (!dict[key]) return;
+        const firstChild = el.firstChild;
+        if (el.children.length > 0 && firstChild && firstChild.nodeType === Node.TEXT_NODE) {
+          firstChild.nodeValue = dict[key] + ' ';
+        } else if (el.children.length === 0) {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      updateConnStatus();
+    }
+
+    function updateConnStatus() {
+      const dict = I18N[state.lang] || I18N.km;
+      const connected = Boolean((state.config.url || '').trim());
+      document.getElementById('connDot').classList.toggle('connected', connected);
+      document.getElementById('connText').textContent = connected ? dict.modeLive : dict.modeDemo;
+    }
+
+    // ---------- Renderers ----------
+    function renderAll() {
+      const today = document.getElementById('dailyDate').value || todayStr();
+      document.getElementById('todayDateLabel').textContent = today;
+
+      // KPIs
+      const doneCount = DAILY_TASKS.filter(t => state.dailyDone[`${today}|${t.id}`]).length;
+      document.getElementById('kpiDailyVal').textContent = `${doneCount} / ${DAILY_TASKS.length}`;
+
+      document.getElementById('kpiTrainingVal').textContent = state.trainings.length;
+      const totalTrainees = state.trainings.reduce((s, r) => s + Number(r.female || 0) + Number(r.male || 0), 0);
+      document.getElementById('kpiTrainees').textContent = totalTrainees;
+
+      document.getElementById('kpiEvalVal').textContent = state.evaluations.length;
+      const avgAll = state.evaluations.length
+        ? (state.evaluations.reduce((s, e) => s + (Number(e.att) + Number(e.qual) + Number(e.ehs)) / 3, 0) / state.evaluations.length)
+        : 0;
+      document.getElementById('kpiEvalAvg').textContent = avgAll.toFixed(1);
+
+      document.getElementById('kpiRoleVal').textContent = state.config.role || 'Admin';
+      document.getElementById('kpiActorVal').textContent = state.config.actor || 'Chea Phalla';
+      if (!Array.isArray(state.queue)) state.queue = [];
+      const qEl = document.getElementById('queueCount');
+      if (qEl) qEl.textContent = state.queue.length;
+
+      // Audit Log Table
+      const auditBody = document.getElementById('auditTableBody');
+      if (!state.auditLog || state.auditLog.length === 0) {
+        auditBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">មិនទាន់មានទិន្នន័យទេ — សូមចុច Mark Done ក្នុងផ្ទាំង «ការងារប្រចាំថ្ងៃ» ឬចុច «ទាញទិន្នន័យ (GET)»។</td></tr>`;
+      } else {
+        auditBody.innerHTML = state.auditLog.slice(0, 20).map(row => `
+          <tr>
+            <td>${row.ts || ''}</td>
+            <td>${row.actor || ''}</td>
+            <td><span class="badge ${row.source === 'WEB' ? 'badge-blue' : 'badge-amber'}">${row.source || 'WEB'}</span></td>
+            <td><strong>${row.task || ''}</strong></td>
+            <td><span class="badge badge-green">${row.status || 'Done'}</span></td>
+            <td>${row.note || ''}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Daily Tasks Grid
+      const grid = document.getElementById('dailyTaskGrid');
+      grid.innerHTML = DAILY_TASKS.map(t => {
+        const isDone = Boolean(state.dailyDone[`${today}|${t.id}`]);
+        return `
+          <div class="task-card">
+            <div class="task-top">
+              <span class="task-code">${t.id}</span>
+              <span class="badge ${isDone ? 'badge-green' : 'badge-amber'}">${isDone ? 'Done' : 'Pending'}</span>
+            </div>
+            <div class="task-desc">${t.title}</div>
+            <button class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-sm" onclick="markDailyTask('${t.id}')">
+              ${isDone ? '✓ Done (Send Again)' : 'Mark Done'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Training Table
+      const trBody = document.getElementById('trainingTableBody');
+      trBody.innerHTML = state.trainings.map(r => {
+        const total = Number(r.female || 0) + Number(r.male || 0);
+        return `
+          <tr>
+            <td><strong>${r.id}</strong></td>
+            <td>${r.courseId || '-'}</td>
+            <td>${r.date}</td>
+            <td>${r.topic}</td>
+            <td>${r.trainer}</td>
+            <td>${r.female} / ${r.male} / <strong>${total}</strong></td>
+            <td><span class="badge ${r.status === 'Completed' ? 'badge-green' : 'badge-amber'}">${r.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      // Evaluation Table
+      const roleFilter = document.getElementById('evalFilterRole').value;
+      const evBody = document.getElementById('evalTableBody');
+      evBody.innerHTML = state.evaluations
+        .filter(e => roleFilter === 'ALL' || e.role === roleFilter)
+        .map(e => {
+          const avg = ((Number(e.att) + Number(e.qual) + Number(e.ehs)) / 3).toFixed(1);
+          const grade = calcGrade(Number(avg));
+          const gradeClass = grade === 'A' ? 'badge-green' : grade === 'B' ? 'badge-blue' : grade === 'C' ? 'badge-amber' : 'badge-red';
+          return `
+            <tr>
+              <td><strong>${e.id}</strong></td>
+              <td>${e.month}</td>
+              <td>${e.name}</td>
+              <td>${e.role}</td>
+              <td>${e.dept}</td>
+              <td><strong>${avg}</strong></td>
+              <td><span class="badge ${gradeClass}">${grade}</span></td>
+              <td><span class="badge ${e.status === 'Approved' ? 'badge-green' : 'badge-amber'}">${e.status}</span></td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    // ---------- Actions ----------
+    window.markDailyTask = async function(taskId) {
+      const date = document.getElementById('dailyDate').value || todayStr();
+      try {
+        const res = await postToApi('append_audit_log', {
+          task_id: taskId,
+          date,
+          status: 'Done',
+          note: `Marked Done via Web Portal (${date})`
+        });
+        state.dailyDone[`${date}|${taskId}`] = true;
+        state.auditLog.unshift({
+          ts: nowUtc7(),
+          actor: state.config.actor,
+          source: 'WEB',
+          task: taskId,
+          status: 'Done',
+          note: `Marked Done (${date})`
+        });
+        saveState();
+        renderAll();
+        showToast(res.demo ? `Saved locally: ${taskId}` : `Synced to Audit_Log: ${taskId}`, 'success');
+      } catch (err) {
+        if (err && err.isNetworkError) {
+          if (!Array.isArray(state.queue)) state.queue = [];
+          const qItem = {
+            id: `Q-${Date.now()}`,
+            action: 'append_audit_log',
+            payload: { task_id: taskId, date, status: 'Done', note: `Marked Done via Web Portal (${date})` },
+            ts: nowUtc7(),
+            label: taskId
+          };
+          state.queue.push(qItem);
+          state.dailyDone[`${date}|${taskId}`] = true;
+          state.auditLog.unshift({
+            ts: qItem.ts,
+            actor: state.config.actor,
+            source: 'LOCAL',
+            task: taskId,
+            status: 'Queued',
+            note: `API failed — ${err.message}`
+          });
+          saveState();
+          renderAll();
+        }
+        showToast(err.message, 'error');
+      }
+    };
+
+    // Training Form
+    document.getElementById('trainingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const record = {
+        id: document.getElementById('trId').value.trim(),
+        courseId: document.getElementById('trCourseId').value,
+        date: document.getElementById('trDate').value,
+        category: document.getElementById('trCategory').value.trim(),
+        topic: document.getElementById('trTopic').value.trim(),
+        trainer: document.getElementById('trTrainer').value.trim(),
+        female: Number(document.getElementById('trFemale').value),
+        male: Number(document.getElementById('trMale').value),
+        status: document.getElementById('trStatus').value,
+        evidence: document.getElementById('trEvidence').value.trim()
+      };
+      try {
+        const res = await postToApi('upsert_training_log', {
+          training_id: record.id,
+          course_id: record.courseId,
+          date: record.date,
+          category: record.category,
+          topic: record.topic,
+          trainer: record.trainer,
+          female: record.female,
+          male: record.male,
+          status: record.status,
+          evidence_link: record.evidence
+        });
+        const idx = state.trainings.findIndex(x => x.id === record.id);
+        if (idx >= 0) state.trainings[idx] = record;
+        else state.trainings.unshift(record);
+        saveState();
+        renderAll();
+        showToast(res.demo ? `Saved locally: ${record.id}` : `Synced to Training_Log: ${record.id}`, 'success');
+        e.target.reset();
+        document.getElementById('trDate').value = todayStr();
+      } catch (err) {
+        if (err && err.isNetworkError) {
+          state.dailyDone[`${date}|${taskId}`] = true;
+          state.auditLog.unshift({
+            ts: nowUtc7(),
+            actor: state.config.actor,
+            source: 'LOCAL',
+            task: taskId,
+            status: 'Queued',
+            note: `API failed — ${err.message}`
+          });
+          saveState();
+          renderAll();
+        }
+        showToast(err.message, 'error');
+      }
+    });
+
+    // Eval Preview & Submit
+    function updateEvalPreview() {
+      const a = Number(document.getElementById('evAtt').value || 0);
+      const q = Number(document.getElementById('evQual').value || 0);
+      const e = Number(document.getElementById('evEhs').value || 0);
+      const avg = ((a + q + e) / 3).toFixed(1);
+      document.getElementById('evalPreview').textContent = `Preview: Avg ${avg} • Grade ${calcGrade(Number(avg))}`;
+    }
+    ['evAtt', 'evQual', 'evEhs'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateEvalPreview);
+    });
+
+    document.getElementById('evalForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('evStatus').value;
+      if (status === 'Approved' && state.config.role !== 'Admin') {
+        showToast('Only Admin can approve evaluations (403 RBAC)', 'error');
+        return;
+      }
+      const record = {
+        id: document.getElementById('evId').value.trim(),
+        month: document.getElementById('evMonth').value,
+        name: document.getElementById('evName').value.trim(),
+        role: document.getElementById('evRole').value,
+        dept: document.getElementById('evDept').value.trim(),
+        att: Number(document.getElementById('evAtt').value),
+        qual: Number(document.getElementById('evQual').value),
+        ehs: Number(document.getElementById('evEhs').value),
+        status,
+        evidence: document.getElementById('evEvidence').value.trim()
+      };
+      try {
+        const res = await postToApi('upsert_monthly_evaluation', {
+          eval_id: record.id,
+          month: record.month,
+          employee_name: record.name,
+          role: record.role,
+          department: record.dept,
+          attendance_score: record.att,
+          quality_or_output_score: record.qual,
+          ehs_5s_score: record.ehs,
+          reviewer: state.config.actor,
+          status: record.status,
+          evidence_link: record.evidence
+        });
+        const idx = state.evaluations.findIndex(x => x.id === record.id);
+        if (idx >= 0) state.evaluations[idx] = record;
+        else state.evaluations.unshift(record);
+        saveState();
+        renderAll();
+        showToast(res.demo ? `Saved locally: ${record.id}` : `Synced to Monthly_Evaluation: ${record.id}`, 'success');
+      } catch (err) {
+        if (err && err.isNetworkError) {
+          state.dailyDone[`${date}|${taskId}`] = true;
+          state.auditLog.unshift({
+            ts: nowUtc7(),
+            actor: state.config.actor,
+            source: 'LOCAL',
+            task: taskId,
+            status: 'Queued',
+            note: `API failed — ${err.message}`
+          });
+          saveState();
+          renderAll();
+        }
+        showToast(err.message, 'error');
+      }
+    });
+
+    // Settings Form
+    document.getElementById('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.config.url = document.getElementById('cfgUrl').value.trim();
+      state.config.token = document.getElementById('cfgToken').value.trim();
+      state.config.actor = document.getElementById('cfgActor').value.trim() || 'Chea Phalla';
+      state.config.role = document.getElementById('cfgRole').value;
+      saveState();
+      updateConnStatus();
+      renderAll();
+      showToast('Settings saved', 'success');
+    });
+
+    document.getElementById('btnResetDemo').addEventListener('click', () => {
+      try { if (window.localStorage) window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = cloneObj(DEFAULT_STATE);
+      initValues();
+      renderAll();
+      showToast('Demo data reset', 'success');
+    });
+
+    // Navigation & Events
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        applyLanguage(btn.dataset.lang);
+        if (state.config.url) {
+          postToApi('update_preferred_lang', { username: 'admin', preferred_lang: btn.dataset.lang }).catch(() => {});
+        }
+      });
+    });
+
+    document.getElementById('dailyDate').addEventListener('change', renderAll);
+    document.getElementById('btnSyncGet').addEventListener('click', () => {
+      syncFromApi().catch(err => showToast(err.message, 'error'));
+    });
+    document.getElementById('btnRetryQueue').addEventListener('click', () => {
+      retryQueue().catch(err => showToast(err.message, 'error'));
+    });
+    document.getElementById('evalFilterRole').addEventListener('change', renderAll);
+
+    function initValues() {
+      document.getElementById('dailyDate').value = todayStr();
+      document.getElementById('trDate').value = todayStr();
+      document.getElementById('cfgUrl').value = state.config.url || '';
+      document.getElementById('cfgToken').value = state.config.token || '';
+      document.getElementById('cfgActor').value = state.config.actor || 'Chea Phalla';
+      document.getElementById('cfgRole').value = state.config.role || 'Admin';
+      updateEvalPreview();
+      applyLanguage(state.lang || 'km');
+    }
+
+    initValues();
+    renderAll();
+  </script>
+</body>
+</html>
