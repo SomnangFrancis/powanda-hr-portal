@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Powanda Lighting — HR & Admin Portal v12</title>
+  <title>Powanda Lighting — HR & Admin Portal v13</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -234,7 +234,7 @@
     .helper { font-size: 12px; color: var(--text-muted); }
 
     @media print {
-      .topbar, .nav-wrap, .auth-screen, .toast, #btnPrintReport, #btnExportAudit, #btnExportTrain, #btnExportEval { display: none !important; }
+      .topbar, .nav-wrap, .auth-screen, .toast, #btnPrintReport, #btnExportAudit, #btnExportTrain, #btnExportEval, #rcPrintBtn, #rcDownloadCsv, [data-range] { display: none !important; }
       .panel { display: block !important; }
       body { background: #fff; }
     }
@@ -279,7 +279,7 @@
       <div class="brand-text">
         <h1>
           <span data-i18n="brandH1">Powanda Lighting — ប្រព័ន្ធ HR & Admin</span>
-          <span class="version-chip">v12 • 2026-12-25</span>
+          <span class="version-chip">v13 • 2026-12-25</span>
         </h1>
         <span class="sub" data-i18n="brandSub">Audit-[HR-04] Session Auth • ផ្ទាំងសង្ខេប & Reports</span>
       </div>
@@ -349,7 +349,7 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title" data-i18n="chartTrainTitle">សមាមាត្រអ្នកចូលរួមបណ្តុះបណ្តាល</h2>
-            <span class="badge badge-green" data-i18n="chartTrainBadge">Female vs Male</span>
+            <span class="badge badge-green" data-i18n="chartTrainBadge">ស្រី vs ប្រុស</span>
           </div>
           <div class="chart-box"><canvas id="trainingChart"></canvas></div>
         </div>
@@ -391,9 +391,9 @@
           <div class="field"><label data-i18n="trIdLbl">លេខកូដវគ្គ</label><input type="text" id="trId" data-i18n-ph="trIdPh" placeholder="TR-03" required /></div>
           <div class="field"><label data-i18n="trCourseLbl">កូដកម្មវិធី</label>
             <select id="trCourseId">
-              <option value="TM-01" data-i18n="tm01">TM-01 (EHS / Fire Drill)</option>
-              <option value="TM-02" data-i18n="tm02">TM-02 (C-TPAT Security)</option>
-              <option value="TM-03" data-i18n="tm03">TM-03 (HR / Labor Law)</option>
+              <option value="TM-01" data-i18n="tm01">TM-01 (សុវត្ថិភាព / ពន្លត់អគ្គិភ័យ)</option>
+              <option value="TM-02" data-i18n="tm02">TM-02 (សន្តិសុខ C-TPAT)</option>
+              <option value="TM-03" data-i18n="tm03">TM-03 (ច្បាប់ការងារ HR)</option>
             </select>
           </div>
           <div class="field"><label data-i18n="trDateLbl">កាលបរិច្ឆេទ</label><input type="date" id="trDate" required /></div>
@@ -404,8 +404,8 @@
           <div class="field"><label data-i18n="trMaleLbl">ប្រុស (Male)</label><input type="number" id="trMale" min="0" value="0" required /></div>
           <div class="field"><label data-i18n="trStatusLbl">ស្ថានភាព</label>
             <select id="trStatus">
-              <option value="Completed" data-i18n="stCompleted">Completed</option>
-              <option value="Planned" data-i18n="stPlanned">Planned</option>
+              <option value="Completed" data-i18n="stCompleted">រួចរាល់</option>
+              <option value="Planned" data-i18n="stPlanned">បានគ្រោង</option>
             </select>
           </div>
           <div class="field"><label data-i18n="trEvLbl">តំណភ្ជាប់ភស្តុតាង</label><input type="text" id="trEvidence" /></div>
@@ -420,7 +420,7 @@
               <tr>
                 <th>ID</th><th data-i18n="thCourse">កម្មវិធី</th><th data-i18n="thDate">កាលបរិច្ឆេទ</th>
                 <th data-i18n="thTopic">ប្រធានបទ</th><th data-i18n="thTrainer">អ្នកបង្រៀន</th>
-                <th data-i18n="thFmt">F / M / Total</th><th data-i18n="thStatus">ស្ថានភាព</th>
+                <th data-i18n="thFmt">ស្រី / ប្រុស / សរុប</th><th data-i18n="thStatus">ស្ថានភាព</th>
               </tr>
             </thead>
             <tbody id="trainingTableBody"></tbody>
@@ -445,8 +445,8 @@
           <div class="field"><label>EHS / 5S (0-100)</label><input type="number" id="evEhs" min="0" max="100" value="92" required /></div>
           <div class="field"><label data-i18n="evStatusLbl">ស្ថានភាព</label>
             <select id="evStatus">
-              <option value="Draft" data-i18n="stDraft">Draft</option>
-              <option value="Approved" data-i18n="stApproved">Approved (Admin)</option>
+              <option value="Draft" data-i18n="stDraft">ព្រាង</option>
+              <option value="Approved" data-i18n="stApproved">បានអនុម័ត (Admin)</option>
             </select>
           </div>
           <div class="field"><label data-i18n="trEvLbl">តំណភ្ជាប់ភស្តុតាង</label><input type="text" id="evEvidence" /></div>
@@ -457,7 +457,7 @@
         <div class="card-header">
           <h2 class="card-title" data-i18n="evListTitle">តារាងវាយតម្លៃប្រចាំខែ</h2>
           <select id="evalFilterRole" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;">
-            <option value="ALL" data-i18n="allRoles">All Roles</option>
+            <option value="ALL" data-i18n="allRoles">គ្រប់តួនាទី</option>
             <option value="Team Leader">Team Leader</option>
             <option value="QC">QC</option>
           </select>
@@ -607,6 +607,7 @@
 
     let session = loadSession();
     let lastFlashKey = '';
+    let lastChartSig = '';
     let state = {
       lang: 'km', dailyDone: {}, auditLog: [],
       trainings: [
@@ -615,6 +616,7 @@
       ],
       evaluations: []
     };
+    window.state = state;
     let dailyChart = null, trainingChart = null;
 
     function loadSession() { try { const r = sessionStorage.getItem(SESSION_KEY); return r ? JSON.parse(r) : null; } catch (_) { return null; } }
@@ -622,6 +624,7 @@
     function clearSession() { sessionStorage.removeItem(SESSION_KEY); session = null; }
     function nowUtc7() { return new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Phnom_Penh' }); }
     function todayStr() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' }); }
+    function normDate(v) { return String(v || '').trim().replace(/\//g, '-').slice(0, 10); }
     function calcGrade(avg) { return avg >= 90 ? 'A' : avg >= 80 ? 'B' : avg >= 70 ? 'C' : 'D'; }
     function isAdminRole(role) { return /admin/i.test(String(role || '')); }
 
@@ -654,20 +657,24 @@
       document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (dict[k]) el.placeholder = dict[k]; });
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
       moveTabIndicator();
-      renderAll();
+      renderAll(true);
     }
 
     function renderSkeletonTable() {
       document.getElementById('auditTableBody').innerHTML = Array.from({ length: 3 }, () => '<tr><td colspan="6"><div class="skeleton-bar"></div></td></tr>').join('');
     }
 
-    function updateCharts(today) {
+    function updateCharts(today, langOnly = false) {
       if (typeof Chart === 'undefined') return;
       const dict = I18N[state.lang] || I18N.km;
       const doneFlags = DAILY_TASKS.map(t => (state.dailyDone[`${today}|${t.id}`] ? 1 : 0));
       const pendingFlags = DAILY_TASKS.map(t => (state.dailyDone[`${today}|${t.id}`] ? 0 : 1));
       const femaleTotal = state.trainings.reduce((s, r) => s + Number(r.female || 0), 0);
       const maleTotal = state.trainings.reduce((s, r) => s + Number(r.male || 0), 0);
+      const sig = JSON.stringify({ today, lang: state.lang, doneFlags, pendingFlags, femaleTotal, maleTotal });
+      if (sig === lastChartSig && dailyChart && trainingChart) return;
+      lastChartSig = sig;
+      const mode = langOnly ? 'none' : 'active';
 
       if (!dailyChart) {
         dailyChart = new Chart(document.getElementById('dailyChart').getContext('2d'), {
@@ -680,7 +687,7 @@
         dailyChart.data.datasets[0].data = doneFlags;
         dailyChart.data.datasets[1].label = dict.chartPending;
         dailyChart.data.datasets[1].data = pendingFlags;
-        dailyChart.update('active');
+        dailyChart.update(mode);
       }
 
       if (!trainingChart) {
@@ -692,11 +699,11 @@
       } else {
         trainingChart.data.labels = [dict.chartFemale, dict.chartMale];
         trainingChart.data.datasets[0].data = [femaleTotal, maleTotal];
-        trainingChart.update('active');
+        trainingChart.update(mode);
       }
     }
 
-    function renderAll() {
+    function renderAll(langOnly = false) {
       const dict = I18N[state.lang] || I18N.km;
       const today = document.getElementById('dailyDate').value || todayStr();
       document.getElementById('todayDateLabel').textContent = today;
@@ -733,7 +740,8 @@
         return `<tr><td><strong>${e.id}</strong></td><td>${e.month}</td><td>${e.name}</td><td>${e.role}</td><td>${e.dept}</td><td><strong>${avg}</strong></td><td><span class="badge badge-green">${calcGrade(Number(avg))}</span></td><td>${e.status}</td></tr>`;
       }).join('');
 
-      updateCharts(today);
+      updateCharts(today, langOnly);
+      if (typeof window.renderReportCenter === 'function') window.renderReportCenter();
     }
 
     async function postToApi(action, payload) {
@@ -747,21 +755,56 @@
     async function syncFromApi(silent = false) {
       if (!session?.apiUrl || !session?.token) return;
       renderSkeletonTable();
-      const res = await fetch(`${session.apiUrl}?action=portal_snapshot`, { method: 'GET', headers: getAuthHeaders() });
-      const data = await res.json().catch(() => ({}));
-      if (res.status === 401) { clearSession(); document.getElementById('authScreen').classList.remove('hidden'); return; }
-      if (!res.ok || data.ok === false) throw new Error(data.message || `GET ${res.status}`);
-      if (Array.isArray(data.audit_log)) {
-        const nextDone = {};
-        state.auditLog = data.audit_log.map(r => {
-          const ts = String(r.Timestamp_UTC7 || '').trim(), task = String(r.Task_ID || '').trim(), status = String(r.New_Value || 'Done').trim();
-          if (ts.slice(0, 10) && task && status.toLowerCase() === 'done') nextDone[`${ts.slice(0, 10)}|${task}`] = true;
-          return { ts, actor: r.Name || '', source: r.Source_Chat_ID || 'WEB', task, status, note: r.Result || '' };
-        }).reverse();
-        state.dailyDone = nextDone;
+      try {
+        const res = await fetch(`${session.apiUrl}?action=portal_snapshot`, { method: 'GET', headers: getAuthHeaders() });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) { clearSession(); document.getElementById('authScreen').classList.remove('hidden'); return; }
+        if (!res.ok || data.ok === false) throw new Error(data.message || `GET ${res.status}`);
+
+        if (Array.isArray(data.audit_log)) {
+          const nextDone = {};
+          state.auditLog = data.audit_log.map(r => {
+            const ts = String(r.Timestamp_UTC7 || r.timestamp_utc7 || '').trim();
+            const task = String(r.Task_ID || r.task_id || '').trim();
+            const status = String(r.New_Value || r.status || 'Done').trim();
+            const d = normDate(ts);
+            if (d && task && status.toLowerCase() === 'done') nextDone[`${d}|${task}`] = true;
+            return { ts, actor: r.Name || r.actor || '', source: r.Source_Chat_ID || r.source || 'WEB', task, status, note: r.Result || r.note || '' };
+          }).reverse();
+          state.dailyDone = nextDone;
+        }
+        if (Array.isArray(data.training_log)) {
+          state.trainings = data.training_log.map(r => ({
+            id: r.Training_ID || r.training_id || r.id || '',
+            courseId: r.Course_ID || r.course_id || '',
+            date: normDate(r.Date || r.date || ''),
+            category: r.Category || r.category || '',
+            topic: r.Topic || r.topic || '',
+            trainer: r.Trainer || r.trainer || '',
+            female: Number(r.Female ?? r.female ?? 0),
+            male: Number(r.Male ?? r.male ?? 0),
+            status: r.Status || r.status || 'Completed'
+          })).filter(r => r.id || r.topic);
+        }
+        if (Array.isArray(data.monthly_evaluation)) {
+          state.evaluations = data.monthly_evaluation.map(e => ({
+            id: e.Eval_ID || e.eval_id || e.id || '',
+            month: String(e.Month || e.month || '').trim(),
+            name: e.Employee_Name || e.employee_name || '',
+            role: e.Role || e.role || 'Team Leader',
+            dept: e.Department || e.department || '',
+            att: Number(e.Attendance_Score ?? e.attendance_score ?? 0),
+            qual: Number(e.Quality_or_Output_Score ?? e.quality_or_output_score ?? 0),
+            ehs: Number(e.EHS_5S_Score ?? e.ehs_5s_score ?? 0),
+            status: e.Status || e.status || 'Draft'
+          })).filter(e => e.id || e.name);
+        }
+        renderAll();
+        if (!silent) showToast((I18N[state.lang] || I18N.km).syncedToast, 'success');
+      } catch (err) {
+        document.getElementById('auditTableBody').innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--danger);padding:14px;">GET Error: ${err.message}</td></tr>`;
+        if (!silent) showToast(err.message, 'error');
       }
-      renderAll();
-      if (!silent) showToast((I18N[state.lang] || I18N.km).syncedToast, 'success');
     }
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -797,7 +840,7 @@
     }
 
     window.markDailyTask = async function(taskId) {
-      const date = document.getElementById('dailyDate').value || todayStr();
+      const date = normDate(document.getElementById('dailyDate').value || todayStr());
       if (state.dailyDone[`${date}|${taskId}`]) return;
       try {
         await postToApi('append_audit_log', { task_id: taskId, date, status: 'Done', note: `WEB (${date})` });
@@ -843,6 +886,7 @@
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active'); document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
       moveTabIndicator();
+      if (btn.dataset.tab === 'reports' && typeof window.renderReportCenter === 'function') window.renderReportCenter();
     }));
     document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
       const lang = btn.dataset.lang; applyI18n(lang);
@@ -852,145 +896,141 @@
     document.getElementById('btnExportTrain').addEventListener('click', () => downloadCsv(`Powanda_Training_Log_${todayStr()}.csv`, state.trainings || []));
     document.getElementById('btnExportEval').addEventListener('click', () => downloadCsv(`Powanda_Monthly_Evaluation_${todayStr()}.csv`, state.evaluations || []));
     document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
-    document.getElementById('dailyDate').addEventListener('change', renderAll);
-    document.getElementById('evalFilterRole').addEventListener('change', renderAll);
-    document.getElementById('btnSyncGet').addEventListener('click', () => syncFromApi(false).catch(e => showToast(e.message, 'error')));
+    document.getElementById('dailyDate').addEventListener('change', () => renderAll(false));
+    document.getElementById('evalFilterRole').addEventListener('change', () => renderAll(false));
+    document.getElementById('btnSyncGet').addEventListener('click', () => syncFromApi(false));
     window.addEventListener('resize', moveTabIndicator);
 
     document.getElementById('dailyDate').value = todayStr();
     document.getElementById('trDate').value = todayStr();
     const savedLang = (() => { try { return localStorage.getItem('powanda_lang') || 'km'; } catch (_) { return 'km'; } })();
     applyI18n(savedLang);
-    if (session && session.token) { document.getElementById('authScreen').classList.add('hidden'); updateSessionUI(); syncFromApi(true).catch(() => {}); }
+    if (session && session.token) { document.getElementById('authScreen').classList.add('hidden'); updateSessionUI(); syncFromApi(true); }
   </script>
+
   <script>
-(function () {
-  const repPanel = document.getElementById('panel-reports');
-  if (!repPanel) return;
+    (function () {
+      const repPanel = document.getElementById('panel-reports');
+      if (!repPanel) return;
 
-  repPanel.innerHTML = `
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)</h2>
-        <button type="button" class="btn btn-primary btn-sm" id="rcPrintBtn">🖨 Print / Save PDF</button>
-      </div>
-      <div class="form-grid" style="margin-bottom:14px;">
-        <div class="field">
-          <label>ប្រភេទរបាយការណ៍ (Report Type)</label>
-          <select id="rcType">
-            <option value="daily">1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)</option>
-            <option value="weekly">2. ប្រចាំសប្តាហ៍ (Weekly Summary)</option>
-            <option value="monthly">3. ប្រចាំខែ (Monthly Evaluation & HR)</option>
-            <option value="annual">4. ប្រចាំឆ្នាំ (Annual 2026 Overview)</option>
-            <option value="training">5. បណ្តុះបណ្តាល (Training Log)</option>
-            <option value="audit">6. អូឌិត & សវនកម្ម (Audit Log / CAP)</option>
-          </select>
+      repPanel.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">មជ្ឈមណ្ឌលរបាយការណ៍ / Report Center (v13)</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="rcPrintBtn">🖨 Print / Save PDF</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:14px;">
+            <div class="field">
+              <label>ប្រភេទរបាយការណ៍ (Report Type)</label>
+              <select id="rcType">
+                <option value="daily">1. ប្រចាំថ្ងៃ (Daily Report — D-01–D-04)</option>
+                <option value="weekly">2. ប្រចាំសប្តាហ៍ (Weekly Summary)</option>
+                <option value="monthly">3. ប្រចាំខែ (Monthly Evaluation & HR)</option>
+                <option value="annual">4. ប្រចាំឆ្នាំ (Annual 2026 Overview)</option>
+                <option value="training">5. បណ្តុះបណ្តាល (Training Log)</option>
+                <option value="audit">6. អូឌិត & សវនកម្ម (Audit Log / CAP)</option>
+              </select>
+            </div>
+            <div class="field"><label>ចាប់ពីថ្ងៃ (From Date)</label><input type="date" id="rcFrom" /></div>
+            <div class="field"><label>ដល់ថ្ងៃ (To Date)</label><input type="date" id="rcTo" /></div>
+          </div>
+          <div class="actions-row" style="margin-bottom:16px;">
+            <button type="button" class="btn btn-outline btn-sm" data-range="today">ថ្ងៃនេះ</button>
+            <button type="button" class="btn btn-outline btn-sm" data-range="week">៧ ថ្ងៃចុងក្រោយ</button>
+            <button type="button" class="btn btn-outline btn-sm" data-range="month">ខែនេះ</button>
+            <button type="button" class="btn btn-outline btn-sm" data-range="year">ឆ្នាំ 2026</button>
+            <button type="button" class="btn btn-success btn-sm" id="rcDownloadCsv">⬇ Download CSV (Excel)</button>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:14px;">
+            <div class="kpi-card"><div class="kpi-label">ចំនួនជួរទិន្នន័យ (Rows)</div><div class="kpi-value" id="rcRowCount">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">ចន្លោះកាលបរិច្ឆេទ</div><div class="kpi-value" style="font-size:16px;" id="rcRangeLabel">-</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="rcTableHead"></thead>
+              <tbody id="rcTableBody"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="field">
-          <label>ចាប់ពីថ្ងៃ (From Date)</label>
-          <input type="date" id="rcFrom" />
-        </div>
-        <div class="field">
-          <label>ដល់ថ្ងៃ (To Date)</label>
-          <input type="date" id="rcTo" />
-        </div>
-      </div>
-      <div class="actions-row" style="margin-bottom:16px;">
-        <button type="button" class="btn btn-outline btn-sm" data-range="today">ថ្ងៃនេះ</button>
-        <button type="button" class="btn btn-outline btn-sm" data-range="week">៧ ថ្ងៃចុងក្រោយ</button>
-        <button type="button" class="btn btn-outline btn-sm" data-range="month">ខែនេះ</button>
-        <button type="button" class="btn btn-outline btn-sm" data-range="year">ឆ្នាំ 2026</button>
-        <button type="button" class="btn btn-success btn-sm" id="rcDownloadCsv">⬇ Download CSV (Excel)</button>
-      </div>
-      <div class="kpi-grid" style="margin-bottom:14px;">
-        <div class="kpi-card"><div class="kpi-label">ចំនួនជួរទិន្នន័យ (Rows)</div><div class="kpi-value" id="rcRowCount">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">ចន្លោះកាលបរិច្ឆេទ</div><div class="kpi-value" style="font-size:16px;" id="rcRangeLabel">-</div></div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead id="rcTableHead"></thead>
-          <tbody id="rcTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  `;
+      `;
 
-  const rcType = document.getElementById('rcType');
-  const rcFrom = document.getElementById('rcFrom');
-  const rcTo = document.getElementById('rcTo');
+      const rcType = document.getElementById('rcType');
+      const rcFrom = document.getElementById('rcFrom');
+      const rcTo = document.getElementById('rcTo');
 
-  function inRange(dateStr, from, to) {
-    const d = String(dateStr || '').slice(0, 10);
-    if (!d) return true;
-    if (from && d < from) return false;
-    if (to && d > to) return false;
-    return true;
-  }
+      function inRange(dateStr, from, to) {
+        const d = String(dateStr || '').replace(/\//g, '-').slice(0, 10);
+        if (!d) return true;
+        if (from && d < from) return false;
+        if (to && d > to) return false;
+        return true;
+      }
 
-  function getFilteredRows() {
-    const type = rcType.value;
-    const from = rcFrom.value;
-    const to = rcTo.value;
-    const audit = (window.state?.auditLog || []).filter(r => inRange(r.ts, from, to));
-    const trains = (window.state?.trainings || []).filter(r => inRange(r.date, from, to));
-    const evals = (window.state?.evaluations || []).filter(e => inRange(e.month ? e.month + '-01' : '', from, to));
+      function getFilteredRows() {
+        const type = rcType.value;
+        const from = rcFrom.value;
+        const to = rcTo.value;
+        const s = window.state || {};
+        const audit = (s.auditLog || []).filter(r => inRange(r.ts, from, to));
+        const trains = (s.trainings || []).filter(r => inRange(r.date, from, to));
+        const evals = (s.evaluations || []).filter(e => inRange(e.month ? e.month + '-01' : '', from, to));
 
-    if (type === 'training') return trains.map(r => ({ ID: r.id, Course: r.courseId, Date: r.date, Category: r.category, Topic: r.topic, Trainer: r.trainer, Female: r.female, Male: r.male, Total: Number(r.female||0)+Number(r.male||0), Status: r.status }));
-    if (type === 'monthly') return evals.map(e => ({ Eval_ID: e.id, Month: e.month, Name: e.name, Role: e.role, Dept: e.dept, Att: e.att, Quality: e.qual, EHS: e.ehs, Avg: ((Number(e.att)+Number(e.qual)+Number(e.ehs))/3).toFixed(1), Status: e.status }));
-    if (type === 'annual') return [
-      { Metric: 'Audit_Log Records', Count: audit.length, Period: `${from || 'All'} → ${to || 'All'}` },
-      { Metric: 'Training Sessions', Count: trains.length, Period: `${from || 'All'} → ${to || 'All'}` },
-      { Metric: 'Total Trainees', Count: trains.reduce((s, r) => s + Number(r.female||0) + Number(r.male||0), 0), Period: `${from || 'All'} → ${to || 'All'}` },
-      { Metric: 'Monthly Evaluations', Count: evals.length, Period: `${from || 'All'} → ${to || 'All'}` }
-    ];
-    return audit.map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
-  }
+        if (type === 'training') return trains.map(r => ({ ID: r.id, Course: r.courseId, Date: r.date, Category: r.category, Topic: r.topic, Trainer: r.trainer, Female: r.female, Male: r.male, Total: Number(r.female || 0) + Number(r.male || 0), Status: r.status }));
+        if (type === 'monthly') return evals.map(e => ({ Eval_ID: e.id, Month: e.month, Name: e.name, Role: e.role, Dept: e.dept, Att: e.att, Quality: e.qual, EHS: e.ehs, Avg: ((Number(e.att) + Number(e.qual) + Number(e.ehs)) / 3).toFixed(1), Status: e.status }));
+        if (type === 'annual') return [
+          { Metric: 'Audit_Log Records', Count: audit.length, Period: `${from || 'All'} → ${to || 'All'}` },
+          { Metric: 'Training Sessions', Count: trains.length, Period: `${from || 'All'} → ${to || 'All'}` },
+          { Metric: 'Total Trainees', Count: trains.reduce((sum, r) => sum + Number(r.female || 0) + Number(r.male || 0), 0), Period: `${from || 'All'} → ${to || 'All'}` },
+          { Metric: 'Monthly Evaluations', Count: evals.length, Period: `${from || 'All'} → ${to || 'All'}` }
+        ];
+        return audit.map(r => ({ Time_UTC7: r.ts, Actor: r.actor, Source: r.source, Task_ID: r.task, Status: r.status, Note: r.note }));
+      }
 
-  function renderReportCenter() {
-    const rows = getFilteredRows();
-    document.getElementById('rcRowCount').textContent = String(rows.length);
-    document.getElementById('rcRangeLabel').textContent = `${rcFrom.value || 'All'} → ${rcTo.value || 'All'}`;
-    const thead = document.getElementById('rcTableHead');
-    const tbody = document.getElementById('rcTableBody');
-    if (!rows.length) {
-      thead.innerHTML = '';
-      tbody.innerHTML = '<tr><td style="text-align:center;color:var(--text-muted);padding:16px;">មិនមានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះទេ</td></tr>';
-      return;
-    }
-    const keys = Object.keys(rows[0]);
-    thead.innerHTML = `<tr>${keys.map(k => `<th>${k}</th>`).join('')}</tr>`;
-    tbody.innerHTML = rows.slice(0, 50).map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ''}</td>`).join('')}</tr>`).join('');
-  }
+      window.renderReportCenter = function () {
+        const rows = getFilteredRows();
+        document.getElementById('rcRowCount').textContent = String(rows.length);
+        document.getElementById('rcRangeLabel').textContent = `${rcFrom.value || 'All'} → ${rcTo.value || 'All'}`;
+        const thead = document.getElementById('rcTableHead');
+        const tbody = document.getElementById('rcTableBody');
+        if (!rows.length) {
+          thead.innerHTML = '';
+          tbody.innerHTML = '<tr><td style="text-align:center;color:var(--text-muted);padding:16px;">មិនមានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះទេ</td></tr>';
+          return;
+        }
+        const keys = Object.keys(rows[0]);
+        thead.innerHTML = `<tr>${keys.map(k => `<th>${k}</th>`).join('')}</tr>`;
+        tbody.innerHTML = rows.slice(0, 50).map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ''}</td>`).join('')}</tr>`).join('');
+      };
 
-  function setQuickRange(kind) {
-    const now = new Date();
-    const fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' });
-    rcTo.value = fmt(now);
-    if (kind === 'today') rcFrom.value = fmt(now);
-    else if (kind === 'week') { const w = new Date(now); w.setDate(w.getDate() - 6); rcFrom.value = fmt(w); }
-    else if (kind === 'month') rcFrom.value = `${fmt(now).slice(0, 7)}-01`;
-    else if (kind === 'year') rcFrom.value = `${fmt(now).slice(0, 4)}-01-01`;
-    renderReportCenter();
-  }
+      function setQuickRange(kind) {
+        const now = new Date();
+        const fmt = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' });
+        rcTo.value = fmt(now);
+        if (kind === 'today') rcFrom.value = fmt(now);
+        else if (kind === 'week') { const w = new Date(now); w.setDate(w.getDate() - 6); rcFrom.value = fmt(w); }
+        else if (kind === 'month') rcFrom.value = `${fmt(now).slice(0, 7)}-01`;
+        else if (kind === 'year') rcFrom.value = `${fmt(now).slice(0, 4)}-01-01`;
+        window.renderReportCenter();
+      }
 
-  document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => setQuickRange(b.dataset.range)));
-  [rcType, rcFrom, rcTo].forEach(el => el.addEventListener('change', renderReportCenter));
-  document.getElementById('rcPrintBtn').addEventListener('click', () => window.print());
-  document.getElementById('rcDownloadCsv').addEventListener('click', () => {
-    const rows = getFilteredRows();
-    if (!rows.length) return;
-    const keys = Object.keys(rows[0]);
-    const csv = [keys.join(','), ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `Powanda_${rcType.value}_Report_${rcTo.value || 'export'}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
+      document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => setQuickRange(b.dataset.range)));
+      [rcType, rcFrom, rcTo].forEach(el => el.addEventListener('change', window.renderReportCenter));
+      document.getElementById('rcPrintBtn').addEventListener('click', () => window.print());
+      document.getElementById('rcDownloadCsv').addEventListener('click', () => {
+        const rows = getFilteredRows();
+        if (!rows.length) return;
+        const keys = Object.keys(rows[0]);
+        const csv = [keys.join(','), ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Powanda_${rcType.value}_Report_${rcTo.value || 'export'}.csv`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
 
-  setQuickRange('month');
-})();
-</script>
+      setQuickRange('month');
+    })();
+  </script>
 </body>
 </html>
