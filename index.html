@@ -1032,5 +1032,38 @@
       setQuickRange('month');
     })();
   </script>
+  <script>
+(function () {
+  const origSync = window.syncFromApi;
+  if (typeof origSync !== 'function') return;
+
+  window.syncFromApi = async function (silent = false) {
+    const tbody = document.getElementById('auditTableBody');
+    const origFetch = window.fetch;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+
+    window.fetch = (url, opts = {}) => {
+      if (String(url).includes('powanda-hr-api') && (opts.method || 'GET').toUpperCase() === 'GET') {
+        return origFetch(url, { ...opts, signal: controller.signal });
+      }
+      return origFetch(url, opts);
+    };
+
+    try {
+      return await origSync(silent);
+    } catch (err) {
+      const msg = err?.name === 'AbortError' ? 'GET timeout (12s) — ពិនិត្យ n8n Audit-[HR-04]' : (err?.message || 'GET failed');
+      if (tbody) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--danger);padding:14px;">${msg}</td></tr>`;
+      }
+      if (typeof showToast === 'function' && !silent) showToast(msg, 'error');
+    } finally {
+      clearTimeout(timer);
+      window.fetch = origFetch;
+    }
+  };
+})();
+</script>
 </body>
 </html>
